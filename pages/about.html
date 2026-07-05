@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | ElectroFix</title>
+    <meta name="description" content="Learn about ElectroFix - your trusted electronics repair partner since 2010. Expert technicians, certified repairs, and quality service.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <!-- Theme Initialization - Prevent Flash of White -->
+<script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-microchip me-2"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <div class="theme-toggle">
+                            <i class="fas fa-moon"></i>
+                            <span class="d-none d-sm-inline ms-1">Theme</span>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="login.html" class="btn btn-primary-custom">
+                            <i class="fas fa-user me-1"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header / Hero -->
+    <section class="hero-section position-relative overflow-hidden d-flex align-items-center">
+        <div class="container position-relative z-1">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-info-circle me-1"></i> About Us
+                    </div>
+                    <h1 class="hero-title">
+                        Our Story<br>
+                        <span class="highlight-1">Since 2010</span>
+                    </h1>
+                    <p class="hero-text">ElectroFix started as a small workshop with a big mission: to provide high-quality, transparent, and affordable electronic repairs to our community.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#team" class="btn btn-primary-custom">
+                            <i class="fas fa-users me-2"></i> Meet Our Team
+                        </a>
+                        <a href="contact.html" class="btn btn-outline-custom">
+                            <i class="fas fa-envelope me-2"></i> Get in Touch
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block position-relative">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="ElectroFix Workshop" class="img-fluid">
+                        <div class="floating-badge floating-badge-1">
+                            <i class="fas fa-star"></i>
+                            <span>⭐ 4.9 Rating</span>
+                        </div>
+                        <div class="floating-badge floating-badge-2">
+                            <i class="fas fa-trophy"></i>
+                            <span>Award Winning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission, Vision, Values -->
+    <section class="py-5 bg-cream">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge bg-mint">Our Core</span>
+                <h2 class="section-title">Mission, Vision &amp; Values</h2>
+                <p class="section-subtitle">The principles that guide everything we do at ElectroFix.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card-pastel card-mint text-center">
+                        <div class="icon-wrapper icon-mint mx-auto" style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.5rem;">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h4>Our Mission</h4>
+                        <p class="text-slate">To provide accessible, high-quality electronic repairs that extend the life of devices and reduce e-waste.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-pastel card-lavender text-center">
+                        <div class="icon-wrapper icon-lavender mx-auto" style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.5rem;">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h4>Our Vision</h4>
+                        <p class="text-slate">To become the most trusted name in electronics repair, known for innovation, integrity, and exceptional service.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-pastel card-peach text-center">
+                        <div class="icon-wrapper icon-peach mx-auto" style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.5rem;">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Our Values</h4>
+                        <p class="text-slate">Transparency, quality craftsmanship, continuous learning, and putting our customers first in everything we do.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Badges -->
+    <section class="py-5 ">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge bg-sky">Certifications</span>
+                <h2 class="section-title">Our Credentials</h2>
+                <p class="section-subtitle">Industry-recognized certifications that ensure top-quality service.</p>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-md-3 col-6">
+                    <div class="card-pastel">
+                        <i class="fas fa-certificate fa-3x text-clay mb-3"></i>
+                        <h5>Apple Certified</h5>
+                        <p class="text-slate small">iOS &amp; macOS repairs</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card-pastel">
+                        <i class="fas fa-shield-alt fa-3x text-clay mb-3"></i>
+                        <h5>CompTIA A+</h5>
+                        <p class="text-slate small">Professional technicians</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card-pastel">
+                        <i class="fas fa-award fa-3x text-clay mb-3"></i>
+                        <h5>ISO 9001:2015</h5>
+                        <p class="text-slate small">Quality Management</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card-pastel">
+                        <i class="fas fa-microchip fa-3x text-clay mb-3"></i>
+                        <h5>BGA Certified</h5>
+                        <p class="text-slate small">Micro-soldering experts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="container py-3">
+        <div class="stats-section">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 stat-item">
+                    <h3>15+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="col-md-3 col-6 stat-item">
+                    <h3>10K+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="col-md-3 col-6 stat-item">
+                    <h3>98%</h3>
+                    <p>Satisfaction Rate</p>
+                </div>
+                <div class="col-md-3 col-6 stat-item">
+                    <h3>4.9⭐</h3>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-5 bg-cream">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge bg-peach">Our Experts</span>
+                <h2 class="section-title">Meet Our Team</h2>
+                <p class="section-subtitle">Passionate professionals dedicated to restoring your devices.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card-pastel text-center">
+                        <div class="position-relative mx-auto" style="width:120px;">
+                            <img src="https://i.pravatar.cc/300?u=tech1" alt="Alex Rivet" class="img-fluid rounded-circle border border-2 border-lavender" style="width:120px;height:120px;object-fit:cover;">
+                            <div class="position-absolute bottom-0 end-0 d-flex gap-1">
+                                <a href="#" class="btn btn-primary-custom btn-sm rounded-circle" style="width:32px;height:32px;padding:0;font-size:0.7rem;"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="btn btn-primary-custom btn-sm rounded-circle" style="width:32px;height:32px;padding:0;font-size:0.7rem;"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <h4 class="mt-3">Alex Rivet</h4>
+                        <p class="text-clay fw-semibold">Smartphone Specialist</p>
+                        <p class="text-slate small">10+ years experience in micro-soldering and mobile device repair. Certified Apple technician.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-pastel text-center">
+                        <div class="position-relative mx-auto" style="width:120px;">
+                            <img src="https://i.pravatar.cc/300?u=tech2" alt="Sarah Chip" class="img-fluid rounded-circle border border-2 border-mint" style="width:120px;height:120px;object-fit:cover;">
+                            <div class="position-absolute bottom-0 end-0 d-flex gap-1">
+                                <a href="#" class="btn btn-primary-custom btn-sm rounded-circle" style="width:32px;height:32px;padding:0;font-size:0.7rem;"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="btn btn-primary-custom btn-sm rounded-circle" style="width:32px;height:32px;padding:0;font-size:0.7rem;"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <h4 class="mt-3">Sarah Chip</h4>
+                        <p class="text-clay fw-semibold">Laptop Guru</p>
+                        <p class="text-slate small">Expert in MacBook and high-end workstation repair. CompTIA A+ certified instructor.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-pastel text-center">
+                        <div class="position-relative mx-auto" style="width:120px;">
+                            <img src="https://i.pravatar.cc/300?u=tech3" alt="David Circuit" class="img-fluid rounded-circle border border-2 border-peach" style="width:120px;height:120px;object-fit:cover;">
+                            <div class="position-absolute bottom-0 end-0 d-flex gap-1">
+                                <a href="#" class="btn btn-primary-custom btn-sm rounded-circle" style="width:32px;height:32px;padding:0;font-size:0.7rem;"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="btn btn-primary-custom btn-sm rounded-circle" style="width:32px;height:32px;padding:0;font-size:0.7rem;"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <h4 class="mt-3">David Circuit</h4>
+                        <p class="text-clay fw-semibold">Home Tech Expert</p>
+                        <p class="text-slate small">Specializes in Smart TV, home automation, and gaming console repairs. 8+ years experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-5 ">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge bg-rose">Why Choose Us</span>
+                <h2 class="section-title">Why ElectroFix?</h2>
+                <p class="section-subtitle">What sets us apart from the competition.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-pastel text-center">
+                        <div class="icon-wrapper icon-sky mx-auto" style="width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:0.75rem;font-size:1.5rem;">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h5>Expert Technicians</h5>
+                        <p class="text-slate small">Certified professionals with years of hands-on experience.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-pastel text-center">
+                        <div class="icon-wrapper icon-mint mx-auto" style="width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:0.75rem;font-size:1.5rem;">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h5>Genuine Parts</h5>
+                        <p class="text-slate small">We use only high-quality, certified components.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-pastel text-center">
+                        <div class="icon-wrapper icon-lavender mx-auto" style="width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:0.75rem;font-size:1.5rem;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h5>Fast Turnaround</h5>
+                        <p class="text-slate small">Most repairs completed within 24-48 hours.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-pastel text-center">
+                        <div class="icon-wrapper icon-peach mx-auto" style="width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:0.75rem;font-size:1.5rem;">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>90-Day Warranty</h5>
+                        <p class="text-slate small">Peace of mind with our comprehensive warranty.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 bg-cream">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge bg-sky">Testimonials</span>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-subtitle">Real stories from real customers.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="quote">"The team at ElectroFix went above and beyond to fix my water-damaged iPhone. Professional and fast!"</p>
+                        <div class="author">
+                            <div class="author-avatar avatar-1">JD</div>
+                            <div class="author-info">
+                                <h6>John Doe</h6>
+                                <small>iPhone 14 Pro User</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="quote">"They saved my MacBook Pro from a complete failure. Transparent pricing and excellent communication."</p>
+                        <div class="author">
+                            <div class="author-avatar avatar-2">SS</div>
+                            <div class="author-info">
+                                <h6>Sarah Smith</h6>
+                                <small>MacBook Pro Owner</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="quote">"I've been coming here for years. They're the only repair shop I trust with my electronics."</p>
+                        <div class="author">
+                            <div class="author-avatar avatar-3">MJ</div>
+                            <div class="author-info">
+                                <h6>Mike Johnson</h6>
+                                <small>Tech Enthusiast</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container py-4">
+        <div class="cta-section">
+            <h2><i class="fas fa-handshake me-2 text-clay"></i>Ready to Experience the ElectroFix Difference?</h2>
+            <p>Schedule your repair today and see why thousands of customers trust us with their devices.</p>
+            <a href="contact.html" class="btn btn-primary-custom">
+                <i class="fas fa-calendar-check me-2"></i> Book a Repair
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-brand">
+                        <i class="fas fa-microchip"></i>
+                        Electro<span>Fix</span>
+                    </h3>
+                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert technicians, and fast turnaround.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Track Repair</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="footer-text small">Subscribe to get tech tips and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-custom" placeholder="Email address" required>
+                            <button class="btn btn-primary-custom" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ElectroFix. All rights reserved. Made with <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

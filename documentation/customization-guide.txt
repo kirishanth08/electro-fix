@@ -1,0 +1,21 @@
+ELECTRONICS REPAIR SHOP WEBSITE - CUSTOMIZATION GUIDE
+
+1. COLORS & THEME:
+   - All primary colors and theme backgrounds are controlled via CSS variables in 'assets/css/style.css'.
+   - Edit the ':root' section for Dark Mode (default) and '[data-theme="light"]' for Light Mode.
+   - Variable '--color-primary' controls the Electric Blue accent.
+
+2. FONTS:
+   - The project uses Google Fonts (Inter and Roboto Mono).
+   - To change fonts, update the link in the <head> of all HTML files and update '--font-body' or '--font-mono' in 'style.css'.
+
+3. IMAGES:
+   - Most images are currently linked from Unsplash for demonstration.
+   - To use your own images, place them in 'assets/images/' and update the <img> tags.
+
+4. LOGIC:
+   - 'assets/js/main.js' handles common features like theme toggle and form validation.
+   - 'assets/js/dashboard.js' handles dashboard-specific interactions like skeleton loaders and multi-step forms.
+
+5. RTL SUPPORT:
+   - To enable RTL, add 'dir="rtl"' to the <html> tag. Basic RTL styles are provided in 'assets/css/rtl.css'.

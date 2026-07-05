@@ -1,0 +1,9 @@
+ELECTRONICS REPAIR SHOP WEBSITE - INSTALLATION GUIDE
+
+1. Extract the project folder.
+2. Ensure you have a modern web browser installed (Chrome, Firefox, Safari, Edge).
+3. No local server is required as this is a static HTML project.
+4. Simply open 'pages/index.html' in your browser to view the website.
+5. For the dashboard experience, navigate to 'pages/login.html' and use any dummy data to log in.
+
+Note: All styles and scripts are linked relatively. Ensure the 'assets' folder is in the same directory as the 'pages' folder or adjust paths accordingly if moved.

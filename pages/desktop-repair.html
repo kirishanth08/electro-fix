@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktop PC Repair Details | ElectroFix</title>
+    <meta name="description" content="Professional desktop PC repair services including custom builds, component replacement, and hardware troubleshooting.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <!-- Theme Initialization -->
+<script>
+    (function() {
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        if (!savedTheme) localStorage.setItem('theme', theme);
+    })();
+</script>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-microchip me-2"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <button type="button" class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <span class="d-none d-sm-inline ms-1">Dark</span>
+                        </button>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="login.html" class="btn btn-primary-custom">
+                            <i class="fas fa-user me-1"></i> Login / Register
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Service Header -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="section-badge bg-peach mb-3">Desktop PC Repair</span>
+                    <h1 class="display-4 fw-bold text-dark mb-3">Professional Desktop PC Repair & Upgrades</h1>
+                    <p class="lead text-slate">Expert desktop PC repair and custom build services. Component replacement, troubleshooting, system cleaning, and performance upgrades for gaming and professional use.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="#pricing" class="btn btn-primary-custom">
+                            <i class="fas fa-dollar-sign me-2"></i> View Pricing
+                        </a>
+                        <a href="booking.html" class="btn btn-outline-custom">
+                            <i class="fas fa-calendar-check me-2"></i> Book a Repair
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <img src="/assets/images/desktop repair.jpg" alt="Desktop PC Repair" class="img-fluid rounded-lg shadow-sm" style="height: 400px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Overview Cards -->
+    <section class="py-4 bg-cream">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="text-center p-3 rounded-lg shadow-sm">
+                        <i class="fas fa-clock fa-2x text-clay mb-2"></i>
+                        <h6 class="fw-bold mb-0">1-3 Days</h6>
+                        <small class="text-slate">Average Turnaround</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="text-center p-3 rounded-lg shadow-sm">
+                        <i class="fas fa-shield-alt fa-2x text-clay mb-2"></i>
+                        <h6 class="fw-bold mb-0">90-Day Warranty</h6>
+                        <small class="text-slate">Parts &amp; Labor</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="text-center p-3 rounded-lg shadow-sm">
+                        <i class="fas fa-certificate fa-2x text-clay mb-2"></i>
+                        <h6 class="fw-bold mb-0">Expert Builders</h6>
+                        <small class="text-slate">Gaming & Professional</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="text-center p-3 rounded-lg shadow-sm">
+                        <i class="fas fa-cogs fa-2x text-clay mb-2"></i>
+                        <h6 class="fw-bold mb-0">Performance Optimization</h6>
+                        <small class="text-slate">System Tuning</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Left Column -->
+                <div class="col-12 col-lg-8">
+                    <!-- Common Issues -->
+                    <h3 class="fw-bold mb-4 text-dark">Common Issues We Fix</h3>
+                    <div class="row g-3 mb-5">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-cream rounded-lg">
+                                <span class="icon-wrapper icon-peach me-3" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">
+                                    <i class="fas fa-temperature-high text-clay"></i>
+                                </span>
+                                <span class="fw-semibold">Overheating Issues</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-cream rounded-lg">
+                                <span class="icon-wrapper icon-sky me-3" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">
+                                    <i class="fas fa-hard-drive text-clay"></i>
+                                </span>
+                                <span class="fw-semibold">Storage Problems</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-cream rounded-lg">
+                                <span class="icon-wrapper icon-lavender me-3" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">
+                                    <i class="fas fa-microchip text-clay"></i>
+                                </span>
+                                <span class="fw-semibold">Power Supply Issues</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-cream rounded-lg">
+                                <span class="icon-wrapper icon-mint me-3" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">
+                                    <i class="fas fa-memory text-clay"></i>
+                                </span>
+                                <span class="fw-semibold">RAM Upgrades</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-cream rounded-lg">
+                                <span class="icon-wrapper icon-rose me-3" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">
+                                    <i class="fas fa-video text-clay"></i>
+                                </span>
+                                <span class="fw-semibold">GPU Issues</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-cream rounded-lg">
+                                <span class="icon-wrapper icon-peach me-3" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">
+                                    <i class="fas fa-fan text-clay"></i>
+                                </span>
+                                <span class="fw-semibold">Cooling System</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing -->
+<h3 id="pricing" class="fw-bold mb-4 text-dark">Pricing</h3>
+<div class="table-responsive mb-5">
+    <table
+        class="table"
+        style="
+            border-collapse: collapse;
+            width: 100%;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(108, 126, 149, 0.1);
+        "
+    >
+        <thead style="background: var(--pastel-peach)">
+            <tr>
+                <th
+                    style="
+                        padding: 1rem 1.25rem;
+                        font-weight: 700;
+                        color: var(--pastel-text);
+                        border: 1px solid rgba(108, 126, 149, 0.15);
+                        text-align: left;
+                        font-size: 0.9rem;
+                        background: var(--pastel-peach);
+                    "
+                >
+                    Service
+                </th>
+                <th
+                    style="
+                        padding: 1rem 1.25rem;
+                        font-weight: 700;
+                        color: var(--pastel-text);
+                        border: 1px solid rgba(108, 126, 149, 0.15);
+                        text-align: left;
+                        font-size: 0.9rem;
+                        background: var(--pastel-peach);
+                    "
+                >
+                    Price Range
+                </th>
+                <th
+                    style="
+                        padding: 1rem 1.25rem;
+                        font-weight: 700;
+                        color: var(--pastel-text);
+                        border: 1px solid rgba(108, 126, 149, 0.15);
+                        text-align: left;
+                        font-size: 0.9rem;
+                        background: var(--pastel-peach);
+                    "
+                >
+                    Turnaround
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background: var(--bg-card)">
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-text);
+                        font-weight: 600;
+                        background: var(--bg-card);
+                    "
+                >
+                    Component Replacement
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-clay);
+                        font-weight: 700;
+                        background: var(--bg-card);
+                    "
+                >
+                    $49 - $299
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        background: var(--bg-card);
+                    "
+                >
+                    <span
+                        style="
+                            background: var(--pastel-mint);
+                            color: var(--pastel-text);
+                            padding: 0.25rem 0.75rem;
+                            border-radius: var(--radius-full);
+                            font-size: 0.7rem;
+                            font-weight: 600;
+                            display: inline-block;
+                        "
+                    >
+                        1-2 Hours
+                    </span>
+                </td>
+            </tr>
+            <tr style="background: var(--bg-alt)">
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-text);
+                        font-weight: 600;
+                        background: var(--bg-alt);
+                    "
+                >
+                    SSD Installation
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-clay);
+                        font-weight: 700;
+                        background: var(--bg-alt);
+                    "
+                >
+                    $59 - $150
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        background: var(--bg-alt);
+                    ">
+                    <span
+                        style="
+                            background: var(--pastel-mint);
+                            color: var(--pastel-text);
+                            padding: 0.25rem 0.75rem;
+                            border-radius: var(--radius-full);
+                            font-size: 0.7rem;
+                            font-weight: 600;
+                            display: inline-block;
+                        "
+                    >
+                        1 Hour
+                    </span>
+                </td>
+            </tr>
+            <tr style="background: var(--bg-card)">
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-text);
+                        font-weight: 600;
+                        background: var(--bg-card);
+                    "
+                >
+                    RAM Upgrade
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-clay);
+                        font-weight: 700;
+                        background: var(--bg-card);
+                    "
+                >
+                    $39 - $149
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        background: var(--bg-card);
+                    ">
+                    <span
+                        style="
+                            background: var(--pastel-mint);
+                            color: var(--pastel-text);
+                            padding: 0.25rem 0.75rem;
+                            border-radius: var(--radius-full);
+                            font-size: 0.7rem;
+                            font-weight: 600;
+                            display: inline-block;
+                        "
+                    >
+                        30 Min
+                    </span>
+                </td>
+            </tr>
+            <tr style="background: var(--bg-alt)">
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-text);
+                        font-weight: 600;
+                        background: var(--bg-alt);
+                    "
+                >
+                    System Cleaning
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-clay);
+                        font-weight: 700;
+                        background: var(--bg-alt);
+                    "
+                >
+                    $49 - $79
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        background: var(--bg-alt);
+                    ">
+                    <span
+                        style="
+                            background: var(--pastel-mint);
+                            color: var(--pastel-text);
+                            padding: 0.25rem 0.75rem;
+                            border-radius: var(--radius-full);
+                            font-size: 0.7rem;
+                            font-weight: 600;
+                            display: inline-block;
+                        "
+                    >
+                        1-2 Hours
+                    </span>
+                </td>
+            </tr>
+            <tr style="background: var(--bg-card)">
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-text);
+                        font-weight: 600;
+                        background: var(--bg-card);
+                    "
+                >
+                    Custom PC Build
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        color: var(--pastel-clay);
+                        font-weight: 700;
+                        background: var(--bg-card);
+                    "
+                >
+                    Quote Required
+                </td>
+                <td
+                    style="
+                        padding: 0.85rem 1.25rem;
+                        border: 1px solid rgba(108, 126, 149, 0.1);
+                        background: var(--bg-card);
+                    ">
+                    <span
+                        style="
+                            background: var(--pastel-peach);
+                            color: var(--pastel-text);
+                            padding: 0.25rem 0.75rem;
+                            border-radius: var(--radius-full);
+                            font-size: 0.7rem;
+                            font-weight: 600;
+                            display: inline-block;
+                        "
+                    >
+                        2-5 Days
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+                <!-- Sidebar -->
+                <div class="col-12 col-lg-4 mt-4 mt-lg-0">
+                    <!-- Quick Action -->
+                    <div class="card-pastel bg-peach sticky-top" style="border: none; top: 80px;">
+                        <div class="text-center">
+                            <i class="fas fa-desktop fa-3x text-clay mb-3"></i>
+                            <h4 class="fw-bold mb-2 text-dark">Need a Repair?</h4>
+                            <p class="text-slate">Bring your desktop PC for expert service.</p>
+                            <a href="booking.html" class="btn btn-primary-custom w-100 py-3">
+                                <i class="fas fa-calendar-check me-2"></i> Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-brand">
+                        <i class="fas fa-microchip"></i>
+                        Electro<span>Fix</span>
+                    </h3>
+                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert technicians, and fast turnaround.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Track Repair</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="footer-text small">Subscribe to get tech tips and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-custom" placeholder="Email address" required>
+                            <button class="btn btn-primary-custom" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ElectroFix. All rights reserved. Made with <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

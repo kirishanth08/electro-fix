@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Extend Your Smartphone's Battery Life | ElectroFix</title>
+    <meta name="description" content="Learn the best practices to keep your smartphone battery healthy for years with these simple tips from ElectroFix experts.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    
+    <!-- Theme Initialization -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+            if (!savedTheme) {
+                localStorage.setItem('theme', theme);
+            }
+        })();
+    </script>
+    
+    <!-- JSON-LD Schema for Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How to Extend Your Smartphone's Battery Life",
+      "description": "Learn the best practices to keep your smartphone battery healthy for years with these simple tips.",
+      "author": {
+        "@type": "Person",
+        "name": "ElectroFix Team"
+      },
+      "datePublished": "2026-06-20",
+      "dateModified": "2026-06-20",
+      "image": "https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?auto=format&fit=crop&w=1200&q=80"
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-microchip me-2"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    
+                    <li class="nav-item ms-lg-2">
+                        <button class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <span class="d-none d-sm-inline ms-1">Dark</span>
+                        </button>
+                    </li>
+                    
+                    <li class="nav-item ms-lg-2">
+                        <a href="login.html" class="btn btn-primary-custom">
+                            <i class="fas fa-user me-1"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="py-3 bg-cream">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <p><a href="blog.html" >Blog / </a>  <a href="blog-battery-life.html">How to Extend Your Smartphone's Battery Life</a> </p>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <!-- Article Header -->
+                    <div class="text-center mb-5">
+                        <span class="section-badge bg-sky mb-3 d-inline-block">Repair Guides</span>
+                        <h1 class="display-4 fw-bold text-dark mb-3">How to Extend Your Smartphone's Battery Life</h1>
+                        
+                        <div class="d-flex align-items-center justify-content-center gap-3 text-slate flex-wrap">
+                            <img src="https://i.pravatar.cc/40?u=admin" class="rounded-circle" width="40" height="40" alt="Author">
+                            <span class="fw-semibold">By Admin</span>
+                            <span>•</span>
+                            <span><i class="far fa-calendar me-1"></i> June 20, 2026</span>
+                            <span>•</span>
+                            <span><i class="far fa-comments me-1"></i> 4 Comments</span>
+                            <span>•</span>
+                            <span><i class="far fa-clock me-1"></i> 5 min read</span>
+                        </div>
+                    </div>
+
+                    <!-- Featured Image -->
+                    <div class="mb-5">
+                        <img src="https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?auto=format&fit=crop&w=1200&q=80" alt="Smartphone Battery Life" class="img-fluid rounded-lg shadow-sm w-100" style="max-height: 500px; object-fit: cover;">
+                    </div>
+
+                    <!-- Article Body -->
+                    <div class="blog-content" style="max-width: 820px; margin: 0 auto;">
+                        <p class="lead text-slate">In today's digital age, our smartphones are essential tools for work, communication, and entertainment. One of the most common complaints among users is declining battery life. In this guide, we'll explore practical tips to keep your battery healthy.</p>
+                        
+                        <h3 class="fw-bold mt-5 mb-3 text-dark">1. Optimize Screen Brightness</h3>
+                        <p class="text-slate">The screen is often the biggest battery drain. Using auto-brightness or manually lowering it can significantly extend your daily usage time. Most modern phones have adaptive brightness settings that adjust based on ambient light, which can save up to 15% of battery life.</p>
+
+                        <h3 class="fw-bold mt-5 mb-3 text-dark">2. Manage Background Apps</h3>
+                        <p class="text-slate">Many apps continue to run and refresh in the background, consuming power. Go to your settings and disable background refresh for apps you don't use frequently. This simple step can save a significant amount of battery over time.</p>
+
+                        <div class="bg-cream p-4 border-start border-4 border-clay my-5 rounded-lg">
+                            <p class="mb-0 fs-5 text-dark fst-italic">"A healthy battery habit can double the lifespan of your device's internal components and save you money on replacements."</p>
+                            <p class="mb-0 mt-2 fw-semibold text-slate">— Tech Expert</p>
+                        </div>
+
+                        <h3 class="fw-bold mt-5 mb-3 text-dark">3. Use Dark Mode</h3>
+                        <p class="text-slate">If your phone has an OLED or AMOLED screen, using dark mode can save power because the pixels representing black are completely turned off. This can extend battery life by up to 30% on compatible devices.</p>
+
+                        <div class="row g-3 my-4">
+                            <div class="col-md-4">
+                                <div class="p-3 bg-cream rounded-lg text-center">
+                                    <i class="fas fa-sun fa-2x text-clay mb-2"></i>
+                                    <p class="fw-bold mb-0 text-dark">Light Mode</p>
+                                    <small class="text-slate">Uses more battery</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-cream rounded-lg text-center">
+                                    <i class="fas fa-moon fa-2x text-clay mb-2"></i>
+                                    <p class="fw-bold mb-0 text-dark">Dark Mode</p>
+                                    <small class="text-slate">Saves battery</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-cream rounded-lg text-center">
+                                    <i class="fas fa-bolt fa-2x text-clay mb-2"></i>
+                                    <p class="fw-bold mb-0 text-dark">Up to 30%</p>
+                                    <small class="text-slate">Battery savings</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="fw-bold mt-5 mb-3 text-dark">4. Turn Off Unnecessary Connectivity</h3>
+                        <p class="text-slate">Bluetooth, Wi-Fi, and GPS can drain your battery quickly when not in use. Turn them off when you don't need them, and your battery will thank you.</p>
+
+                        <h3 class="fw-bold mt-5 mb-3 text-dark">5. Update Your Apps and OS</h3>
+                        <p class="text-slate">Software updates often include battery optimization improvements. Keep your apps and operating system up to date for the best performance and efficiency.</p>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="d-flex gap-2 flex-wrap mt-5" style="max-width: 820px; margin: 0 auto;">
+                        <span class="fw-semibold text-dark me-2">Tags:</span>
+                        <span class="badge bg-lavender text-dark">Smartphone</span>
+                        <span class="badge bg-mint text-dark">Battery Life</span>
+                        <span class="badge bg-sky text-dark">Device Care</span>
+                        <span class="badge bg-peach text-dark">Tips</span>
+                    </div>
+
+                    <!-- Share Buttons -->
+                    <div class="d-flex align-items-center gap-3 flex-wrap border-top border-bottom py-4 mt-4" style="max-width: 820px; margin: 0 auto;">
+                        <span class="fw-bold text-dark">Share this article:</span>
+                        <a href="#" class="btn btn-outline-custom btn-sm rounded-full" style="padding: 0.3rem 0.8rem;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-custom btn-sm rounded-full" style="padding: 0.3rem 0.8rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-custom btn-sm rounded-full" style="padding: 0.3rem 0.8rem;"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="btn btn-outline-custom btn-sm rounded-full" style="padding: 0.3rem 0.8rem;"><i class="fas fa-envelope"></i></a>
+                    </div>
+
+                    <!-- Author Bio -->
+                    <div class="d-flex flex-wrap align-items-center gap-4 p-4 bg-cream rounded-lg mt-5" style="max-width: 820px; margin: 0 auto;">
+                        <img src="https://i.pravatar.cc/80?u=admin" class="rounded-circle" width="72" height="72" alt="Author">
+                        <div>
+                            <h5 class="fw-bold mb-1 text-dark">Written by Admin</h5>
+                            <p class="text-slate mb-0">Tech enthusiast and certified technician with over 15 years of experience in the electronics repair industry.</p>
+                        </div>
+                    </div>
+
+                    <!-- Related Posts -->
+                    <div class="mt-5" style="max-width: 820px; margin: 2rem auto 0;">
+                        <h3 class="fw-bold mb-4 text-dark">You might also like</h3>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card-pastel p-0 overflow-hidden h-100">
+                                    <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=400&q=80" alt="Related" class="img-fluid w-100" style="height: 180px; object-fit: cover;">
+                                    <div class="p-3">
+                                        <span class="badge bg-mint text-dark mb-2">Device Care</span>
+                                        <h6 class="fw-bold mb-1">
+                                            <a href="blog-laptop-signs.html" class="text-dark text-decoration-none hover-clay">5 Signs Your Laptop Needs a Professional Service</a>
+                                        </h6>
+                                        <small class="text-slate"><i class="far fa-calendar me-1"></i> June 18, 2026</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card-pastel p-0 overflow-hidden h-100">
+                                    <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=400&q=80" alt="Related" class="img-fluid w-100" style="height: 180px; object-fit: cover;">
+                                    <div class="p-3">
+                                        <span class="badge bg-lavender text-dark mb-2">Tech News</span>
+                                        <h6 class="fw-bold mb-1">
+                                            <a href="blog-ssd-upgrade.html" class="text-dark text-decoration-none hover-clay">SSD vs HDD: Why You Should Upgrade</a>
+                                        </h6>
+                                        <small class="text-slate"><i class="far fa-calendar me-1"></i> June 12, 2026</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comments -->
+                    <div class="mt-5" style="max-width: 820px; margin: 2rem auto 0;">
+                        <h3 class="fw-bold mb-4 text-dark">Comments (4)</h3>
+                        
+                        <div class="mb-4">
+                            <div class="d-flex gap-3 mb-4">
+                                <img src="https://i.pravatar.cc/40?u=comment1" class="rounded-circle" width="40" height="40" alt="User">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <h6 class="fw-bold mb-0 text-dark">John Smith</h6>
+                                        <small class="text-slate">• June 20, 2026</small>
+                                    </div>
+                                    <p class="text-slate mt-1 mb-0">Great tips! I've been using dark mode and it really helps.</p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3 mb-4 ps-5">
+                                <img src="https://i.pravatar.cc/40?u=comment2" class="rounded-circle" width="40" height="40" alt="User">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <h6 class="fw-bold mb-0 text-dark">Sarah Johnson</h6>
+                                        <small class="text-slate">• June 20, 2026</small>
+                                    </div>
+                                    <p class="text-slate mt-1 mb-0">Thanks for the detailed guide! Very helpful.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comment Form -->
+                        <div class="card-pastel mt-4">
+                            <h5 class="fw-bold mb-3 text-dark">Leave a Comment</h5>
+                            <div class="alert alert-success d-none" id="comment-success" role="alert">
+                                <i class="fas fa-check-circle me-2"></i> Your comment has been posted successfully!
+                            </div>
+                            <form id="commentForm">
+                                <div class="mb-3">
+                                    <textarea class="form-control form-control-custom" rows="4" placeholder="Write your comment here..." required></textarea>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control form-control-custom" placeholder="Your Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="email" class="form-control form-control-custom" placeholder="Your Email" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary-custom">
+                                    <i class="fas fa-paper-plane me-2"></i> Post Comment
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-brand">
+                        <i class="fas fa-microchip"></i>
+                        Electro<span>Fix</span>
+                    </h3>
+                    <p class="footer-text">Your trusted partner for all electronic repair needs.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Track Repair</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="footer-text small">Subscribe to get tech tips and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-custom" placeholder="Email address" required>
+                            <button class="btn btn-primary-custom" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ElectroFix. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <!-- Comment Form Handling -->
+    <script>
+        (function() {
+            'use strict';
+            const form = document.getElementById('commentForm');
+            const successBox = document.getElementById('comment-success');
+            if (!form) return;
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    return;
+                }
+
+                if (successBox) {
+                    successBox.classList.remove('d-none');
+                    successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                form.reset();
+                form.classList.remove('was-validated');
+
+                // Hide the success message again after a few seconds
+                setTimeout(function() {
+                    if (successBox) successBox.classList.add('d-none');
+                }, 5000);
+            });
+        })();
+    </script>
+
+</body>
+</html>

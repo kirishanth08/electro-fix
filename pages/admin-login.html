@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | ElectroFix</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    
+    <!-- Theme Initialization - Prevent Flash of White -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+            if (!savedTheme) {
+                localStorage.setItem('theme', theme);
+            }
+        })();
+    </script>
+    
+    <style>
+        /* ============================================
+           ADMIN LOGIN PAGE SPECIFIC STYLES
+           ============================================ */
+        body {
+            background: var(--bg-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .admin-login-wrapper {
+            width: 100%;
+            max-width: 420px;
+            padding: 1.5rem;
+        }
+
+        .admin-login-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(108,126,149,0.1);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative corner accent */
+        .admin-login-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(222,155,135,0.08), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .admin-login-card::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(222,155,135,0.06), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Brand */
+        .admin-login-card .brand {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-login-card .brand .brand-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--pastel-lavender);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-size: 2rem;
+            color: var(--pastel-text);
+            transition: var(--transition-fast);
+        }
+
+        .admin-login-card .brand .brand-icon:hover {
+            transform: rotate(-10deg) scale(1.05);
+        }
+
+        .admin-login-card .brand h3 {
+            font-weight: 800;
+            color: var(--pastel-text);
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .admin-login-card .brand h3 span {
+            color: var(--pastel-clay);
+        }
+
+        .admin-login-card .brand p {
+            color: var(--pastel-slate);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* Form */
+        .admin-login-card .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--pastel-text);
+        }
+
+        .admin-login-card .form-control-custom {
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(108,126,149,0.15);
+            background: var(--bg-body);
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            transition: var(--transition-fast);
+            color: var(--pastel-text);
+        }
+
+        .admin-login-card .form-control-custom:focus {
+            border-color: var(--pastel-clay);
+            box-shadow: 0 0 0 3px rgba(201,139,121,0.12);
+            outline: none;
+            background: var(--bg-card);
+        }
+
+        .admin-login-card .form-control-custom::placeholder {
+            color: var(--pastel-slate);
+            opacity: 0.6;
+        }
+
+        .admin-login-card .form-check-label {
+            color: var(--pastel-slate);
+            font-size: 0.85rem;
+        }
+
+        .admin-login-card .btn-primary-custom {
+            background: var(--pastel-lavender);
+            color: var(--pastel-text);
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            box-shadow: 0 4px 14px rgba(232,229,242,0.4);
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-login-card .btn-primary-custom:hover {
+            background: #807b92;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(232,229,242,0.5);
+        }
+
+        .admin-login-card .btn-primary-custom:active {
+            transform: translateY(0);
+        }
+
+        /* Register Link */
+        .admin-login-card .register-link {
+            color: var(--pastel-clay);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-fast);
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-login-card .register-link:hover {
+            color: #C98B79;
+            text-decoration: underline;
+        }
+
+        /* Back Link */
+        .admin-login-card .back-link {
+            color: var(--pastel-slate);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-login-card .back-link:hover {
+            color: var(--pastel-clay);
+            transform: translateX(-3px);
+        }
+
+        /* Divider */
+        .admin-login-card .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            color: var(--pastel-slate);
+            font-size: 0.8rem;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-login-card .divider::before,
+        .admin-login-card .divider::after {
+            content: '';
+            flex: 1;
+            max-width: 80px;
+            height: 1px;
+            background: rgba(108,126,149,0.15);
+        }
+
+        /* Admin Footer Note */
+        .admin-login-card .admin-note {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--pastel-slate);
+            opacity: 0.6;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Dark mode form input fixes */
+        [data-theme="dark"] .admin-login-card .form-control-custom {
+            background: var(--bg-body);
+            color: var(--pastel-text);
+            border-color: rgba(108,126,149,0.3);
+        }
+
+        [data-theme="dark"] .admin-login-card .form-control-custom:focus {
+            background: var(--bg-card);
+            color: var(--pastel-text);
+            border-color: var(--pastel-clay);
+            box-shadow: 0 0 0 3px rgba(201,139,121,0.15);
+        }
+
+        [data-theme="dark"] .admin-login-card .form-control-custom::placeholder {
+            color: var(--pastel-slate);
+            opacity: 0.6;
+        }
+
+        [data-theme="dark"] .admin-login-card .form-control-custom:-webkit-autofill,
+        [data-theme="dark"] .admin-login-card .form-control-custom:-webkit-autofill:hover,
+        [data-theme="dark"] .admin-login-card .form-control-custom:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--pastel-text);
+            -webkit-box-shadow: 0 0 0 1000px var(--bg-body) inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        [data-theme="dark"] .admin-login-card .form-check-input {
+            background-color: var(--bg-body);
+            border-color: rgba(108,126,149,0.3);
+        }
+
+        [data-theme="dark"] .admin-login-card .form-check-input:checked {
+            background-color: var(--pastel-clay);
+            border-color: var(--pastel-clay);
+        }
+
+        [data-theme="dark"] .admin-login-card .brand .brand-icon {
+            background: var(--pastel-lavender);
+            color: var(--pastel-text);
+        }
+
+        /* Theme Toggle - Fixed position */
+        .theme-toggle-fixed {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 1000;
+            background: var(--bg-card);
+            border: 1px solid rgba(108,126,149,0.1);
+            border-radius: var(--radius-full);
+            padding: 0.5rem 1rem;
+            color: var(--pastel-text);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-toggle-fixed:hover {
+            transform: scale(0.95);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle-fixed i {
+            transition: transform 0.5s ease;
+        }
+
+        [data-theme="dark"] .theme-toggle-fixed i {
+            transform: rotate(360deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .admin-login-wrapper {
+                padding: 1rem;
+            }
+            
+            .admin-login-card {
+                padding: 1.5rem 1.25rem;
+            }
+            
+            .admin-login-card .brand .brand-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 1.5rem;
+            }
+            
+            .admin-login-card .brand h3 {
+                font-size: 1.25rem;
+            }
+            
+            body {
+                padding: 0.5rem 0;
+            }
+            
+            .theme-toggle-fixed {
+                top: 1rem;
+                right: 1rem;
+                padding: 0.3rem 0.7rem;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Theme + RTL Toggle -->
+    <div style="position:fixed; top:1.5rem; right:1.5rem; z-index:1000; display:flex; gap:0.5rem;">
+        <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+            <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
+        </button>
+        <button class="theme-toggle-fixed" aria-label="Toggle theme" style="position:static;">
+            <i class="fas fa-moon"></i>
+            <span class="d-none d-sm-inline">Dark</span>
+        </button>
+    </div>
+
+    <!-- Admin Login Content -->
+    <div class="admin-login-wrapper">
+        <div class="admin-login-card">
+            <!-- Brand -->
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3>Electro<span>Fix</span></h3>
+                <p>Administrator Login</p>
+            </div>
+
+            <!-- Demo Credentials -->
+            <div class="alert alert-info small mb-3" role="alert">
+                <i class="fas fa-info-circle me-1"></i> <strong>Demo credentials</strong><br>
+                Username: <code>admin</code><br>
+                Password: <code>admin123</code>
+            </div>
+
+            <!-- Login Error -->
+            <div class="alert alert-danger small mb-3 d-none" id="admin-login-error" role="alert">
+                <i class="fas fa-exclamation-circle me-1"></i> Invalid username or password. Please try the demo credentials above.
+            </div>
+
+            <!-- Login Form -->
+            <form id="adminLoginForm" action="admin-dashboard.html" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="admin-username" class="form-control form-control-custom" placeholder="Enter your username" required>
+                    <div class="invalid-feedback">Please enter your username.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="admin-password" class="form-control form-control-custom" placeholder="Enter your password" required>
+                    <div class="invalid-feedback">Please enter your password.</div>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="remember">
+                    <label class="form-check-label" for="remember">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary-custom">
+                    <i class="fas fa-sign-in-alt me-2"></i> Login
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">OR</div>
+
+            <!-- Register Link -->
+            <div class="text-center">
+                <p class="text-slate mb-2" style="font-size: 0.9rem;">
+                    Don't have an admin account?
+                </p>
+                <a href="admin-register.html" class="register-link">
+                    <i class="fas fa-user-plus me-2"></i> Register as Admin
+                </a>
+            </div>
+
+            <!-- Back to Home -->
+            <div class="text-center mt-3">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+
+            <!-- Admin Note -->
+            <div class="admin-note">
+                <i class="fas fa-shield-alt me-1"></i> This area is restricted to authorized personnel only
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    
+    <!-- Theme Toggle & Form Validation -->
+    <script>
+        (function() {
+            'use strict';
+            
+            // Theme Toggle
+            const themeToggle = document.querySelector('.theme-toggle-fixed');
+            
+            function updateToggleUI(theme) {
+                if (!themeToggle) return;
+                const icon = themeToggle.querySelector('i');
+                const text = themeToggle.querySelector('span');
+                
+                if (icon) {
+                    icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+                }
+                if (text) {
+                    text.textContent = theme === 'dark' ? ' Light' : ' Dark';
+                }
+            }
+
+            if (themeToggle) {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                updateToggleUI(currentTheme);
+
+                themeToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const current = document.documentElement.getAttribute('data-theme');
+                    const newTheme = current === 'dark' ? 'light' : 'dark';
+                    
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    localStorage.setItem('theme', newTheme);
+                    updateToggleUI(newTheme);
+                    
+                    console.log('Theme changed to:', newTheme);
+                });
+            }
+
+            // Form Validation + Demo Login Check
+            const DEMO_USERNAME = 'admin';
+            const DEMO_PASSWORD = 'admin123';
+
+            const form = document.getElementById('adminLoginForm');
+            const errorBox = document.getElementById('admin-login-error');
+
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    if (!form.checkValidity()) {
+                        form.classList.add('was-validated');
+                        return;
+                    }
+
+                    const username = document.getElementById('admin-username').value.trim().toLowerCase();
+                    const password = document.getElementById('admin-password').value;
+
+                    if (username === DEMO_USERNAME && password === DEMO_PASSWORD) {
+                        errorBox.classList.add('d-none');
+                        window.location.href = form.getAttribute('action');
+                    } else {
+                        errorBox.classList.remove('d-none');
+                    }
+                }, false);
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Repair Request | ElectroFix</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <!-- Theme Initialization - Prevent Flash of White -->
+<script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+</head>
+<body>
+
+    <!-- Dashboard Wrapper -->
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="sidebar-brand">
+                <i class="fas fa-microchip"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard-home.html" class="sidebar-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="dashboard-submit.html" class="sidebar-link active">
+                    <i class="fas fa-plus-circle"></i> Submit Repair
+                </a>
+                <a href="dashboard-track.html" class="sidebar-link">
+                    <i class="fas fa-search-location"></i> Track Repair
+                </a>
+                <a href="dashboard-history.html" class="sidebar-link">
+                    <i class="fas fa-history"></i> Repair History
+                </a>
+                <a href="invoice.html" class="sidebar-link">
+                    <i class="fas fa-file-invoice-dollar"></i> Invoices
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="profile.html" class="sidebar-link">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="index.html" class="sidebar-link">
+                    <i class="fas fa-arrow-left"></i> Back to Website
+                </a>
+                <a href="login.html" class="sidebar-link text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div>
+                    <h2>Submit Repair Request</h2>
+                    <p>Fill in the details below to submit a repair request</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+                        <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
+                    </button>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                    <span class="d-none d-sm-inline ms-1">Dark</span>
+                </button>
+                </div>
+            </header>
+
+            <!-- Form Card -->
+            <div class="form-card">
+                <!-- Stepper -->
+                <div class="stepper-wrapper">
+                    <div class="step-item active" data-step="1">
+                        <span class="step-number">1</span> Device Info
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <span class="step-number">2</span> Service Type
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <span class="step-number">3</span> Contact
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <span class="step-number">4</span> Confirm
+                    </div>
+                </div>
+
+                <!-- Form Body -->
+                <div class="form-body">
+                    <form id="repair-request-form" class="needs-validation" novalidate>
+                        <!-- Step 1: Device Info -->
+                        <div class="tab-pane active" id="step1">
+                            <h4 class="fw-bold mb-4 text-dark">Tell us about your device</h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Device Type <span class="text-clay">*</span></label>
+                                    <select id="deviceType" class="form-select form-control-custom" required>
+                                        <option value="">Select Device</option>
+                                        <option>Smartphone</option>
+                                        <option>Laptop</option>
+                                        <option>Tablet</option>
+                                        <option>Desktop PC</option>
+                                        <option>Smart TV</option>
+                                        <option>Gaming Console</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a device type.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Brand <span class="text-clay">*</span></label>
+                                    <input id="deviceBrand" type="text" class="form-control form-control-custom" placeholder="e.g. Apple, Samsung" required>
+                                    <div class="invalid-feedback">Please enter the brand.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Model <span class="text-clay">*</span></label>
+                                    <input id="deviceModel" type="text" class="form-control form-control-custom" placeholder="e.g. iPhone 14 Pro" required>
+                                    <div class="invalid-feedback">Please enter the model.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Urgency</label>
+                                    <select id="urgency" class="form-select form-control-custom">
+                                        <option>Standard (2-3 Days)</option>
+                                        <option>Express (Same Day)</option>
+                                        <option>Urgent (While you wait)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Describe the Issue <span class="text-clay">*</span></label>
+                                    <textarea id="issueDescription" class="form-control form-control-custom" rows="4" placeholder="e.g. Cracked screen, won't turn on..." required style="resize: vertical;"></textarea>
+                                    <div class="invalid-feedback">Please describe the issue.</div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end mt-4">
+                                <button type="button" class="btn btn-primary-custom btn-next px-5" data-next="step2">
+                                    Next Step <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Service Type -->
+                        <div class="tab-pane" id="step2">
+                            <h4 class="fw-bold mb-4 text-dark">How would you like to get it to us?</h4>
+                            <div class="row g-4 mb-4">
+                                <div class="col-md-6">
+                                    <div class="service-type-card selected" data-value="dropoff">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="serviceType" id="bringIn" value="dropoff" checked>
+                                            <label class="form-check-label fw-bold" for="bringIn">
+                                                I will bring it in
+                                            </label>
+                                        </div>
+                                        <p class="service-description">Drop off your device at our shop during opening hours. Free service.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="service-type-card" data-value="pickup">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="serviceType" id="pickup" value="pickup">
+                                            <label class="form-check-label fw-bold" for="pickup">
+                                                Home Pickup
+                                            </label>
+                                        </div>
+                                        <p class="service-description">We'll collect the device from your address. Additional $10 fee applies.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-custom btn-prev px-4" data-prev="step1">
+                                    <i class="fas fa-arrow-left me-2"></i> Back
+                                </button>
+                                <button type="button" class="btn btn-primary-custom btn-next px-5" data-next="step3">
+                                    Next Step <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Contact -->
+                        <div class="tab-pane" id="step3">
+                            <h4 class="fw-bold mb-4 text-dark">Confirm your contact info</h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Full Name</label>
+                                    <input type="text" class="form-control form-control-custom" value="John Doe" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" class="form-control form-control-custom" value="john@example.com" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Phone</label>
+                                    <input type="tel" class="form-control form-control-custom" value="+1 234 567 890" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Preferred Contact</label>
+                                    <select id="preferredContact" class="form-select form-control-custom">
+                                        <option>Email</option>
+                                        <option>Phone</option>
+                                        <option>SMS</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-custom btn-prev px-4" data-prev="step2">
+                                    <i class="fas fa-arrow-left me-2"></i> Back
+                                </button>
+                                <button type="button" class="btn btn-primary-custom btn-next px-5" data-next="step4">
+                                    Review &amp; Submit <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Confirm -->
+                        <div class="tab-pane" id="step4">
+                            <h4 class="fw-bold mb-4 text-dark">Review your request</h4>
+                            
+                            <div class="review-summary">
+                                <div class="summary-row">
+                                    <span class="summary-label">Device:</span>
+                                    <span class="summary-value" id="reviewDevice">—</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Issue:</span>
+                                    <span class="summary-value" id="reviewIssue">—</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Urgency:</span>
+                                    <span class="summary-value" id="reviewUrgency">—</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Service Type:</span>
+                                    <span class="summary-value" id="reviewServiceType">—</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Contact:</span>
+                                    <span class="summary-value" id="reviewContact">John Doe (john@example.com)</span>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info d-flex align-items-center" role="alert">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <div>By submitting this request, you agree to our <a href="#" class="text-clay fw-semibold">Terms of Service</a> and <a href="#" class="text-clay fw-semibold">Privacy Policy</a>.</div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-custom btn-prev px-4" data-prev="step3">
+                                    <i class="fas fa-arrow-left me-2"></i> Back
+                                </button>
+                                <button type="submit" class="btn btn-primary-custom px-5 py-3 fw-bold" id="submitBtn">
+                                    <i class="fas fa-paper-plane me-2"></i> Submit Repair Request
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade success-modal" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Request Submitted!</h3>
+                <p>Your repair request (Job #2045) has been successfully submitted. You can track its status in the dashboard.</p>
+                <div>
+                    <a href="dashboard-home.html" class="btn btn-primary-custom px-5 py-2">
+                        <i class="fas fa-home me-2"></i> Go to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+    
+    <!-- Form Logic -->
+    <script>
+        (function() {
+            'use strict';
+
+            // Stepper Navigation
+            const steps = document.querySelectorAll('.step-item');
+            const panes = document.querySelectorAll('.tab-pane');
+            let currentStep = 1;
+
+            function showStep(step) {
+                // Update step indicators
+                steps.forEach((item, index) => {
+                    const stepNum = index + 1;
+                    item.classList.remove('active', 'completed');
+                    if (stepNum < step) {
+                        item.classList.add('completed');
+                    } else if (stepNum === step) {
+                        item.classList.add('active');
+                    }
+                });
+
+                // Update panes
+                panes.forEach((pane) => {
+                    pane.classList.remove('active');
+                });
+                document.getElementById('step' + step).classList.add('active');
+
+                currentStep = step;
+            }
+
+            // Validate all required fields inside a given step pane.
+            // Returns true if the step is OK to leave, otherwise marks
+            // invalid fields and returns false.
+            function validateStep(paneEl) {
+                const fields = paneEl.querySelectorAll('[required]');
+                let valid = true;
+                fields.forEach(function(field) {
+                    // Radio groups: valid if at least one in the group is checked
+                    if (field.type === 'radio') {
+                        const group = paneEl.querySelectorAll('input[name="' + field.name + '"]');
+                        const checked = Array.from(group).some(r => r.checked);
+                        if (!checked) valid = false;
+                        return;
+                    }
+                    if (!field.checkValidity() || field.value.trim() === '') {
+                        valid = false;
+                        field.classList.add('is-invalid');
+                        field.reportValidity && field.reportValidity();
+                    } else {
+                        field.classList.remove('is-invalid');
+                    }
+                });
+                return valid;
+            }
+
+            // Populate the "Review your request" step with what was
+            // actually entered/selected, instead of static placeholder text.
+            function populateReview() {
+                const deviceType = document.getElementById('deviceType');
+                const deviceBrand = document.getElementById('deviceBrand');
+                const deviceModel = document.getElementById('deviceModel');
+                const urgency = document.getElementById('urgency');
+                const issueDescription = document.getElementById('issueDescription');
+                const preferredContact = document.getElementById('preferredContact');
+                const selectedService = document.querySelector('input[name="serviceType"]:checked');
+
+                const reviewDevice = document.getElementById('reviewDevice');
+                const reviewIssue = document.getElementById('reviewIssue');
+                const reviewUrgency = document.getElementById('reviewUrgency');
+                const reviewServiceType = document.getElementById('reviewServiceType');
+                const reviewContact = document.getElementById('reviewContact');
+
+                if (reviewDevice) {
+                    const type = deviceType && deviceType.value ? deviceType.value : '—';
+                    const brand = deviceBrand && deviceBrand.value.trim();
+                    const model = deviceModel && deviceModel.value.trim();
+                    const details = [brand, model].filter(Boolean).join(' ');
+                    reviewDevice.textContent = details ? type + ' (' + details + ')' : type;
+                }
+                if (reviewIssue) {
+                    reviewIssue.textContent = (issueDescription && issueDescription.value.trim()) || '—';
+                }
+                if (reviewUrgency) {
+                    reviewUrgency.textContent = (urgency && urgency.value) || '—';
+                }
+                if (reviewServiceType) {
+                    let label = '—';
+                    if (selectedService) {
+                        const card = selectedService.closest('.service-type-card');
+                        const cardLabel = card && card.querySelector('.form-check-label');
+                        label = cardLabel ? cardLabel.textContent.trim() : selectedService.value;
+                    }
+                    reviewServiceType.textContent = label;
+                }
+                if (reviewContact && preferredContact) {
+                    reviewContact.textContent = 'John Doe (john@example.com) via ' + preferredContact.value;
+                }
+            }
+
+            // Next button
+            document.querySelectorAll('.btn-next').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const currentPane = this.closest('.tab-pane');
+                    if (currentPane && !validateStep(currentPane)) {
+                        currentPane.classList.add('was-validated');
+                        return; // Block advancing until required fields are filled
+                    }
+
+                    const next = parseInt(this.dataset.next.replace('step', ''));
+                    if (next === 4) populateReview();
+                    showStep(next);
+                });
+            });
+
+            // Previous button
+            document.querySelectorAll('.btn-prev').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const prev = parseInt(this.dataset.prev.replace('step', ''));
+                    showStep(prev);
+                });
+            });
+
+            // Service Type Card Selection
+            document.querySelectorAll('.service-type-card').forEach(function(card) {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.service-type-card').forEach(function(c) {
+                        c.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    const radio = this.querySelector('input[type="radio"]');
+                    if (radio) {
+                        radio.checked = true;
+                    }
+                });
+            });
+
+            // Form Submission
+            const form = document.getElementById('repair-request-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.checkValidity()) {
+                    const modal = new bootstrap.Modal(document.getElementById('successModal'));
+                    modal.show();
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+
+            // Initialize - show first step
+            showStep(1);
+
+        })();
+    </script>
+</body>
+</html>

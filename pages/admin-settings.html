@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings | ElectroFix</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+</head>
+<body>
+
+    <!-- Admin Wrapper -->
+    <div class="admin-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="admin-dashboard.html" class="admin-brand">
+                <i class="fas fa-microchip"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+                <small class="d-block text-slate">Admin Panel</small>
+            </a>
+
+            <nav class="admin-nav">
+                <a href="admin-dashboard.html" class="admin-link">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="admin-repairs.html" class="admin-link">
+                    <i class="fas fa-tools"></i> Repairs
+                    <span class="badge bg-clay text-white ms-auto">12</span>
+                </a>
+                <a href="admin-users.html" class="admin-link">
+                    <i class="fas fa-users"></i> Users
+                    <span class="badge bg-clay text-white ms-auto">48</span>
+                </a>
+                <a href="admin-invoices.html" class="admin-link">
+                    <i class="fas fa-file-invoice-dollar"></i> Invoices
+                    <span class="badge bg-clay text-white ms-auto">5</span>
+                </a>
+                <a href="admin-settings.html" class="admin-link active">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                
+                <div class="admin-divider"></div>
+                
+                <a href="index.html" class="admin-link">
+                    <i class="fas fa-arrow-left"></i> Back to Website
+                </a>
+                <a href="admin-login.html" class="admin-link text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Header -->
+            <header class="admin-header">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage system settings and preferences</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+                        <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
+                    </button>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                    <span class="d-none d-sm-inline ms-1">Dark</span>
+                </button>
+                </div>
+            </header>
+
+            <!-- Settings Tabs -->
+            <div class="admin-card">
+                <ul class="nav nav-tabs admin-tabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab">
+                            <i class="fas fa-globe me-2"></i> General
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#business" type="button" role="tab">
+                            <i class="fas fa-store me-2"></i> Business
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#payment" type="button" role="tab">
+                            <i class="fas fa-credit-card me-2"></i> Payment
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#notifications" type="button" role="tab">
+                            <i class="fas fa-bell me-2"></i> Notifications
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#security" type="button" role="tab">
+                            <i class="fas fa-shield-alt me-2"></i> Security
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content p-4">
+                    <!-- General Settings -->
+                    <div class="tab-pane fade show active" id="general" role="tabpanel">
+                        <h5 class="fw-bold mb-4 text-dark">General Settings</h5>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Site Name</label>
+                                    <input type="text" class="form-control form-control-custom" value="ElectroFix">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Tagline</label>
+                                    <input type="text" class="form-control form-control-custom" value="Premium Electronics Repair">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Support Email</label>
+                                    <input type="email" class="form-control form-control-custom" value="support@electrofix.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Support Phone</label>
+                                    <input type="tel" class="form-control form-control-custom" value="+1 (234) 567-890">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Address</label>
+                                    <input type="text" class="form-control form-control-custom" value="123 Tech Lane, Silicon Valley, CA 94000">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Default Currency</label>
+                                    <select class="form-select form-control-custom">
+                                        <option selected>USD ($)</option>
+                                        <option>EUR (€)</option>
+                                        <option>GBP (£)</option>
+                                        <option>CAD ($)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom">
+                                        <i class="fas fa-save me-2"></i> Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Business Settings -->
+                    <div class="tab-pane fade" id="business" role="tabpanel">
+                        <h5 class="fw-bold mb-4 text-dark">Business Settings</h5>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Business Name</label>
+                                    <input type="text" class="form-control form-control-custom" value="ElectroFix LLC">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Tax ID / VAT</label>
+                                    <input type="text" class="form-control form-control-custom" value="12-3456789">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Operating Hours</label>
+                                    <input type="text" class="form-control form-control-custom" value="Mon-Fri: 9AM-6PM, Sat: 10AM-4PM">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Holidays</label>
+                                    <input type="text" class="form-control form-control-custom" placeholder="e.g. Dec 25, Jan 1">
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="walkins" checked>
+                                        <label class="form-check-label text-slate" for="walkins">
+                                            Allow walk-in customers
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="pickup" checked>
+                                        <label class="form-check-label text-slate" for="pickup">
+                                            Offer home pickup service
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom">
+                                        <i class="fas fa-save me-2"></i> Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Payment Settings -->
+                    <div class="tab-pane fade" id="payment" role="tabpanel">
+                        <h5 class="fw-bold mb-4 text-dark">Payment Settings</h5>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Stripe API Key</label>
+                                    <input type="password" class="form-control form-control-custom" value="sk_test_xxxxxxxxxxxxxxxx">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Stripe Publishable Key</label>
+                                    <input type="password" class="form-control form-control-custom" value="pk_test_xxxxxxxxxxxxxxxx">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">PayPal Client ID</label>
+                                    <input type="password" class="form-control form-control-custom" value="XXXXXXXXXXXXXXX">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">PayPal Secret</label>
+                                    <input type="password" class="form-control form-control-custom" value="XXXXXXXXXXXXXXX">
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="stripe" checked>
+                                        <label class="form-check-label text-slate" for="stripe">
+                                            Enable Stripe Payments
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="paypal" checked>
+                                        <label class="form-check-label text-slate" for="paypal">
+                                            Enable PayPal Payments
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="cash">
+                                        <label class="form-check-label text-slate" for="cash">
+                                            Accept Cash Payments
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom">
+                                        <i class="fas fa-save me-2"></i> Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="tab-pane fade" id="notifications" role="tabpanel">
+                        <h5 class="fw-bold mb-4 text-dark">Notification Settings</h5>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <h6 class="fw-bold text-dark">Email Notifications</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="newRepair" checked>
+                                        <label class="form-check-label text-slate" for="newRepair">
+                                            New repair request
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="statusUpdate" checked>
+                                        <label class="form-check-label text-slate" for="statusUpdate">
+                                            Repair status updates
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="paymentReceived" checked>
+                                        <label class="form-check-label text-slate" for="paymentReceived">
+                                            Payment received
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="invoiceReminder" checked>
+                                        <label class="form-check-label text-slate" for="invoiceReminder">
+                                            Invoice reminders
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <h6 class="fw-bold text-dark mt-3">SMS Notifications</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="smsRepair" checked>
+                                        <label class="form-check-label text-slate" for="smsRepair">
+                                            Repair ready for pickup
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="smsInvoice">
+                                        <label class="form-check-label text-slate" for="smsInvoice">
+                                            Invoice overdue
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom">
+                                        <i class="fas fa-save me-2"></i> Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Security Settings -->
+                    <div class="tab-pane fade" id="security" role="tabpanel">
+                        <h5 class="fw-bold mb-4 text-dark">Security Settings</h5>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Current Password</label>
+                                    <input type="password" class="form-control form-control-custom" placeholder="Enter current password">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">New Password</label>
+                                    <input type="password" class="form-control form-control-custom" placeholder="Enter new password">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Confirm Password</label>
+                                    <input type="password" class="form-control form-control-custom" placeholder="Confirm new password">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Two-Factor Authentication</label>
+                                    <select class="form-select form-control-custom">
+                                        <option>Disabled</option>
+                                        <option selected>Enabled (Email)</option>
+                                        <option>Enabled (Authenticator App)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="sessionTimeout" checked>
+                                        <label class="form-check-label text-slate" for="sessionTimeout">
+                                            Auto-logout after inactivity (30 minutes)
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="ipRestriction">
+                                        <label class="form-check-label text-slate" for="ipRestriction">
+                                            Restrict admin access to specific IPs
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom">
+                                        <i class="fas fa-save me-2"></i> Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ElectroFix</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+</head>
+<body>
+
+    <!-- Admin Wrapper -->
+    <div class="admin-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="admin-dashboard.html" class="admin-brand">
+                <i class="fas fa-microchip"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+                <small class="d-block text-slate">Admin Panel</small>
+            </a>
+
+            <nav class="admin-nav">
+                <a href="admin-dashboard.html" class="admin-link active">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="admin-repairs.html" class="admin-link">
+                    <i class="fas fa-tools"></i> Repairs
+                    <span class="badge bg-clay text-white ms-auto">12</span>
+                </a>
+                <a href="admin-users.html" class="admin-link">
+                    <i class="fas fa-users"></i> Users
+                    <span class="badge bg-clay text-white ms-auto">48</span>
+                </a>
+                <a href="admin-invoices.html" class="admin-link">
+                    <i class="fas fa-file-invoice-dollar"></i> Invoices
+                    <span class="badge bg-clay text-white ms-auto">5</span>
+                </a>
+                <a href="admin-settings.html" class="admin-link">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                
+                <div class="admin-divider"></div>
+                
+                <a href="index.html" class="admin-link">
+                    <i class="fas fa-arrow-left"></i> Back to Website
+                </a>
+                <a href="admin-login.html" class="admin-link text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Header -->
+            <header class="admin-header">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back, Admin</p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+                        <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
+                    </button>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                        <span class="d-none d-sm-inline ms-1">Dark</span>
+                    </button>
+                    <div class="admin-profile">
+                        <img src="https://i.pravatar.cc/40?u=admin" alt="Admin" class="rounded-circle" width="40" height="40">
+                        <span class="d-none d-sm-inline ms-2 fw-semibold">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon bg-lavender">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>24</h3>
+                        <p>Total Repairs</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-mint">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>18</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-peach">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>4</h3>
+                        <p>In Progress</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-rose">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>2</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-sky">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>48</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-clay">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>$4,280</h3>
+                        <p>Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts & Tables -->
+            <div class="row g-4">
+                <!-- Recent Repairs -->
+                <div class="col-lg-8">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h5>Recent Repairs</h5>
+                            <a href="admin-repairs.html" class="btn btn-outline-custom btn-sm">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Job #</th>
+                                        <th>Device</th>
+                                        <th>Customer</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="fw-bold">#2041</span></td>
+                                        <td>iPhone 14 Pro</td>
+                                        <td>John Doe</td>
+                                        <td><span class="status-badge in-progress">In Progress</span></td>
+                                        <td>Jun 24, 2026</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-custom">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="fw-bold">#2040</span></td>
+                                        <td>MacBook Pro M1</td>
+                                        <td>Sarah Smith</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td>Jun 23, 2026</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-custom">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="fw-bold">#2039</span></td>
+                                        <td>Samsung QLED</td>
+                                        <td>Mike Johnson</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>Jun 22, 2026</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-custom">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="fw-bold">#2038</span></td>
+                                        <td>iPad Air</td>
+                                        <td>Emily Davis</td>
+                                        <td><span class="status-badge in-progress">In Progress</span></td>
+                                        <td>Jun 21, 2026</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-custom">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="fw-bold">#2037</span></td>
+                                        <td>Dell XPS 15</td>
+                                        <td>Chris Wilson</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td>Jun 20, 2026</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-custom">View</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Stats -->
+                <div class="col-lg-4">
+                    <!-- Revenue Chart -->
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h5>Revenue Overview</h5>
+                        </div>
+                        <div class="text-center py-3">
+                            <div class="display-4 fw-bold text-clay">$4,280</div>
+                            <p class="text-slate">Total Revenue This Month</p>
+                            <div class="d-flex justify-content-center gap-4">
+                                <div>
+                                    <div class="small text-slate">This Week</div>
+                                    <div class="fw-bold">$1,240</div>
+                                </div>
+                                <div>
+                                    <div class="small text-slate">Last Week</div>
+                                    <div class="fw-bold">$980</div>
+                                </div>
+                                <div>
+                                    <div class="small text-slate">Growth</div>
+                                    <div class="fw-bold text-success">+26.5%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h5>Quick Actions</h5>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="admin-repairs.html" class="btn btn-primary-custom">
+                                <i class="fas fa-plus me-2"></i> New Repair
+                            </a>
+                            <a href="admin-users.html" class="btn btn-outline-custom">
+                                <i class="fas fa-user-plus me-2"></i> Add User
+                            </a>
+                            <a href="admin-invoices.html" class="btn btn-outline-custom">
+                                <i class="fas fa-file-invoice me-2"></i> Create Invoice
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/admin.js"></script>
+</body>
+</html>

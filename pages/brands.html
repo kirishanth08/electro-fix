@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supported Brands | ElectroFix</title>
+    <meta name="description" content="We repair all major brands including Apple, Samsung, HP, Dell, Sony, LG, Google, Microsoft, and more. Certified technicians with genuine parts.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    
+    <!-- Theme Initialization - Prevent Flash of White -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+            if (!savedTheme) {
+                localStorage.setItem('theme', theme);
+            }
+        })();
+    </script>
+    
+    <style>
+        /* ============================================
+           BRANDS PAGE SPECIFIC STYLES
+           ============================================ */
+        .brands-wrapper {
+            padding: 3rem 0;
+            background: var(--bg-body);
+            min-height: 70vh;
+        }
+        
+        .brands-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .brands-header h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            color: var(--pastel-text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .brands-header p {
+            color: var(--pastel-slate);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Brand Card */
+        .brand-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(108,126,149,0.08);
+            box-shadow: var(--shadow-sm);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            height: 100%;
+            transition: var(--transition-slow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .brand-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(108,126,149,0.15);
+        }
+        
+        .brand-card .brand-icon {
+            font-size: 3.5rem;
+            color: var(--pastel-clay);
+            margin-bottom: 0.75rem;
+            transition: var(--transition-fast);
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .brand-card:hover .brand-icon {
+            transform: scale(1.08);
+            color: var(--pastel-clay);
+        }
+        
+        .brand-card .brand-icon .fa-apple,
+        .brand-card .brand-icon .fa-google,
+        .brand-card .brand-icon .fa-windows {
+            font-size: 3.5rem;
+        }
+        
+        .brand-card h4 {
+            font-weight: 700;
+            color: var(--pastel-text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .brand-card p {
+            color: var(--pastel-slate);
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+        
+        /* Brand Card Variants with colored borders */
+        .brand-card.brand-apple:hover { border-color: #A2A2A2; }
+        .brand-card.brand-samsung:hover { border-color: #1428A0; }
+        .brand-card.brand-hp:hover { border-color: #0096D6; }
+        .brand-card.brand-dell:hover { border-color: #007DB8; }
+        .brand-card.brand-sony:hover { border-color: #000000; }
+        .brand-card.brand-lg:hover { border-color: #A50034; }
+        .brand-card.brand-google:hover { border-color: #4285F4; }
+        .brand-card.brand-microsoft:hover { border-color: #00A4EF; }
+        .brand-card.brand-asus:hover { border-color: #00539B; }
+        .brand-card.brand-lenovo:hover { border-color: #E2231A; }
+        .brand-card.brand-acer:hover { border-color: #83BE3C; }
+        .brand-card.brand-nintendo:hover { border-color: #E60012; }
+        
+        /* Stats Section */
+        .brands-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .brands-stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(108,126,149,0.08);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-fast);
+        }
+        
+        .brands-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .brands-stat .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Roboto Mono', monospace;
+            color: var(--pastel-text);
+        }
+        
+        .brands-stat .label {
+            color: var(--pastel-slate);
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .brands-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .brands-wrapper {
+                padding: 2rem 0;
+            }
+            
+            .brands-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .brand-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .brand-card .brand-icon {
+                font-size: 2.8rem;
+            }
+            
+            .brands-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .brands-stat .number {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .brands-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .brand-card {
+                padding: 1.25rem 0.75rem;
+            }
+            
+            .brand-card .brand-icon {
+                font-size: 2.2rem;
+                width: 48px;
+                height: 48px;
+            }
+            
+            .brand-card h4 {
+                font-size: 1rem;
+            }
+            
+            .brands-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+            
+            .brands-stat {
+                padding: 1rem;
+            }
+            
+            .brands-stat .number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-microchip me-2"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    
+                    <!-- Theme Toggle Button -->
+                    <li class="nav-item ms-lg-2">
+                        <button class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <span class="d-none d-sm-inline ms-1">Dark</span>
+                        </button>
+                    </li>
+                    
+                    <li class="nav-item ms-lg-2">
+                        <a href="login.html" class="btn btn-primary-custom">
+                            <i class="fas fa-user me-1"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Brands Content -->
+    <section class="brands-wrapper">
+        <div class="container">
+            <div class="brands-header">
+                <h1>Brands We Support</h1>
+                <p>We use genuine or high-quality certified parts for all major brands</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="brands-stats">
+                <div class="brands-stat">
+                    <div class="number">12+</div>
+                    <div class="label">Major Brands</div>
+                </div>
+                <div class="brands-stat">
+                    <div class="number">98%</div>
+                    <div class="label">Repair Success Rate</div>
+                </div>
+                <div class="brands-stat">
+                    <div class="number">500+</div>
+                    <div class="label">Device Models</div>
+                </div>
+                <div class="brands-stat">
+                    <div class="number">4.9⭐</div>
+                    <div class="label">Customer Rating</div>
+                </div>
+            </div>
+
+            <!-- Brands Grid -->
+            <div class="row g-4">
+                <!-- Apple -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-apple">
+                        <div class="brand-icon">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <h4>Apple</h4>
+                        <p>iPhone, iPad, MacBook, iMac</p>
+                    </div>
+                </div>
+                
+                <!-- Samsung -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-samsung">
+                        <div class="brand-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>Samsung</h4>
+                        <p>Galaxy S, Tab, Smart TVs</p>
+                    </div>
+                </div>
+                
+                <!-- HP -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-hp">
+                        <div class="brand-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h4>HP</h4>
+                        <p>Pavilion, Spectre, Omen</p>
+                    </div>
+                </div>
+                
+                <!-- Dell -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-dell">
+                        <div class="brand-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h4>Dell</h4>
+                        <p>XPS, Inspiron, Alienware</p>
+                    </div>
+                </div>
+                
+                <!-- Sony -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-sony">
+                        <div class="brand-icon">
+                            <i class="fas fa-tv"></i>
+                        </div>
+                        <h4>Sony</h4>
+                        <p>Bravia TVs, PlayStation</p>
+                    </div>
+                </div>
+                
+                <!-- LG -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-lg">
+                        <div class="brand-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h4>LG</h4>
+                        <p>OLED TVs, Appliances</p>
+                    </div>
+                </div>
+                
+                <!-- Google -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-google">
+                        <div class="brand-icon">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <h4>Google</h4>
+                        <p>Pixel, Nest, Home Devices</p>
+                    </div>
+                </div>
+                
+                <!-- Microsoft -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-microsoft">
+                        <div class="brand-icon">
+                            <i class="fab fa-windows"></i>
+                        </div>
+                        <h4>Microsoft</h4>
+                        <p>Surface, Xbox, Accessories</p>
+                    </div>
+                </div>
+                
+                <!-- Asus -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-asus">
+                        <div class="brand-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h4>Asus</h4>
+                        <p>ROG Laptops, ZenBooks</p>
+                    </div>
+                </div>
+                
+                <!-- Lenovo -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-lenovo">
+                        <div class="brand-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>Lenovo</h4>
+                        <p>ThinkPad, Yoga, Legion</p>
+                    </div>
+                </div>
+                
+                <!-- Acer -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-acer">
+                        <div class="brand-icon">
+                            <i class="fas fa-laptop-medical"></i>
+                        </div>
+                        <h4>Acer</h4>
+                        <p>Aspire, Predator, Swift</p>
+                    </div>
+                </div>
+                
+                <!-- Nintendo -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="brand-card brand-nintendo">
+                        <div class="brand-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h4>Nintendo</h4>
+                        <p>Switch, Switch Lite, Joy-Cons</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="mt-5 text-center">
+                <div class="cta-section">
+                    <h2 class="fw-bold text-dark">Don't See Your Brand?</h2>
+                    <p>We repair many more brands and devices. Contact us for a free consultation.</p>
+                    <a href="contact.html" class="btn btn-primary-custom">
+                        <i class="fas fa-headset me-2"></i> Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-brand">
+                        <i class="fas fa-microchip"></i>
+                        Electro<span>Fix</span>
+                    </h3>
+                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert technicians, and fast turnaround.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Track Repair</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="footer-text small">Subscribe to get tech tips and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-custom" placeholder="Email address" required>
+                            <button class="btn btn-primary-custom" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ElectroFix. All rights reserved. Made with <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

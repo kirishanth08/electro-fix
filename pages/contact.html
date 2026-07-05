@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ElectroFix</title>
+    <meta name="description"
+        content="Get in touch with ElectroFix for all your electronics repair needs. Call, email, or visit our shop today.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+
+    <!-- Theme Initialization - Prevent Flash of White -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+            if (!savedTheme) {
+                localStorage.setItem('theme', theme);
+            }
+        })();
+    </script>
+
+    <style>
+        /* ============================================
+           CONTACT PAGE OPTIMIZED
+           ============================================ */
+
+        /* Contact items */
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(108, 126, 149, 0.08);
+            word-break: break-word;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-item .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+            color: var(--pastel-text);
+        }
+
+        .contact-item h6 {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 0.15rem;
+            color: var(--pastel-text);
+        }
+
+        .contact-item p {
+            color: var(--pastel-slate);
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            word-break: break-word;
+        }
+
+        .contact-item p a {
+            color: var(--pastel-slate);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            word-break: break-word;
+        }
+
+        .contact-item p a:hover {
+            color: var(--pastel-clay);
+        }
+
+        /* Quick contact cards */
+        .quick-card {
+            text-align: center;
+            padding: 1.25rem 0.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(108, 126, 149, 0.08);
+            transition: var(--transition-fast);
+            background: var(--bg-card);
+            height: 100%;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-sm);
+            border-color: var(--pastel-lavender);
+        }
+
+        .quick-card .quick-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-size: 1.2rem;
+            color: var(--pastel-text);
+        }
+
+        .quick-card h6 {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+            color: var(--pastel-text);
+        }
+
+        .quick-card a {
+            color: var(--pastel-slate);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: var(--transition-fast);
+            word-break: break-word;
+            display: inline-block;
+        }
+
+        .quick-card a:hover {
+            color: var(--pastel-clay);
+        }
+
+        /* Form */
+        .form-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--pastel-text);
+        }
+
+        .form-header p {
+            color: var(--pastel-slate);
+            font-size: 0.9rem;
+        }
+
+        /* Map wrapper */
+        .map-wrapper {
+            margin: 0 0.75rem;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            display: block;
+        }
+
+        /* Section */
+        .section-title {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            font-size: 2.2rem;
+            color: var(--pastel-text);
+        }
+
+        .section-subtitle {
+            color: var(--pastel-slate);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-header.text-start {
+            text-align: left;
+        }
+
+        .section-header.text-start .section-subtitle {
+            margin: 0;
+            text-align: left;
+        }
+
+        /* Social links */
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(108, 126, 149, 0.08);
+            color: var(--pastel-slate);
+            transition: var(--transition-fast);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .social-link:hover {
+            background: var(--pastel-lavender);
+            color: var(--pastel-clay);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           RESPONSIVE FIXES
+           ============================================ */
+        @media (max-width: 768px) {
+            .contact-item {
+                gap: 0.6rem;
+                margin-bottom: 1rem;
+                padding-bottom: 1rem;
+            }
+
+            .contact-item .contact-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 0.85rem;
+                flex-shrink: 0;
+            }
+
+            .contact-item h6 {
+                font-size: 0.8rem;
+            }
+
+            .contact-item p {
+                font-size: 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .form-header h3 {
+                font-size: 1.1rem;
+            }
+
+            .quick-card {
+                padding: 1rem 0.5rem;
+            }
+
+            .quick-card .quick-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .quick-card h6 {
+                font-size: 0.75rem;
+            }
+
+            .quick-card a {
+                font-size: 0.7rem;
+            }
+
+            .map-wrapper {
+                margin: 0 0.5rem;
+            }
+
+            .map-wrapper iframe {
+                height: 200px;
+            }
+
+            .social-link {
+                width: 34px;
+                height: 34px;
+                font-size: 0.8rem;
+            }
+
+            .social-links {
+                gap: 0.4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-item {
+                gap: 0.5rem;
+                margin-bottom: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+
+            .contact-item .contact-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75rem;
+            }
+
+            .contact-item h6 {
+                font-size: 0.75rem;
+            }
+
+            .contact-item p {
+                font-size: 0.75rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .form-header h3 {
+                font-size: 1rem;
+            }
+
+            .quick-card {
+                padding: 0.75rem 0.3rem;
+            }
+
+            .quick-card .quick-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 0.85rem;
+            }
+
+            .quick-card h6 {
+                font-size: 0.7rem;
+            }
+
+            .quick-card a {
+                font-size: 0.65rem;
+            }
+
+            .map-wrapper iframe {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-microchip me-2"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+
+                    <li class="nav-item ms-lg-2">
+                        <button class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <span class="d-none d-sm-inline ms-1">Dark</span>
+                        </button>
+                    </li>
+
+                    <li class="nav-item ms-lg-2">
+                        <a href="login.html" class="btn btn-primary-custom">
+                            <i class="fas fa-user me-1"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header / Hero -->
+    <section class="hero-section position-relative overflow-hidden d-flex align-items-center">
+        <div class="container position-relative z-1">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-phone me-1"></i> Contact Us
+                    </div>
+                    <h1 class="hero-title">
+                        Get in<br>
+                        <span class="highlight-1">Touch</span>
+                    </h1>
+                    <p class="hero-text">Have a question or need a repair? Our experts are ready to help you with all
+                        your electronic repair needs.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#contact-form" class="btn btn-primary-custom">
+                            <i class="fas fa-paper-plane me-2"></i> Send Message
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block position-relative">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?auto=format&fit=crop&w=600&q=80"
+                            alt="Contact Us" class="img-fluid">
+                        <div class="floating-badge floating-badge-1">
+                            <i class="fas fa-headset"></i>
+                            <span>24/7 Support</span>
+                        </div>
+                        <div class="floating-badge floating-badge-2">
+                            <i class="fas fa-clock"></i>
+                            <span>Quick Response</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info & Form -->
+    <section id="contact-form" class="py-5 bg-cream">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Contact Info -->
+                <div class="col-lg-5">
+                    <div class="card-pastel">
+                        <div class="section-header text-start">
+                            <span class="section-badge bg-mint">Contact Info</span>
+                            <h2 class="section-title" style="font-size: 2rem;">Get in Touch</h2>
+                            <p class="section-subtitle" style="margin: 0; text-align: left;">We're here to help with all
+                                your repair needs.</p>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon bg-sky">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h6>Our Address</h6>
+                                <p>123 Tech Lane, Silicon Valley, CA 94000</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon bg-mint">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6>Phone Number</h6>
+                                <p><a href="tel:+1234567890">+1 (234) 567-890</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon bg-lavender">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h6>WhatsApp</h6>
+                                <p><a href="https://wa.me/1234567891">+1 (234) 567-891</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon bg-peach">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6>Email Support</h6>
+                                <p><a href="mailto:support@electrofix.com">support@electrofix.com</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon bg-rose">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h6>Opening Hours</h6>
+                                <p>Mon - Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="social-links mt-4">
+                            <a href="https://www.facebook.com/" class="social-link"><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a href="https://x.com/" class="social-link"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="col-lg-7">
+                    <div class="card-pastel">
+                        <div class="form-header">
+                            <h3><i class="fas fa-paper-plane me-2 text-clay"></i>Send us a Message</h3>
+                            <p class="text-slate">We'll get back to you within 24 hours.</p>
+                        </div>
+                        <form action="https://formspree.io/f/placeholder" method="POST" class="needs-validation"
+                            novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Full Name <span
+                                            class="text-clay">*</span></label>
+                                    <input type="text" class="form-control form-control-custom" placeholder="John Doe"
+                                        required>
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email Address <span
+                                            class="text-clay">*</span></label>
+                                    <input type="email" class="form-control form-control-custom"
+                                        placeholder="john@example.com" required>
+                                    <div class="invalid-feedback">Please enter a valid email.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Subject <span
+                                            class="text-clay">*</span></label>
+                                    <input type="text" class="form-control form-control-custom"
+                                        placeholder="Repair Inquiry" required>
+                                    <div class="invalid-feedback">Please enter a subject.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Message <span
+                                            class="text-clay">*</span></label>
+                                    <textarea class="form-control form-control-custom" rows="5"
+                                        placeholder="How can we help you?" required
+                                        style="resize: vertical; min-height: 120px;"></textarea>
+                                    <div class="invalid-feedback">Please enter your message.</div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom w-100 py-3">
+                                        <i class="fas fa-paper-plane me-2"></i> Send Message
+                                    </button>
+                                </div>
+                                <div class="col-12">
+                                    <p class="form-note text-center text-slate">
+                                        <i class="fas fa-lock me-1"></i> Your information is safe and secure.
+                                    </p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-3">
+        <div class="container-fluid px-0">
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3168.7148500406543!2d-122.08424968469109!3d37.42199997982534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fb5b6c4d9b5d5%3A0x3b8d8b8b8b8b8b8b!2sSilicon%20Valley!5e0!3m2!1sen!2sus!4v1644262070686!5m2!1sen!2sus"
+                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                    title="ElectroFix Location Map">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Contact Options - Optimized Background -->
+    <section class="py-5" style="background: var(--bg-alt);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge bg-sky">Quick Contact</span>
+                <h2 class="section-title">Other Ways to Reach Us</h2>
+                <p class="section-subtitle">Choose the method that works best for you.</p>
+            </div>
+            <div class="row g-3 g-md-4 justify-content-center">
+                <div class="col-12 col-sm-6 col-md-4">
+                    <div class="quick-card">
+                        <div class="quick-icon bg-sky">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h6>Call Us</h6>
+                        <a href="tel:+1234567890">+1 (234) 567-890</a>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <div class="quick-card">
+                        <div class="quick-icon bg-mint">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h6>WhatsApp</h6>
+                        <a href="https://wa.me/1234567891">+1 (234) 567-891</a>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <div class="quick-card">
+                        <div class="quick-icon bg-lavender">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h6>Email</h6>
+                        <a href="mailto:support@electrofix.com">support@electrofix.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-brand">
+                        <i class="fas fa-microchip"></i>
+                        Electro<span>Fix</span>
+                    </h3>
+                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert
+                        technicians, and fast turnaround.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Track Repair</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="footer-text small">Subscribe to get tech tips and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-custom" placeholder="Email address"
+                                required>
+                            <button class="btn btn-primary-custom" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ElectroFix. All rights reserved. Made with <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+    <!-- Form Validation -->
+    <script>
+        (function () {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.from(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | ElectroFix</title>
+    <meta name="description" content="Exciting new services coming soon to ElectroFix. Stay tuned for expanded repair capabilities.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <!-- Theme Initialization - Prevent Flash of White -->
+<script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+    
+    <style>
+        .coming-soon-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+            background: var(--bg-body);
+        }
+        
+        .coming-soon-content {
+            max-width: 800px;
+            width: 100%;
+            padding: 2rem;
+        }
+        
+        .countdown-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(108,126,149,0.1);
+            padding: 1.5rem 1.2rem;
+            border-radius: var(--radius-md);
+            min-width: 90px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-fast);
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .countdown-item .number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            font-family: 'Roboto Mono', monospace;
+            color: var(--pastel-text);
+            margin-bottom: 0.25rem;
+            line-height: 1;
+        }
+        
+        .countdown-item .label {
+            font-size: 0.75rem;
+            color: var(--pastel-slate);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .coming-icon {
+            font-size: 4rem;
+            color: var(--pastel-clay);
+            margin-bottom: 1.5rem;
+        }
+        
+        .coming-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--pastel-text);
+            margin-bottom: 1rem;
+        }
+        
+        .coming-title .highlight {
+            color: var(--pastel-clay);
+        }
+        
+        .coming-text {
+            font-size: 1.1rem;
+            color: var(--pastel-slate);
+            margin-bottom: 2rem;
+        }
+        
+        .back-home-link {
+            color: var(--pastel-clay);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .back-home-link:hover {
+            color: #C98B79;
+            transform: translateX(-4px);
+        }
+        
+        .coming-decoration {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .coming-decoration-1 {
+            top: -10%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(107,91,122,0.08), transparent 70%);
+        }
+        
+        .coming-decoration-2 {
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(90,122,114,0.06), transparent 70%);
+        }
+        
+        @media (max-width: 768px) {
+            .coming-title {
+                font-size: 2.5rem;
+            }
+            .countdown-item {
+                padding: 1rem 0.8rem;
+                min-width: 70px;
+            }
+            .countdown-item .number {
+                font-size: 2rem;
+            }
+            .coming-icon {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .coming-title {
+                font-size: 2rem;
+            }
+            .countdown-item {
+                padding: 0.8rem 0.6rem;
+                min-width: 60px;
+            }
+            .countdown-item .number {
+                font-size: 1.6rem;
+            }
+            .coming-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative Background Elements -->
+    <div class="coming-decoration coming-decoration-1"></div>
+    <div class="coming-decoration coming-decoration-2"></div>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-microchip me-2"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    
+                    <!-- Theme Toggle Button -->
+                    <li class="nav-item ms-lg-2">
+                        <button class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <span class="d-none d-sm-inline ms-1">Dark</span>
+                        </button>
+                    </li>
+                    
+                    <li class="nav-item ms-lg-2">
+                        <a href="login.html" class="btn btn-primary-custom">
+                            <i class="fas fa-user me-1"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Coming Soon Content -->
+    <div class="coming-soon-wrapper">
+        <div class="coming-soon-content text-center">
+            <!-- Icon -->
+            <div class="coming-icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+            
+            <!-- Title -->
+            <h1 class="coming-title">
+                New Services<br>
+                <span class="highlight">Coming Soon</span>
+            </h1>
+            
+            <!-- Description -->
+            <p class="coming-text">
+                We're expanding our repair capabilities with exciting new services. 
+                Stay tuned for updates!
+            </p>
+            
+            <!-- Countdown -->
+            <div class="d-flex justify-content-center gap-3 mb-5 flex-wrap">
+                <div class="countdown-item">
+                    <div class="number" id="days">14</div>
+                    <div class="label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="number" id="hours">22</div>
+                    <div class="label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="number" id="minutes">45</div>
+                    <div class="label">Mins</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="number" id="seconds">12</div>
+                    <div class="label">Secs</div>
+                </div>
+            </div>
+            
+            <!-- Newsletter Form -->
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <p class="text-slate small mb-3">Get notified when we launch</p>
+                    <form class="newsletter-form d-flex gap-2">
+                        <input type="email" class="form-control form-control-custom" placeholder="Enter your email" required>
+                        <button class="btn btn-primary-custom" type="submit">
+                            <i class="fas fa-bell me-1"></i> Notify Me
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Back to Home -->
+            <div class="mt-5">
+                <a href="index.html" class="back-home-link">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-brand">
+                        <i class="fas fa-microchip"></i>
+                        Electro<span>Fix</span>
+                    </h3>
+                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert technicians, and fast turnaround.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Track Repair</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="footer-text small">Subscribe to get tech tips and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-custom" placeholder="Email address" required>
+                            <button class="btn btn-primary-custom" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ElectroFix. All rights reserved. Made with <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    
+    <!-- Countdown Timer -->
+    <script>
+        (function() {
+            'use strict';
+            
+            // Set the target date (14 days from now)
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 14);
+            targetDate.setHours(0, 0, 0, 0);
+            
+            function updateCountdown() {
+                const now = new Date();
+                const diff = targetDate - now;
+                
+                if (diff <= 0) {
+                    document.getElementById('days').textContent = '00';
+                    document.getElementById('hours').textContent = '00';
+                    document.getElementById('minutes').textContent = '00';
+                    document.getElementById('seconds').textContent = '00';
+                    return;
+                }
+                
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+            
+            // Update immediately
+            updateCountdown();
+            
+            // Update every second
+            setInterval(updateCountdown, 1000);
+            
+            // Newsletter form
+            const newsletterForm = document.querySelector('.coming-soon-content .newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('input[type="email"]');
+                    if (emailInput && emailInput.value) {
+                        alert('Thank you! We\'ll notify you when we launch.');
+                        this.reset();
+                    }
+                });
+            }
+            
+        })();
+    </script>
+</body>
+</html>

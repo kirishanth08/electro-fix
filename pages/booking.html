@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Repair | ElectroFix</title>
+    <meta name="description" content="Schedule your electronics repair appointment online. Fast, reliable, and certified technicians.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    
+    <style>
+        /* ============================================
+           BOOKING PAGE SPECIFIC STYLES
+           ============================================ */
+        .booking-wrapper {
+            padding: 2rem 0;
+            min-height: 80vh;
+            background: var(--bg-body);
+        }
+        
+        .booking-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(108,126,149,0.08);
+            box-shadow: var(--shadow-md);
+            padding: 2.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .booking-card .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .booking-card .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 40px;
+            right: 40px;
+            height: 2px;
+            background: rgba(108,126,149,0.15);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        
+        .booking-card .step-dot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            background: var(--bg-card);
+            padding: 0 0.5rem;
+        }
+        
+        .booking-card .step-dot .circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            background: rgba(108,126,149,0.1);
+            color: var(--pastel-slate);
+            transition: var(--transition-fast);
+            border: 2px solid transparent;
+        }
+        
+        .booking-card .step-dot.active .circle {
+            background: var(--pastel-clay);
+            color: #fff;
+            border-color: var(--pastel-clay);
+            box-shadow: 0 0 0 4px rgba(222,155,135,0.2);
+        }
+        
+        .booking-card .step-dot.completed .circle {
+            background: #28a745;
+            color: #fff;
+            border-color: #28a745;
+        }
+        
+        .booking-card .step-dot .label {
+            font-size: 0.65rem;
+            color: var(--pastel-slate);
+            margin-top: 0.3rem;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        
+        .booking-card .step-dot.active .label {
+            color: var(--pastel-text);
+            font-weight: 600;
+        }
+        
+        /* Service Selection Cards */
+        .service-option {
+            padding: 1.25rem;
+            border: 2px solid rgba(108,126,149,0.1);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            background: var(--bg-card);
+            height: 100%;
+        }
+        
+        .service-option:hover {
+            border-color: var(--pastel-lavender);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .service-option.selected {
+            border-color: var(--pastel-clay);
+            background: rgba(222,155,135,0.05);
+            box-shadow: 0 0 0 3px rgba(222,155,135,0.1);
+        }
+        
+        .service-option .service-icon {
+            font-size: 2rem;
+            color: var(--pastel-clay);
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-option h6 {
+            font-weight: 700;
+            color: var(--pastel-text);
+        }
+        
+        .service-option p {
+            color: var(--pastel-slate);
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+        
+        .service-option .price {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.2rem 0.8rem;
+            background: var(--pastel-lavender);
+            color: var(--pastel-text);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        /* Time Slots */
+        .time-slot {
+            padding: 0.6rem 1rem;
+            border: 1px solid rgba(108,126,149,0.1);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            background: var(--bg-card);
+            color: var(--pastel-text);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .time-slot:hover {
+            border-color: var(--pastel-lavender);
+            background: var(--bg-alt);
+        }
+        
+        .time-slot.selected {
+            border-color: var(--pastel-clay);
+            background: rgba(222,155,135,0.1);
+            color: var(--pastel-clay);
+        }
+        
+        .time-slot.unavailable {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        
+        /* Summary Box */
+        .summary-box {
+            background: var(--bg-alt);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+        }
+        
+        .summary-box .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(108,126,149,0.06);
+        }
+        
+        .summary-box .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-box .summary-item .label {
+            color: var(--pastel-slate);
+            font-weight: 500;
+        }
+        
+        .summary-box .summary-item .value {
+            color: var(--pastel-text);
+            font-weight: 600;
+        }
+        
+        .summary-box .summary-total {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--pastel-clay);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid rgba(108,126,149,0.1);
+        }
+        
+        /* Step panes: only the active step should be visible */
+        .booking-card .tab-pane {
+            display: none;
+        }
+
+        .booking-card .tab-pane.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .booking-card {
+                padding: 1.5rem;
+            }
+            
+            .booking-card .step-indicator {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                justify-content: center;
+            }
+            
+            .booking-card .step-indicator::before {
+                display: none;
+            }
+            
+            .booking-card .step-dot .label {
+                font-size: 0.55rem;
+            }
+            
+            .booking-card .step-dot .circle {
+                width: 30px;
+                height: 30px;
+                font-size: 0.7rem;
+            }
+            
+            .service-option {
+                padding: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .booking-card {
+                padding: 1rem;
+                border-radius: var(--radius-md);
+            }
+            
+            .time-slot {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .summary-box {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-microchip me-2"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    
+                    <!-- Theme Toggle Button -->
+                    <li class="nav-item ms-lg-2">
+                        <button class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <span class="d-none d-sm-inline ms-1">Dark</span>
+                        </button>
+                    </li>
+                    
+                    <li class="nav-item ms-lg-2">
+                        <a href="login.html" class="btn btn-primary-custom">
+                            <i class="fas fa-user me-1"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Content -->
+    <section class="booking-wrapper">
+        <div class="container">
+            <div class="booking-card">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-dark">Book a Repair</h2>
+                    <p class="text-slate">Schedule your device repair in just a few steps</p>
+                </div>
+
+                <!-- Step Indicator -->
+                <div class="step-indicator">
+                    <div class="step-dot active">
+                        <div class="circle">1</div>
+                        <span class="label">Service</span>
+                    </div>
+                    <div class="step-dot">
+                        <div class="circle">2</div>
+                        <span class="label">Date &amp; Time</span>
+                    </div>
+                    <div class="step-dot">
+                        <div class="circle">3</div>
+                        <span class="label">Details</span>
+                    </div>
+                    <div class="step-dot">
+                        <div class="circle">4</div>
+                        <span class="label">Confirm</span>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form id="bookingForm" class="needs-validation" novalidate>
+                    <!-- Step 1: Select Service -->
+                    <div class="tab-pane active" id="step1">
+                        <h5 class="fw-bold mb-3 text-dark">Select Service Type</h5>
+                        <p class="text-slate small mb-4">Choose the repair service you need</p>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="service-option selected" data-service="smartphone" data-price="29">
+                                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                                    <h6>Smartphone Repair</h6>
+                                    <p>Screen, battery, charging port</p>
+                                    <span class="price">From $29</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="service-option" data-service="laptop" data-price="49">
+                                    <div class="service-icon"><i class="fas fa-laptop"></i></div>
+                                    <h6>Laptop Repair</h6>
+                                    <p>Keyboard, screen, motherboard</p>
+                                    <span class="price">From $49</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="service-option" data-service="tablet" data-price="39">
+                                    <div class="service-icon"><i class="fas fa-tablet-alt"></i></div>
+                                    <h6>Tablet Repair</h6>
+                                    <p>Screen, battery, charging port</p>
+                                    <span class="price">From $39</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="service-option" data-service="other" data-price="19">
+                                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                                    <h6>Other Device</h6>
+                                    <p>TV, console, desktop, etc.</p>
+                                    <span class="price">From $19</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="button" class="btn btn-primary-custom btn-next" data-next="step2">
+                                Next Step <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Date & Time -->
+                    <div class="tab-pane" id="step2">
+                        <h5 class="fw-bold mb-3 text-dark">Choose Date &amp; Time</h5>
+                        <p class="text-slate small mb-4">Select a convenient date and time slot</p>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Date</label>
+                                <input type="date" id="booking-date" class="form-control form-control-custom" value="2026-07-01" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Time Slot</label>
+                                <select id="booking-time-select" class="form-select form-control-custom" required>
+                                    <option value="">Select a time</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                    <option value="17:00">5:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <label class="form-label fw-semibold">Available Time Slots</label>
+                            <div class="d-flex flex-wrap gap-2" id="time-slot-group">
+                                <span class="time-slot" data-time="09:00">9:00 AM</span>
+                                <span class="time-slot" data-time="10:00">10:00 AM</span>
+                                <span class="time-slot" data-time="11:00">11:00 AM</span>
+                                <span class="time-slot unavailable" data-time="12:00">12:00 PM</span>
+                                <span class="time-slot" data-time="13:00">1:00 PM</span>
+                                <span class="time-slot" data-time="14:00">2:00 PM</span>
+                                <span class="time-slot" data-time="15:00">3:00 PM</span>
+                                <span class="time-slot" data-time="16:00">4:00 PM</span>
+                                <span class="time-slot" data-time="17:00">5:00 PM</span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-custom btn-prev" data-prev="step1">
+                                <i class="fas fa-arrow-left me-2"></i> Back
+                            </button>
+                            <button type="button" class="btn btn-primary-custom btn-next" data-next="step3">
+                                Next Step <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Device Details -->
+                    <div class="tab-pane" id="step3">
+                        <h5 class="fw-bold mb-3 text-dark">Device Details</h5>
+                        <p class="text-slate small mb-4">Tell us more about your device</p>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Device Brand <span class="text-clay">*</span></label>
+                                <input type="text" id="device-brand" class="form-control form-control-custom" placeholder="e.g. Apple, Samsung" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Device Model <span class="text-clay">*</span></label>
+                                <input type="text" id="device-model" class="form-control form-control-custom" placeholder="e.g. iPhone 14 Pro" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Issue Description <span class="text-clay">*</span></label>
+                                <textarea id="device-issue" class="form-control form-control-custom" rows="3" placeholder="Describe the issue with your device..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Preferred Contact Method</label>
+                                <select id="contact-method" class="form-select form-control-custom">
+                                    <option>Email</option>
+                                    <option>Phone</option>
+                                    <option>SMS</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-custom btn-prev" data-prev="step2">
+                                <i class="fas fa-arrow-left me-2"></i> Back
+                            </button>
+                            <button type="button" class="btn btn-primary-custom btn-next" data-next="step4">
+                                Review &amp; Book <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Confirm -->
+                    <div class="tab-pane" id="step4">
+                        <h5 class="fw-bold mb-3 text-dark">Review &amp; Confirm</h5>
+                        <p class="text-slate small mb-4">Please review your booking details</p>
+                        
+                        <div class="summary-box">
+                            <div class="summary-item">
+                                <span class="label">Service</span>
+                                <span class="value" id="summary-service">Smartphone Repair</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Date</span>
+                                <span class="value" id="summary-date">--</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Time</span>
+                                <span class="value" id="summary-time">--</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Device</span>
+                                <span class="value" id="summary-device">--</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Issue</span>
+                                <span class="value" id="summary-issue">--</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Contact</span>
+                                <span class="value" id="summary-contact">--</span>
+                            </div>
+                            <div class="summary-total d-flex justify-content-between">
+                                <span>Estimated Total</span>
+                                <span id="summary-total">$0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info d-flex align-items-center mt-3" role="alert">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <div class="small">You will receive a confirmation email with your booking details. A technician will contact you shortly.</div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-custom btn-prev" data-prev="step3">
+                                <i class="fas fa-arrow-left me-2"></i> Back
+                            </button>
+                            <button type="submit" class="btn btn-primary-custom px-5 py-3">
+                                <i class="fas fa-check-circle me-2"></i> Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-brand">
+                        <i class="fas fa-microchip"></i>
+                        Electro<span>Fix</span>
+                    </h3>
+                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert technicians, and fast turnaround.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Track Repair</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="footer-text small">Subscribe to get tech tips and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-custom" placeholder="Email address" required>
+                            <button class="btn btn-primary-custom" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ElectroFix. All rights reserved. Made with <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    
+    <!-- Booking Form Logic -->
+    <script>
+        (function() {
+            'use strict';
+
+            // Step Navigation
+            const steps = document.querySelectorAll('.step-dot');
+            const panes = document.querySelectorAll('.tab-pane');
+            let currentStep = 1;
+
+            // Keep track of the current selection state
+            const state = {
+                service: 'smartphone',
+                serviceName: 'Smartphone Repair',
+                price: 29,
+                time: ''
+            };
+
+            function showStep(step) {
+                // Update step indicators
+                steps.forEach((item, index) => {
+                    const stepNum = index + 1;
+                    item.classList.remove('active', 'completed');
+                    if (stepNum < step) {
+                        item.classList.add('completed');
+                    } else if (stepNum === step) {
+                        item.classList.add('active');
+                    }
+                });
+
+                // Update panes
+                panes.forEach((pane) => {
+                    pane.classList.remove('active');
+                });
+                document.getElementById('step' + step).classList.add('active');
+
+                currentStep = step;
+
+                // Scroll the card into view so the person sees the new step
+                document.querySelector('.booking-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // Validate all required fields inside a given step before letting the user move on
+            function validateStep(stepEl) {
+                const fields = stepEl.querySelectorAll('input[required], select[required], textarea[required]');
+                let valid = true;
+                fields.forEach(function(field) {
+                    if (!field.checkValidity()) {
+                        valid = false;
+                        field.classList.add('is-invalid');
+                    } else {
+                        field.classList.remove('is-invalid');
+                    }
+                });
+
+                // Step 2 also needs a time slot chosen (either via the dropdown or the quick-pick chips)
+                if (stepEl.id === 'step2' && !state.time) {
+                    valid = false;
+                    const timeSelect = document.getElementById('booking-time-select');
+                    if (timeSelect) timeSelect.classList.add('is-invalid');
+                }
+
+                return valid;
+            }
+
+            // Next button
+            document.querySelectorAll('.btn-next').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const currentPane = document.getElementById('step' + currentStep);
+                    if (!validateStep(currentPane)) {
+                        currentPane.classList.add('was-validated');
+                        return;
+                    }
+
+                    const next = parseInt(this.dataset.next.replace('step', ''));
+                    if (next === 4) {
+                        updateSummary();
+                    }
+                    showStep(next);
+                });
+            });
+
+            // Previous button
+            document.querySelectorAll('.btn-prev').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const prev = parseInt(this.dataset.prev.replace('step', ''));
+                    showStep(prev);
+                });
+            });
+
+            // Service Selection
+            document.querySelectorAll('.service-option').forEach(function(option) {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.service-option').forEach(function(o) {
+                        o.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+
+                    state.service = this.dataset.service;
+                    state.serviceName = this.querySelector('h6').textContent;
+                    state.price = parseFloat(this.dataset.price) || 0;
+
+                    document.getElementById('summary-service').textContent = state.serviceName;
+                });
+            });
+
+            // Time Slot Selection (quick-pick chips)
+            const timeSelect = document.getElementById('booking-time-select');
+            document.querySelectorAll('.time-slot:not(.unavailable)').forEach(function(slot) {
+                slot.addEventListener('click', function() {
+                    document.querySelectorAll('.time-slot').forEach(function(s) {
+                        s.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    state.time = this.dataset.time;
+                    if (timeSelect) {
+                        timeSelect.value = state.time;
+                        timeSelect.classList.remove('is-invalid');
+                    }
+                });
+            });
+
+            // Keep the dropdown and the quick-pick chips in sync
+            if (timeSelect) {
+                timeSelect.addEventListener('change', function() {
+                    state.time = this.value;
+                    document.querySelectorAll('.time-slot').forEach(function(s) {
+                        s.classList.toggle('selected', s.dataset.time === state.time);
+                    });
+                    if (state.time) this.classList.remove('is-invalid');
+                });
+            }
+
+            // Format helpers
+            function formatTime(value) {
+                if (!value) return '--';
+                const [h, m] = value.split(':').map(Number);
+                const period = h >= 12 ? 'PM' : 'AM';
+                const hour = ((h + 11) % 12) + 1;
+                return hour + ':' + String(m).padStart(2, '0') + ' ' + period;
+            }
+
+            function formatDate(value) {
+                if (!value) return '--';
+                const d = new Date(value + 'T00:00:00');
+                if (isNaN(d)) return value;
+                return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            }
+
+            // Populate the review step with everything the person actually chose
+            function updateSummary() {
+                const dateVal = document.getElementById('booking-date').value;
+                const brand = document.getElementById('device-brand').value.trim();
+                const model = document.getElementById('device-model').value.trim();
+                const issue = document.getElementById('device-issue').value.trim();
+                const contact = document.getElementById('contact-method').value;
+
+                document.getElementById('summary-service').textContent = state.serviceName;
+                document.getElementById('summary-date').textContent = formatDate(dateVal);
+                document.getElementById('summary-time').textContent = formatTime(state.time);
+                document.getElementById('summary-device').textContent = (brand || model) ? (brand + ' ' + model).trim() : '--';
+                document.getElementById('summary-issue').textContent = issue || '--';
+                document.getElementById('summary-contact').textContent = contact || '--';
+                document.getElementById('summary-total').textContent = '$' + state.price.toFixed(2);
+            }
+
+            // Form Submission
+            const form = document.getElementById('bookingForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Validate every step, not just the last one visited
+                let allValid = true;
+                panes.forEach(function(pane) {
+                    if (!validateStep(pane)) allValid = false;
+                });
+
+                if (allValid) {
+                    alert('✅ Booking confirmed for ' + state.serviceName + ' on ' + formatDate(document.getElementById('booking-date').value) + ' at ' + formatTime(state.time) + '. You will receive a confirmation email shortly.');
+                    this.reset();
+                    state.time = '';
+                    document.querySelectorAll('.time-slot').forEach(function(s) { s.classList.remove('selected'); });
+                    document.querySelectorAll('.service-option').forEach(function(o) { o.classList.remove('selected'); });
+                    document.querySelector('.service-option[data-service="smartphone"]').classList.add('selected');
+                    state.service = 'smartphone';
+                    state.serviceName = 'Smartphone Repair';
+                    state.price = 29;
+                    showStep(1);
+                } else {
+                    // Jump back to the first step that still has a problem
+                    for (let i = 0; i < panes.length; i++) {
+                        if (!validateStep(panes[i])) {
+                            panes[i].classList.add('was-validated');
+                            showStep(i + 1);
+                            break;
+                        }
+                    }
+                }
+            });
+
+            // Initialize - show first step
+            showStep(1);
+
+        })();
+    </script>
+</body>
+</html>

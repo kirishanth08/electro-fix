@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | ElectroFix</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <!-- Theme Initialization - Prevent Flash of White -->
+<script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+    <style>
+        /* ============================================
+           PROFILE PAGE SPECIFIC STYLES
+           ============================================ */
+        
+        /* Profile Header */
+        .profile-header {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            border: 1px solid rgba(108,126,149,0.08);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--pastel-lavender);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--pastel-text);
+            flex-shrink: 0;
+            position: relative;
+            border: 4px solid var(--pastel-clay);
+        }
+        
+        .profile-avatar .avatar-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--pastel-clay);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: 2px solid var(--bg-card);
+            transition: var(--transition-fast);
+        }
+        
+        .profile-avatar .avatar-badge:hover {
+            transform: scale(1.1);
+            background: #C98B79;
+        }
+        
+        .profile-info h3 {
+            font-weight: 700;
+            color: var(--pastel-text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .profile-info p {
+            color: var(--pastel-slate);
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-info .profile-stats {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .profile-info .profile-stats .stat {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .profile-info .profile-stats .stat .number {
+            font-weight: 700;
+            color: var(--pastel-text);
+            font-size: 1.1rem;
+        }
+        
+        .profile-info .profile-stats .stat .label {
+            color: var(--pastel-slate);
+            font-size: 0.75rem;
+        }
+        
+        /* Profile Card */
+        .profile-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            border: 1px solid rgba(108,126,149,0.08);
+            box-shadow: var(--shadow-sm);
+            height: 100%;
+        }
+        
+        .profile-card .card-title {
+            font-weight: 700;
+            color: var(--pastel-text);
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .profile-card .card-title i {
+            color: var(--pastel-clay);
+        }
+        
+        .profile-card .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--pastel-text);
+        }
+        
+        .profile-card .form-control-custom {
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-card .form-text {
+            color: var(--pastel-slate);
+            font-size: 0.75rem;
+        }
+
+        /* Dark mode: browsers auto-fill Name/Email/Phone/Address/Password
+           fields with their own light background + dark text, which makes
+           the text unreadable against the rest of the dark theme. Force the
+           autofilled state to match our theme colors -- same fix already
+           used on the login/register pages. */
+        [data-theme="dark"] .profile-card .form-control-custom:-webkit-autofill,
+        [data-theme="dark"] .profile-card .form-control-custom:-webkit-autofill:hover,
+        [data-theme="dark"] .profile-card .form-control-custom:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--pastel-text);
+            -webkit-box-shadow: 0 0 0 1000px var(--bg-card) inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+        
+        /* Activity Timeline */
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(108,126,149,0.06);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-item .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+        
+        .activity-item .activity-icon.blue { background: rgba(223,236,244,0.3); color: var(--pastel-sky); }
+        .activity-item .activity-icon.green { background: rgba(226,241,236,0.3); color: var(--pastel-mint); }
+        .activity-item .activity-icon.purple { background: rgba(232,229,242,0.3); color: var(--pastel-lavender); }
+        .activity-item .activity-icon.orange { background: rgba(249,229,220,0.3); color: var(--pastel-peach); }
+        
+        .activity-item .activity-content {
+            flex: 1;
+        }
+        
+        .activity-item .activity-content .activity-text {
+            color: var(--pastel-text);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .activity-item .activity-content .activity-text strong {
+            font-weight: 700;
+        }
+        
+        .activity-item .activity-content .activity-time {
+            color: var(--pastel-slate);
+            font-size: 0.75rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            
+            .profile-info .profile-stats {
+                justify-content: center;
+            }
+            
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+            
+            .profile-avatar .avatar-badge {
+                width: 28px;
+                height: 28px;
+                font-size: 0.7rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .profile-header {
+                padding: 1rem;
+            }
+            
+            .profile-info .profile-stats {
+                gap: 1rem;
+            }
+            
+            .profile-card {
+                padding: 1rem;
+            }
+            
+            .activity-item {
+                padding: 0.5rem 0;
+            }
+        }
+        /* Success Toast */
+        .profile-toast {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 2000;
+            background: var(--bg-card);
+            color: var(--pastel-text);
+            border: 1px solid rgba(40,167,69,0.4);
+            border-left: 4px solid #28a745;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md, 0 8px 24px rgba(0,0,0,0.15));
+            padding: 0.9rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-toast.show {
+            transform: translateX(0);
+        }
+
+        .profile-toast i {
+            color: #28a745;
+        }
+
+        [dir="rtl"] .profile-toast {
+            right: auto;
+            left: 1.5rem;
+            border-left: none;
+            border-right: 4px solid #28a745;
+        }
+
+        [dir="rtl"] .profile-toast.show {
+            transform: translateX(0);
+        }
+
+        [dir="rtl"] .profile-toast:not(.show) {
+            transform: translateX(-120%);
+        }
+
+        [dir="rtl"] .profile-avatar .avatar-badge {
+            right: auto;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dashboard Wrapper -->
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="sidebar-brand">
+                <i class="fas fa-microchip"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard-home.html" class="sidebar-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="dashboard-submit.html" class="sidebar-link">
+                    <i class="fas fa-plus-circle"></i> Submit Repair
+                </a>
+                <a href="dashboard-track.html" class="sidebar-link">
+                    <i class="fas fa-search-location"></i> Track Repair
+                </a>
+                <a href="dashboard-history.html" class="sidebar-link">
+                    <i class="fas fa-history"></i> Repair History
+                </a>
+                <a href="invoice.html" class="sidebar-link">
+                    <i class="fas fa-file-invoice-dollar"></i> Invoices
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="profile.html" class="sidebar-link active">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="index.html" class="sidebar-link">
+                    <i class="fas fa-arrow-left"></i> Back to Website
+                </a>
+                <a href="login.html" class="sidebar-link text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div>
+                    <h2>My Profile</h2>
+                    <p>Manage your account information and preferences</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+                        <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
+                    </button>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                    <span class="d-none d-sm-inline ms-1">Dark</span>
+                </button>
+                </div>
+            </header>
+
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <span>JD</span>
+                    <div class="avatar-badge" title="Change photo">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <h3 id="profileDisplayName">John Doe</h3>
+                    <p class="text-slate" id="profileDisplayContact">john@example.com • +1 (234) 567-890</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="number">12</span>
+                            <span class="label">Total Repairs</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">2</span>
+                            <span class="label">Active</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">10</span>
+                            <span class="label">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="row g-4">
+                <!-- Personal Information -->
+                <div class="col-lg-6">
+                    <div class="profile-card">
+                        <h5 class="card-title">
+                            <i class="fas fa-user-edit"></i> Personal Information
+                        </h5>
+                        <form id="personalInfoForm">
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input id="profileName" type="text" class="form-control form-control-custom" value="John Doe" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input id="profileEmail" type="email" class="form-control form-control-custom" value="john@example.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input id="profilePhone" type="tel" class="form-control form-control-custom" value="+1 (234) 567-890" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <input id="profileAddress" type="text" class="form-control form-control-custom" placeholder="Enter your address" value="456 Customer Ave, San Francisco, CA 94105">
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom">
+                                <i class="fas fa-save me-2"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Account Settings -->
+                <div class="col-lg-6">
+                    <div class="profile-card">
+                        <h5 class="card-title">
+                            <i class="fas fa-cog"></i> Account Settings
+                        </h5>
+                        
+                        <!-- Change Password -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-dark">Change Password</h6>
+                            <form id="passwordForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Current Password</label>
+                                    <input id="currentPassword" type="password" class="form-control form-control-custom" placeholder="Enter current password" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">New Password</label>
+                                    <input id="newPassword" type="password" class="form-control form-control-custom" placeholder="Enter new password" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Confirm New Password</label>
+                                    <input id="confirmNewPassword" type="password" class="form-control form-control-custom" placeholder="Confirm new password" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary-custom">
+                                    <i class="fas fa-key me-2"></i> Update Password
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Notification Preferences -->
+                        <form id="preferencesForm">
+                            <h6 class="fw-bold text-dark">Notification Preferences</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="notifyEmail" checked>
+                                <label class="form-check-label text-slate" for="notifyEmail">
+                                    Email notifications for repair updates
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="notifySMS" checked>
+                                <label class="form-check-label text-slate" for="notifySMS">
+                                    SMS notifications for urgent updates
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="notifyPromo">
+                                <label class="form-check-label text-slate" for="notifyPromo">
+                                    Promotional offers and newsletters
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom mt-2">
+                                <i class="fas fa-bell me-2"></i> Save Preferences
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="col-12">
+                    <div class="profile-card">
+                        <h5 class="card-title">
+                            <i class="fas fa-history"></i> Recent Activity
+                        </h5>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon blue">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">
+                                    Submitted repair request for <strong>iPhone 14 Pro</strong>
+                                </div>
+                                <div class="activity-time">2 hours ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon green">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">
+                                    Repair completed for <strong>MacBook Pro M1</strong>
+                                </div>
+                                <div class="activity-time">3 days ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon purple">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">
+                                    Updated profile information
+                                </div>
+                                <div class="activity-time">1 week ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon orange">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">
+                                    Paid invoice <strong>#INV-1985</strong>
+                                </div>
+                                <div class="activity-time">2 weeks ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <a href="dashboard-history.html" class="btn btn-outline-custom btn-sm">
+                                View All Activity <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Toast (used by Save Changes / Update Password / Save Preferences) -->
+    <div class="profile-toast" id="profileToast" role="status" aria-live="polite">
+        <i class="fas fa-check-circle"></i>
+        <span id="profileToastMessage">Saved!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const toast = document.getElementById('profileToast');
+            const toastMessage = document.getElementById('profileToastMessage');
+            let toastTimer = null;
+
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function() {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            // Personal Information -> Save Changes
+            const personalInfoForm = document.getElementById('personalInfoForm');
+            if (personalInfoForm) {
+                personalInfoForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    if (!this.checkValidity()) {
+                        this.reportValidity();
+                        return;
+                    }
+
+                    const name = document.getElementById('profileName').value.trim();
+                    const email = document.getElementById('profileEmail').value.trim();
+                    const phone = document.getElementById('profilePhone').value.trim();
+
+                    // Reflect the change immediately in the profile header
+                    const displayName = document.getElementById('profileDisplayName');
+                    const displayContact = document.getElementById('profileDisplayContact');
+                    if (displayName) displayName.textContent = name || 'John Doe';
+                    if (displayContact) displayContact.textContent = [email, phone].filter(Boolean).join(' • ');
+
+                    // Reflect the new initials in the avatar
+                    const avatar = document.querySelector('.profile-avatar span');
+                    if (avatar && name) {
+                        const initials = name.split(/\s+/).map(function(p) { return p[0]; }).join('').slice(0, 2).toUpperCase();
+                        avatar.textContent = initials;
+                    }
+
+                    showToast('Profile changes saved successfully!');
+                });
+            }
+
+            // Account Settings -> Update Password
+            const passwordForm = document.getElementById('passwordForm');
+            if (passwordForm) {
+                passwordForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const current = document.getElementById('currentPassword');
+                    const next = document.getElementById('newPassword');
+                    const confirm = document.getElementById('confirmNewPassword');
+
+                    if (!this.checkValidity()) {
+                        this.reportValidity();
+                        return;
+                    }
+                    if (next.value !== confirm.value) {
+                        confirm.classList.add('is-invalid');
+                        showToast('New password and confirmation do not match.');
+                        return;
+                    }
+                    confirm.classList.remove('is-invalid');
+
+                    this.reset();
+                    showToast('Password updated successfully!');
+                });
+            }
+
+            // Notification Preferences -> Save Preferences
+            const preferencesForm = document.getElementById('preferencesForm');
+            if (preferencesForm) {
+                preferencesForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    showToast('Notification preferences saved!');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

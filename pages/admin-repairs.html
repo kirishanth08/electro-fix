@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Repairs | ElectroFix</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+</head>
+<body>
+
+    <!-- Admin Wrapper -->
+    <div class="admin-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="admin-dashboard.html" class="admin-brand">
+                <i class="fas fa-microchip"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+                <small class="d-block text-slate">Admin Panel</small>
+            </a>
+
+            <nav class="admin-nav">
+                <a href="admin-dashboard.html" class="admin-link">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="admin-repairs.html" class="admin-link active">
+                    <i class="fas fa-tools"></i> Repairs
+                    <span class="badge bg-clay text-white ms-auto">12</span>
+                </a>
+                <a href="admin-users.html" class="admin-link">
+                    <i class="fas fa-users"></i> Users
+                    <span class="badge bg-clay text-white ms-auto">48</span>
+                </a>
+                <a href="admin-invoices.html" class="admin-link">
+                    <i class="fas fa-file-invoice-dollar"></i> Invoices
+                    <span class="badge bg-clay text-white ms-auto">5</span>
+                </a>
+                <a href="admin-settings.html" class="admin-link">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                
+                <div class="admin-divider"></div>
+                
+                <a href="index.html" class="admin-link">
+                    <i class="fas fa-arrow-left"></i> Back to Website
+                </a>
+                <a href="admin-login.html" class="admin-link text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Header -->
+            <header class="admin-header">
+                <div>
+                    <h2>Manage Repairs</h2>
+                    <p>View and manage all repair requests</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+                        <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
+                    </button>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                    <span class="d-none d-sm-inline ms-1">Dark</span>
+                </button>
+                </div>
+            </header>
+
+            <!-- Filters -->
+            <div class="admin-filters">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-custom" placeholder="Search repairs...">
+                            <button class="btn btn-primary-custom" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select form-control-custom">
+                            <option>All Status</option>
+                            <option>Pending</option>
+                            <option>In Progress</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select form-control-custom">
+                            <option>All Devices</option>
+                            <option>Smartphone</option>
+                            <option>Laptop</option>
+                            <option>Tablet</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="#" class="btn btn-primary-custom w-100">
+                            <i class="fas fa-plus me-2"></i> New Repair
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Repairs Table -->
+            <div class="admin-card">
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Job #</th>
+                                <th>Customer</th>
+                                <th>Device</th>
+                                <th>Issue</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fw-bold">#2041</span></td>
+                                <td>John Doe</td>
+                                <td>iPhone 14 Pro</td>
+                                <td>Screen Replacement</td>
+                                <td><span class="status-badge in-progress">In Progress</span></td>
+                                <td>Jun 24, 2026</td>
+                                <td>$149.00</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-custom">View</button>
+                                    <button class="btn btn-sm btn-outline-custom">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="fw-bold">#2040</span></td>
+                                <td>Sarah Smith</td>
+                                <td>MacBook Pro M1</td>
+                                <td>Battery Swap</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>Jun 23, 2026</td>
+                                <td>$89.00</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-custom">View</button>
+                                    <button class="btn btn-sm btn-outline-custom">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="fw-bold">#2039</span></td>
+                                <td>Mike Johnson</td>
+                                <td>Samsung QLED</td>
+                                <td>Power Supply</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td>Jun 22, 2026</td>
+                                <td>$210.00</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-custom">View</button>
+                                    <button class="btn btn-sm btn-outline-custom">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="fw-bold">#2038</span></td>
+                                <td>Emily Davis</td>
+                                <td>iPad Air</td>
+                                <td>Screen Replacement</td>
+                                <td><span class="status-badge in-progress">In Progress</span></td>
+                                <td>Jun 21, 2026</td>
+                                <td>$129.00</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-custom">View</button>
+                                    <button class="btn btn-sm btn-outline-custom">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="admin-table-footer">
+                    <span class="text-slate small">Showing 1-5 of 12 repairs</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/admin.js"></script>
+</body>
+</html>

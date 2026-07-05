@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Repair | ElectroFix</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <!-- Theme Initialization - Prevent Flash of White -->
+<script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+</head>
+<body>
+
+    <!-- Dashboard Wrapper -->
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="sidebar-brand">
+                <i class="fas fa-microchip"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard-home.html" class="sidebar-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="dashboard-submit.html" class="sidebar-link">
+                    <i class="fas fa-plus-circle"></i> Submit Repair
+                </a>
+                <a href="dashboard-track.html" class="sidebar-link active">
+                    <i class="fas fa-search-location"></i> Track Repair
+                </a>
+                <a href="dashboard-history.html" class="sidebar-link">
+                    <i class="fas fa-history"></i> Repair History
+                </a>
+                <a href="invoice.html" class="sidebar-link">
+                    <i class="fas fa-file-invoice-dollar"></i> Invoices
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="profile.html" class="sidebar-link">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="index.html" class="sidebar-link">
+                    <i class="fas fa-arrow-left"></i> Back to Website
+                </a>
+                <a href="login.html" class="sidebar-link text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div>
+                    <h2>Track Repair Status</h2>
+                    <p>View real-time updates on your ongoing repairs</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+                        <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
+                    </button>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                    <span class="d-none d-sm-inline ms-1">Dark</span>
+                </button>
+                </div>
+            </header>
+
+            <!-- Search Box -->
+            <div class="track-search mb-4">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-custom" placeholder="Enter Job # or Device Name to search...">
+                            <button class="btn btn-primary-custom" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="text-slate small">Showing <strong class="text-dark">2</strong> active repairs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Row -->
+            <div class="row g-4">
+                <!-- Active Jobs List -->
+                <div class="col-lg-4">
+                    <div class="repair-card">
+                        <h5 class="fw-bold mb-3 text-dark">Active Jobs</h5>
+                        
+                        <div class="job-list" id="jobList">
+                            <a href="#" class="list-group-item list-group-item-action active p-3" data-job-id="2041">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="job-number">Job #2041</span>
+                                    <span class="job-date">2 days ago</span>
+                                </div>
+                                <div class="job-device">iPhone 14 Pro - Screen</div>
+                                <span class="status-badge repair mt-2 d-inline-block">Under Repair</span>
+                            </a>
+                            
+                            <a href="#" class="list-group-item list-group-item-action p-3" data-job-id="2044">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="job-number">Job #2044</span>
+                                    <span class="job-date">Today</span>
+                                </div>
+                                <div class="job-device">Dell XPS 15 - Battery</div>
+                                <span class="status-badge diagnosed mt-2 d-inline-block">Diagnosed</span>
+                            </a>
+                            
+                            <a href="#" class="list-group-item list-group-item-action p-3" data-job-id="2048">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="job-number">Job #2048</span>
+                                    <span class="job-date">Yesterday</span>
+                                </div>
+                                <div class="job-device">Samsung Galaxy S22 - Charging Port</div>
+                                <span class="status-badge ready mt-2 d-inline-block">Ready</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tracking Detail -->
+                <div class="col-lg-8">
+                    <div class="repair-card">
+                        <!-- Header -->
+                        <div class="repair-header">
+                            <div>
+                                <h4 class="fw-bold mb-1 text-dark" id="trackDeviceTitle">iPhone 14 Pro Repair</h4>
+                                <p class="text-slate small mb-0">
+                                    Estimated Completion: <span class="fw-bold text-dark font-mono" id="trackEta">June 27, 2026</span>
+                                </p>
+                            </div>
+                            <span class="badge bg-lavender text-dark px-3 py-2" id="trackJobBadge">Job #2041</span>
+                        </div>
+
+                        <!-- Vertical Stepper -->
+                        <div class="stepper-vertical mt-4" id="trackStepper">
+                            <!-- Populated dynamically based on the selected job -->
+                        </div>
+
+                        <!-- Technician Note -->
+                        <div class="tech-note mt-4" id="trackTechNote">
+                            <h6><i class="fas fa-user-cog me-2 text-clay"></i> Technician's Note</h6>
+                            <p id="trackTechNoteText">"The internal components are in good shape. Replacing the screen with a genuine Apple part. Should be ready by tomorrow afternoon." — Alex R.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+
+    <!-- Track Repair: job switching -->
+    <script>
+        (function() {
+            'use strict';
+
+            // Data for each job shown in the "Active Jobs" list. Adding a new
+            // job here just means adding another entry -- the list item and
+            // the detail panel both render from this single source.
+            var JOBS = {
+                '2041': {
+                    title: 'iPhone 14 Pro Repair',
+                    eta: 'June 27, 2026',
+                    steps: [
+                        { name: 'Device Received', desc: 'Your device has been successfully logged into our system.', time: 'June 24, 10:30 AM', state: 'completed' },
+                        { name: 'Diagnosed', desc: 'Our technician has identified a cracked OLED panel and battery wear.', time: 'June 24, 02:15 PM', state: 'completed' },
+                        { name: 'Under Repair', desc: 'Currently replacing the screen and performing internal cleaning.', time: 'June 25, 09:00 AM', state: 'active' },
+                        { name: 'Ready for Collection', desc: 'We will notify you once the final testing is complete.', state: 'pending' },
+                        { name: 'Collected', desc: 'Thank you for choosing ElectroFix!', state: 'pending' }
+                    ],
+                    tech: '"The internal components are in good shape. Replacing the screen with a genuine Apple part. Should be ready by tomorrow afternoon." — Alex R.'
+                },
+                '2044': {
+                    title: 'Dell XPS 15 Repair',
+                    eta: 'June 29, 2026',
+                    steps: [
+                        { name: 'Device Received', desc: 'Your device has been successfully logged into our system.', time: 'June 25, 11:00 AM', state: 'completed' },
+                        { name: 'Diagnosed', desc: 'Our technician found the battery is no longer holding charge and needs replacement.', time: 'June 25, 03:40 PM', state: 'active' },
+                        { name: 'Under Repair', desc: 'Waiting to begin the battery replacement.', state: 'pending' },
+                        { name: 'Ready for Collection', desc: 'We will notify you once the final testing is complete.', state: 'pending' },
+                        { name: 'Collected', desc: 'Thank you for choosing ElectroFix!', state: 'pending' }
+                    ],
+                    tech: '"Battery health is at 42%. Replacement part has been ordered and should arrive tomorrow morning." — Priya N.'
+                },
+                '2048': {
+                    title: 'Samsung Galaxy S22 Repair',
+                    eta: 'June 24, 2026',
+                    steps: [
+                        { name: 'Device Received', desc: 'Your device has been successfully logged into our system.', time: 'June 22, 09:15 AM', state: 'completed' },
+                        { name: 'Diagnosed', desc: 'Our technician identified a faulty charging port with debris buildup.', time: 'June 22, 01:30 PM', state: 'completed' },
+                        { name: 'Under Repair', desc: 'Charging port was cleaned and replaced.', time: 'June 23, 10:00 AM', state: 'completed' },
+                        { name: 'Ready for Collection', desc: 'Repair complete and tested. Ready for pickup at your convenience.', time: 'June 23, 04:45 PM', state: 'active' },
+                        { name: 'Collected', desc: 'Thank you for choosing ElectroFix!', state: 'pending' }
+                    ],
+                    tech: '"Charging port has been fully tested with multiple cables. Everything is working as expected." — Alex R.'
+                }
+            };
+
+            var jobList = document.getElementById('jobList');
+            var titleEl = document.getElementById('trackDeviceTitle');
+            var etaEl = document.getElementById('trackEta');
+            var badgeEl = document.getElementById('trackJobBadge');
+            var stepperEl = document.getElementById('trackStepper');
+            var techNoteText = document.getElementById('trackTechNoteText');
+
+            function renderJob(jobId) {
+                var job = JOBS[jobId];
+                if (!job) return;
+
+                titleEl.textContent = job.title;
+                etaEl.textContent = job.eta;
+                badgeEl.textContent = 'Job #' + jobId;
+
+                stepperEl.innerHTML = job.steps.map(function(step) {
+                    var stateClass = step.state === 'completed' ? 'completed' : (step.state === 'active' ? 'active' : '');
+                    var timeHtml = step.time ? '<span class="stepper-time">' + step.time + '</span>' : '';
+                    return '<div class="stepper-item ' + stateClass + '">' +
+                        '<h6>' + step.name + '</h6>' +
+                        '<p>' + step.desc + '</p>' +
+                        timeHtml +
+                        '</div>';
+                }).join('');
+
+                techNoteText.textContent = job.tech;
+            }
+
+            if (jobList) {
+                jobList.addEventListener('click', function(e) {
+                    var item = e.target.closest('[data-job-id]');
+                    if (!item) return;
+                    e.preventDefault();
+
+                    // Update active state in the list
+                    jobList.querySelectorAll('.list-group-item').forEach(function(el) {
+                        el.classList.remove('active');
+                    });
+                    item.classList.add('active');
+
+                    renderJob(item.getAttribute('data-job-id'));
+                });
+            }
+
+            // Render whichever job is marked active on page load (Job #2041 by default)
+            var initialActive = jobList ? jobList.querySelector('.list-group-item.active') : null;
+            renderJob(initialActive ? initialActive.getAttribute('data-job-id') : '2041');
+        })();
+    </script>
+</body>
+</html>

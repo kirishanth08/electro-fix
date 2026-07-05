@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | ElectroFix</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+</head>
+<body>
+
+    <!-- Admin Wrapper -->
+    <div class="admin-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="admin-dashboard.html" class="admin-brand">
+                <i class="fas fa-microchip"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+                <small class="d-block text-slate">Admin Panel</small>
+            </a>
+
+            <nav class="admin-nav">
+                <a href="admin-dashboard.html" class="admin-link">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="admin-repairs.html" class="admin-link">
+                    <i class="fas fa-tools"></i> Repairs
+                    <span class="badge bg-clay text-white ms-auto">12</span>
+                </a>
+                <a href="admin-users.html" class="admin-link active">
+                    <i class="fas fa-users"></i> Users
+                    <span class="badge bg-clay text-white ms-auto">48</span>
+                </a>
+                <a href="admin-invoices.html" class="admin-link">
+                    <i class="fas fa-file-invoice-dollar"></i> Invoices
+                    <span class="badge bg-clay text-white ms-auto">5</span>
+                </a>
+                <a href="admin-settings.html" class="admin-link">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                
+                <div class="admin-divider"></div>
+                
+                <a href="index.html" class="admin-link">
+                    <i class="fas fa-arrow-left"></i> Back to Website
+                </a>
+                <a href="admin-login.html" class="admin-link text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Header -->
+            <header class="admin-header">
+                <div>
+                    <h2>Manage Users</h2>
+                    <p>View and manage all registered users</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+                        <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
+                    </button>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                    <span class="d-none d-sm-inline ms-1">Dark</span>
+                </button>
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <div class="admin-stats" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="stat-card">
+                    <div class="stat-icon bg-lavender">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>48</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-mint">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>32</h3>
+                        <p>Active</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-peach">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Inactive</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-clay">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>4</h3>
+                        <p>New This Week</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="admin-filters">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-5">
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-custom" placeholder="Search users...">
+                            <button class="btn btn-primary-custom" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select form-control-custom">
+                            <option>All Roles</option>
+                            <option>Admin</option>
+                            <option>Customer</option>
+                            <option>Technician</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select form-control-custom">
+                            <option>All Status</option>
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="#" class="btn btn-primary-custom w-100">
+                            <i class="fas fa-user-plus me-2"></i> Add User
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="admin-card">
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="https://i.pravatar.cc/32?u=1" class="rounded-circle" width="32" height="32" alt="User">
+                                        <span class="fw-bold">John Doe</span>
+                                    </div>
+                                </td>
+                                <td>john@example.com</td>
+                                <td>+1 234 567 890</td>
+                                <td><span class="badge bg-lavender text-dark">Customer</span></td>
+                                <td><span class="status-badge completed">Active</span></td>
+                                <td>Jan 15, 2026</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-custom">Edit</button>
+                                    <button class="btn btn-sm btn-outline-custom text-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="https://i.pravatar.cc/32?u=2" class="rounded-circle" width="32" height="32" alt="User">
+                                        <span class="fw-bold">Sarah Smith</span>
+                                    </div>
+                                </td>
+                                <td>sarah@example.com</td>
+                                <td>+1 234 567 891</td>
+                                <td><span class="badge bg-clay text-white">Admin</span></td>
+                                <td><span class="status-badge completed">Active</span></td>
+                                <td>Mar 20, 2026</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-custom">Edit</button>
+                                    <button class="btn btn-sm btn-outline-custom text-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="https://i.pravatar.cc/32?u=3" class="rounded-circle" width="32" height="32" alt="User">
+                                        <span class="fw-bold">Mike Johnson</span>
+                                    </div>
+                                </td>
+                                <td>mike@example.com</td>
+                                <td>+1 234 567 892</td>
+                                <td><span class="badge bg-mint text-dark">Technician</span></td>
+                                <td><span class="status-badge in-progress">Active</span></td>
+                                <td>Feb 10, 2026</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-custom">Edit</button>
+                                    <button class="btn btn-sm btn-outline-custom text-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="https://i.pravatar.cc/32?u=4" class="rounded-circle" width="32" height="32" alt="User">
+                                        <span class="fw-bold">Emily Davis</span>
+                                    </div>
+                                </td>
+                                <td>emily@example.com</td>
+                                <td>+1 234 567 893</td>
+                                <td><span class="badge bg-lavender text-dark">Customer</span></td>
+                                <td><span class="status-badge pending">Inactive</span></td>
+                                <td>Apr 5, 2026</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-custom">Edit</button>
+                                    <button class="btn btn-sm btn-outline-custom text-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="https://i.pravatar.cc/32?u=5" class="rounded-circle" width="32" height="32" alt="User">
+                                        <span class="fw-bold">Chris Wilson</span>
+                                    </div>
+                                </td>
+                                <td>chris@example.com</td>
+                                <td>+1 234 567 894</td>
+                                <td><span class="badge bg-lavender text-dark">Customer</span></td>
+                                <td><span class="status-badge completed">Active</span></td>
+                                <td>Jun 1, 2026</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-custom">Edit</button>
+                                    <button class="btn btn-sm btn-outline-custom text-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="admin-table-footer">
+                    <span class="text-slate small">Showing 1-5 of 48 users</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/admin.js"></script>
+</body>
+</html>

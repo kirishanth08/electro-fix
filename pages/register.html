@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | ElectroFix</title>
+    <meta name="description" content="Create your ElectroFix account to manage repairs, track orders, and access exclusive offers.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <!-- Theme Initialization - Prevent Flash of White -->
+<script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+    <style>
+        /* ============================================
+           REGISTER PAGE SPECIFIC STYLES
+           ============================================ */
+        body {
+            background: var(--bg-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .register-wrapper {
+            width: 100%;
+            max-width: 560px;
+            padding: 1.5rem;
+        }
+
+        /* Brand styling */
+        .register-card .brand {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .register-card .brand i {
+            color: var(--pastel-clay);
+            font-size: 2rem;
+            margin-right: 0.75rem;
+        }
+
+        .register-card .brand span {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--pastel-text);
+        }
+
+        .register-card .brand .highlight {
+            color: var(--pastel-clay);
+        }
+
+        /* Login link */
+        .login-link {
+            color: var(--pastel-clay);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .login-link:hover {
+            color: #C98B79;
+            text-decoration: underline;
+        }
+
+        /* Password strength */
+        .password-strength {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .password-strength .strength-bar {
+            flex: 1;
+            height: 4px;
+            border-radius: 4px;
+            background: rgba(108,126,149,0.15);
+            transition: background 0.3s ease;
+        }
+
+        .password-strength .strength-bar.active.weak { background: #dc3545; }
+        .password-strength .strength-bar.active.medium { background: #ffc107; }
+        .password-strength .strength-bar.active.strong { background: #28a745; }
+
+        .password-hint {
+            font-size: 0.7rem;
+            color: var(--pastel-slate);
+            margin-top: 0.25rem;
+        }
+
+        /* Social buttons */
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(108,126,149,0.15);
+            background: var(--bg-body);
+            color: var(--pastel-text);
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .social-btn:hover {
+            background: var(--bg-alt);
+            border-color: var(--pastel-lavender);
+            transform: translateY(-2px);
+        }
+
+        .social-btn i {
+            font-size: 1.1rem;
+        }
+
+        .social-btn.google i { color: #DB4437; }
+        .social-btn.facebook i { color: #4267B2; }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            color: var(--pastel-slate);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            max-width: 100px;
+            height: 1px;
+            background: rgba(108,126,149,0.15);
+        }
+
+        /* ============================================
+           FIX: DARK MODE FORM INPUT STYLES
+           ============================================ */
+        [data-theme="dark"] .form-control-custom {
+            background: var(--bg-body);
+            color: var(--pastel-text);
+            border-color: rgba(108,126,149,0.3);
+        }
+
+        [data-theme="dark"] .form-control-custom:focus {
+            background: var(--bg-card);
+            color: var(--pastel-text);
+            border-color: var(--pastel-clay);
+            box-shadow: 0 0 0 3px rgba(201,139,121,0.15);
+        }
+
+        [data-theme="dark"] .form-control-custom::placeholder {
+            color: var(--pastel-slate);
+            opacity: 0.6;
+        }
+
+        [data-theme="dark"] .form-control-custom:-webkit-autofill,
+        [data-theme="dark"] .form-control-custom:-webkit-autofill:hover,
+        [data-theme="dark"] .form-control-custom:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--pastel-text);
+            -webkit-box-shadow: 0 0 0 1000px var(--bg-body) inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        [data-theme="dark"] .form-check-input {
+            background-color: var(--bg-body);
+            border-color: rgba(108,126,149,0.3);
+        }
+
+        [data-theme="dark"] .form-check-input:checked {
+            background-color: var(--pastel-clay);
+            border-color: var(--pastel-clay);
+        }
+
+        /* Decorative elements */
+        .register-decoration {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .register-decoration-1 {
+            top: -10%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(107,91,122,0.08), transparent 70%);
+        }
+
+        [data-theme="dark"] .register-decoration-1 {
+            background: radial-gradient(circle, rgba(107,91,122,0.15), transparent 70%);
+        }
+
+        .register-decoration-2 {
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(90,122,114,0.06), transparent 70%);
+        }
+
+        [data-theme="dark"] .register-decoration-2 {
+            background: radial-gradient(circle, rgba(90,122,114,0.12), transparent 70%);
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .register-wrapper {
+                padding: 1rem;
+            }
+            .register-card .brand i {
+                font-size: 1.5rem;
+            }
+            .register-card .brand span {
+                font-size: 1.25rem;
+            }
+            .social-btn {
+                font-size: 0.75rem;
+                padding: 0.5rem 1rem;
+            }
+            body {
+                padding: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Theme + RTL Toggle -->
+    <div style="position:fixed; top:1.5rem; right:1.5rem; z-index:1000; display:flex; gap:0.5rem;">
+        <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+            <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
+        </button>
+        <button class="theme-toggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+            <span class="d-none d-sm-inline ms-1">Dark</span>
+        </button>
+    </div>
+
+    <!-- Decorative Background Elements -->
+    <div class="register-decoration register-decoration-1"></div>
+    <div class="register-decoration register-decoration-2"></div>
+
+    <div class="register-wrapper">
+        <div class="register-card card-pastel card-pastel-lg">
+            <!-- Brand -->
+            <a href="index.html" class="brand">
+                <i class="fas fa-microchip"></i>
+                <span>Electro<span class="highlight">Fix</span></span>
+            </a>
+
+            <!-- Header -->
+            <div class="register-header">
+                <h4 class="fw-bold text-dark">Create an Account</h4>
+                <p class="text-slate">Join our community and start managing your repairs</p>
+            </div>
+
+            <!-- Registration Form -->
+            <form action="dashboard-home.html" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Full Name</label>
+                    <input type="text" class="form-control form-control-custom" placeholder="John Doe" required>
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Email Address</label>
+                        <input type="email" class="form-control form-control-custom" placeholder="john@example.com" required>
+                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Phone Number</label>
+                        <input type="tel" class="form-control form-control-custom" placeholder="+1 234 567 890" required>
+                        <div class="invalid-feedback">Please enter your phone number.</div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Password</label>
+                        <input type="password" class="form-control form-control-custom" placeholder="••••••••" required id="password">
+                        <div class="invalid-feedback">Please enter a password.</div>
+                        <!-- Password Strength Indicator -->
+                        <div class="password-strength">
+                            <span class="strength-bar" data-strength="0"></span>
+                            <span class="strength-bar" data-strength="1"></span>
+                            <span class="strength-bar" data-strength="2"></span>
+                            <span class="strength-bar" data-strength="3"></span>
+                        </div>
+                        <div class="password-hint">Use at least 8 characters with a mix of letters, numbers, and symbols.</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Confirm Password</label>
+                        <input type="password" class="form-control form-control-custom" placeholder="••••••••" required id="confirm-password">
+                        <div class="invalid-feedback">Please confirm your password.</div>
+                    </div>
+                </div>
+
+                <div class="mb-4 form-check">
+                    <input type="checkbox" class="form-check-input" id="terms" required>
+                    <label class="form-check-label text-slate" for="terms">
+                        I agree to the <a href="#" class="text-clay fw-semibold">Terms &amp; Conditions</a> and <a href="#" class="text-clay fw-semibold">Privacy Policy</a>
+                    </label>
+                    <div class="invalid-feedback">You must agree to the terms and conditions.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary-custom w-100 py-3">
+                    <i class="fas fa-user-plus me-2"></i> Create Account
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">OR</div>
+
+            <!-- Social Registration -->
+            <div class="d-flex gap-3">
+                <a href="#" class="social-btn google">
+                    <i class="fab fa-google"></i> Google
+                </a>
+                <a href="#" class="social-btn facebook">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </a>
+            </div>
+
+            <!-- Login Link -->
+            <p class="text-center text-slate mb-0 mt-3" style="font-size: 0.9rem;">
+                Already have an account? <a href="login.html" class="login-link">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    
+    <!-- Form Validation & Password Strength -->
+    <script>
+        (function() {
+            'use strict';
+            
+            // Form Validation
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.from(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+
+            // Password Strength Indicator
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm-password');
+            const strengthBars = document.querySelectorAll('.strength-bar');
+
+            if (password) {
+                password.addEventListener('input', function() {
+                    const value = this.value;
+                    let strength = 0;
+
+                    // Check password strength
+                    if (value.length >= 8) strength++;
+                    if (/[a-z]/.test(value) && /[A-Z]/.test(value)) strength++;
+                    if (/[0-9]/.test(value)) strength++;
+                    if (/[^a-zA-Z0-9]/.test(value)) strength++;
+
+                    // Update strength bars
+                    strengthBars.forEach((bar, index) => {
+                        bar.classList.remove('active', 'weak', 'medium', 'strong');
+                        if (index < strength) {
+                            bar.classList.add('active');
+                            if (strength <= 2) {
+                                bar.classList.add('weak');
+                            } else if (strength === 3) {
+                                bar.classList.add('medium');
+                            } else {
+                                bar.classList.add('strong');
+                            }
+                        }
+                    });
+                });
+            }
+
+            // Confirm password validation
+            if (confirmPassword) {
+                confirmPassword.addEventListener('input', function() {
+                    if (password && this.value !== password.value) {
+                        this.setCustomValidity('Passwords do not match.');
+                    } else {
+                        this.setCustomValidity('');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

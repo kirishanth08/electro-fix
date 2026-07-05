@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /pages/login.html
+Disallow: /pages/register.html
+Disallow: /pages/dashboard-home.html
+Disallow: /pages/dashboard-submit.html
+Disallow: /pages/dashboard-track.html
+Disallow: /pages/dashboard-history.html
+
+Sitemap: https://example.com/sitemap.xml

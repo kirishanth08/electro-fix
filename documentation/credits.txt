@@ -1,0 +1,10 @@
+ELECTRONICS REPAIR SHOP WEBSITE - CREDITS
+
+1. Framework: Bootstrap 5 (https://getbootstrap.com/)
+2. Icons: Font Awesome 6 (https://fontawesome.com/)
+3. Fonts: Google Fonts - Inter & Roboto Mono
+4. Images: Unsplash (https://unsplash.com/)
+5. Avatar Placeholders: Pravatar (https://pravatar.cc/)
+6. Design Inspiration: 
+   - Aura Boutique (https://boutique-lake-mu.vercel.app/)
+   - Deep Space (https://deep-space-rosy.vercel.app/)

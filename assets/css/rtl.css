@@ -1,0 +1,780 @@
+/* ============================================
+   RTL (RIGHT-TO-LEFT) SUPPORT
+   For Arabic, Hebrew, Persian, Urdu, etc.
+   ============================================ */
+
+/* ============================================
+   BASE RTL
+   ============================================ */
+ html[dir="rtl"] body{
+
+direction:rtl;
+
+overflow-x:hidden;
+
+}
+
+[dir="rtl"] body {
+    text-align: right;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+[dir="rtl"] .navbar-nav {
+    margin-right: auto;
+    margin-left: 0 !important;
+}
+
+[dir="rtl"] .navbar-nav .nav-link {
+    text-align: right;
+}
+
+[dir="rtl"] .navbar-brand i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+[dir="rtl"] .navbar-custom .navbar-brand i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+[dir="rtl"] .btn i,
+[dir="rtl"] .btn-primary-custom i,
+[dir="rtl"] .btn-outline-custom i,
+[dir="rtl"] .btn-clay i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+[dir="rtl"] .btn i:last-child,
+[dir="rtl"] .btn-primary-custom i:last-child,
+[dir="rtl"] .btn-outline-custom i:last-child,
+[dir="rtl"] .btn-clay i:last-child {
+    margin-left: 0;
+}
+
+[dir="rtl"] .btn .fa-arrow-right {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .btn .fa-arrow-left {
+    transform: scaleX(-1);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+[dir="rtl"] .hero-badge i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+[dir="rtl"] .hero-stats {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .hero-stats .stat-divider {
+    margin: 0 1rem;
+}
+
+[dir="rtl"] .floating-badge {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .floating-badge i {
+    margin-right: 0;
+    margin-left: 0.75rem;
+}
+
+[dir="rtl"] .floating-badge-1 {
+    right: auto;
+    left: -5%;
+}
+
+[dir="rtl"] .floating-badge-2 {
+    left: auto;
+    right: -5%;
+}
+
+/* ============================================
+   SERVICE CARDS
+   ============================================ */
+[dir="rtl"] .service-card .icon-wrapper {
+    margin: 0 auto 1.2rem;
+}
+
+[dir="rtl"] .service-card .service-meta i {
+    margin-right: 0;
+    margin-left: 0.25rem;
+}
+
+[dir="rtl"] .service-card .service-meta {
+    gap: 1.5rem;
+}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+[dir="rtl"] .testimonial-card .author {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .testimonial-card .author-avatar {
+    margin-left: 0.75rem;
+    margin-right: 0;
+}
+
+[dir="rtl"] .testimonial-card .stars {
+    direction: ltr;
+    display: inline-block;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+[dir="rtl"] .footer-brand i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+[dir="rtl"] .footer-custom ul li a {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+[dir="rtl"] .footer-custom ul li a:hover {
+    padding-right: 4px;
+    padding-left: 0;
+}
+
+[dir="rtl"] .social-links {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .social-link {
+    margin: 0 0 0 0.5rem;
+}
+
+/* ============================================
+   BLOG
+   ============================================ */
+[dir="rtl"] .blog-card .blog-badge {
+    left: auto;
+    right: 1rem;
+}
+
+[dir="rtl"] .blog-card .blog-meta i {
+    margin-right: 0;
+    margin-left: 0.25rem;
+}
+
+[dir="rtl"] .blog-card .blog-meta {
+    gap: 1.5rem;
+}
+
+[dir="rtl"] .blog-card .btn .fa-arrow-right {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .recent-posts a {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .recent-posts a img {
+    margin-right: 0;
+    margin-left: 0.75rem;
+}
+
+[dir="rtl"] .categories-list li {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .categories-list .badge {
+    margin-left: 0;
+    margin-right: 0.5rem;
+}
+
+[dir="rtl"] .filter-tabs .nav-pills .nav-link i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+/* ============================================
+   CONTACT
+   ============================================ */
+[dir="rtl"] .contact-item {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .contact-item .contact-icon {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+[dir="rtl"] .contact-item i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+[dir="rtl"] .quick-card .quick-icon {
+    margin: 0 auto 0.75rem;
+}
+
+[dir="rtl"] .social-links .social-link {
+    margin: 0 0 0 0.5rem;
+}
+
+/* ============================================
+   FORMS
+   ============================================ */
+[dir="rtl"] .form-control-custom {
+    text-align: right;
+}
+
+[dir="rtl"] .form-control-custom::placeholder {
+    text-align: right;
+}
+
+[dir="rtl"] .form-label {
+    text-align: right;
+}
+
+[dir="rtl"] .form-check {
+    padding-left: 0;
+    padding-right: 1.5rem;
+}
+
+[dir="rtl"] .form-check-input {
+    margin-left: 0;
+    margin-right: -1.5rem;
+}
+
+[dir="rtl"] .form-check-label {
+    padding-right: 0.5rem;
+    padding-left: 0;
+}
+
+[dir="rtl"] .input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    margin-left: 0;
+    margin-right: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: var(--radius-sm);
+    border-bottom-right-radius: var(--radius-sm);
+}
+
+[dir="rtl"] .input-group > :not(:last-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    border-top-left-radius: var(--radius-sm);
+    border-bottom-left-radius: var(--radius-sm);
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* ============================================
+   AUTH PAGES (Login/Register)
+   ============================================ */
+[dir="rtl"] .auth-card .brand i {
+    margin-right: 0;
+    margin-left: 0.75rem;
+}
+
+[dir="rtl"] .auth-card .divider {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .auth-card .social-btn i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+[dir="rtl"] .auth-card .social-btn {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .auth-card .forgot-link {
+    text-align: left;
+}
+
+/* ============================================
+   STEP CARDS
+   ============================================ */
+[dir="rtl"] .step-number {
+    margin: 0 auto 1.2rem;
+}
+
+[dir="rtl"] .step-card {
+    text-align: center;
+}
+
+/* ============================================
+   ACCORDION
+   ============================================ */
+[dir="rtl"] .accordion-button::after {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+[dir="rtl"] .accordion-button i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+[dir="rtl"] .section-header.text-start {
+    text-align: right !important;
+}
+
+[dir="rtl"] .section-badge i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+/* ============================================
+   BREADCRUMB
+   ============================================ */
+[dir="rtl"] .breadcrumb-custom {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .breadcrumb-custom .separator {
+    margin: 0 0.25rem;
+}
+
+[dir="rtl"] .breadcrumb-custom i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+[dir="rtl"] .sidebar-widget h5 i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+[dir="rtl"] .sidebar-widget .input-group .btn i {
+    margin: 0;
+}
+
+/* ============================================
+   STATS
+   ============================================ */
+[dir="rtl"] .stats-section .stat-item {
+    text-align: center;
+}
+
+/* ============================================
+   PRICING
+   ============================================ */
+[dir="rtl"] .pricing-card .pricing-list li {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+[dir="rtl"] .pricing-card .pricing-icon {
+    margin: 0 auto 0.75rem;
+}
+
+/* ============================================
+   BLOG DETAILS
+   ============================================ */
+[dir="rtl"] .blog-content blockquote {
+    border-left: none;
+    border-right: 4px solid var(--pastel-clay);
+}
+
+[dir="rtl"] .blog-content blockquote i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+[dir="rtl"] .share-buttons .btn i {
+    margin: 0;
+}
+
+[dir="rtl"] .share-buttons {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .author-bio {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+[dir="rtl"] .author-bio img {
+    margin-right: 0;
+    margin-left: 1.5rem;
+}
+
+[dir="rtl"] .comment-item {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+[dir="rtl"] .comment-item img {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+[dir="rtl"] .comment-item .comment-reply {
+    padding-left: 0;
+    padding-right: 3rem;
+}
+
+[dir="rtl"] .comment-item .comment-reply img {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+/* ============================================
+   COMING SOON / 404
+   ============================================ */
+[dir="rtl"] .coming-soon-content .back-home-link i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .error-content .back-home-link i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .coming-soon-content .newsletter-form .btn i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+/* ============================================
+   SERVICE DETAILS
+   ============================================ */
+[dir="rtl"] .repair-steps .step-num {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+[dir="rtl"] .repair-steps .d-flex {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .service-details .icon-wrapper {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+/* ============================================
+   NAVBAR TOGGLER (Mobile)
+   ============================================ */
+[dir="rtl"] .navbar-toggler {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+[dir="rtl"] .navbar-toggler-icon {
+    margin: 0;
+}
+
+[dir="rtl"] .navbar-custom .navbar-actions {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+@media (min-width: 992px) {
+    [dir="rtl"] .navbar-custom .navbar-actions {
+        margin-right: 0.5rem;
+        margin-left: 0;
+    }
+}
+
+/* ============================================
+   DROPDOWN (if used)
+   ============================================ */
+[dir="rtl"] .dropdown-menu {
+    text-align: right;
+}
+
+[dir="rtl"] .dropdown-menu .dropdown-item {
+    text-align: right;
+}
+
+[dir="rtl"] .dropdown-menu .dropdown-item i {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+[dir="rtl"] .pagination {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .pagination .page-link i {
+    margin: 0;
+}
+
+[dir="rtl"] .pagination .page-link .fa-chevron-left {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .pagination .page-link .fa-chevron-right {
+    transform: scaleX(-1);
+}
+
+/* ============================================
+   RESPONSIVE RTL ADJUSTMENTS
+   ============================================ */
+@media (max-width: 768px) {
+    [dir="rtl"] .footer-custom .col-6 {
+        text-align: right;
+    }
+    
+    [dir="rtl"] .navbar-nav {
+        text-align: right;
+    }
+    
+    [dir="rtl"] .hero-stats {
+        justify-content: center;
+    }
+    
+    [dir="rtl"] .comment-item .comment-reply {
+        padding-right: 1.5rem;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    [dir="rtl"] .floating-badge {
+        display: none;
+    }
+    
+    [dir="rtl"] .hero-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES FOR RTL
+   ============================================ */
+[dir="rtl"] .text-start {
+    text-align: right !important;
+}
+
+[dir="rtl"] .text-end {
+    text-align: left !important;
+}
+
+[dir="rtl"] .ms-auto {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+[dir="rtl"] .me-auto {
+    margin-right: 0 !important;
+    margin-left: auto !important;
+}
+
+[dir="rtl"] .ms-1 { margin-left: 0 !important; margin-right: 0.25rem !important; }
+[dir="rtl"] .ms-2 { margin-left: 0 !important; margin-right: 0.5rem !important; }
+[dir="rtl"] .ms-3 { margin-left: 0 !important; margin-right: 1rem !important; }
+[dir="rtl"] .ms-4 { margin-left: 0 !important; margin-right: 1.5rem !important; }
+[dir="rtl"] .ms-5 { margin-left: 0 !important; margin-right: 3rem !important; }
+
+[dir="rtl"] .me-1 { margin-right: 0 !important; margin-left: 0.25rem !important; }
+[dir="rtl"] .me-2 { margin-right: 0 !important; margin-left: 0.5rem !important; }
+[dir="rtl"] .me-3 { margin-right: 0 !important; margin-left: 1rem !important; }
+[dir="rtl"] .me-4 { margin-right: 0 !important; margin-left: 1.5rem !important; }
+[dir="rtl"] .me-5 { margin-right: 0 !important; margin-left: 3rem !important; }
+
+[dir="rtl"] .ps-0 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+[dir="rtl"] .ps-1 { padding-left: 0 !important; padding-right: 0.25rem !important; }
+[dir="rtl"] .ps-2 { padding-left: 0 !important; padding-right: 0.5rem !important; }
+[dir="rtl"] .ps-3 { padding-left: 0 !important; padding-right: 1rem !important; }
+[dir="rtl"] .ps-4 { padding-left: 0 !important; padding-right: 1.5rem !important; }
+[dir="rtl"] .ps-5 { padding-left: 0 !important; padding-right: 3rem !important; }
+
+[dir="rtl"] .pe-0 {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+}
+
+[dir="rtl"] .pe-1 { padding-right: 0 !important; padding-left: 0.25rem !important; }
+[dir="rtl"] .pe-2 { padding-right: 0 !important; padding-left: 0.5rem !important; }
+[dir="rtl"] .pe-3 { padding-right: 0 !important; padding-left: 1rem !important; }
+[dir="rtl"] .pe-4 { padding-right: 0 !important; padding-left: 1.5rem !important; }
+[dir="rtl"] .pe-5 { padding-right: 0 !important; padding-left: 3rem !important; }
+
+[dir="rtl"] .border-start {
+    border-left: none !important;
+    border-right: 1px solid var(--pastel-lavender) !important;
+}
+
+[dir="rtl"] .border-end {
+    border-right: none !important;
+    border-left: 1px solid var(--pastel-lavender) !important;
+}
+
+[dir="rtl"] .rounded-start {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-top-right-radius: var(--radius-sm) !important;
+    border-bottom-right-radius: var(--radius-sm) !important;
+}
+
+[dir="rtl"] .rounded-end {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-top-left-radius: var(--radius-sm) !important;
+    border-bottom-left-radius: var(--radius-sm) !important;
+}
+
+/* ============================================
+   RTL SUPPORT FOR FLOATING LABELS
+   ============================================ */
+[dir="rtl"] .floating-label-group {
+    text-align: right;
+}
+
+/* ============================================
+   RTL SUPPORT FOR CARDS WITH IMAGES
+   ============================================ */
+[dir="rtl"] .card-img-left {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+[dir="rtl"] .card-img-right {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+/* ============================================
+   RTL SUPPORT FOR OFF-CANVAS / MODAL
+   ============================================ */
+[dir="rtl"] .offcanvas-end {
+    transform: translateX(100%);
+}
+
+[dir="rtl"] .offcanvas-start {
+    transform: translateX(-100%);
+}
+
+[dir="rtl"] .offcanvas-end.show,
+[dir="rtl"] .offcanvas-start.show {
+    transform: translateX(0);
+}
+
+/* ============================================
+   RTL SUPPORT FOR TOAST / NOTIFICATIONS
+   ============================================ */
+[dir="rtl"] .toast {
+    text-align: right;
+}
+
+[dir="rtl"] .toast .btn-close {
+    margin-left: 0;
+    margin-right: auto;
+}
+/* ============================================
+   RTL SUPPORT FOR DASHBOARD SUB-PAGES
+   (Track Repair, Repair History, Submit Repair)
+   These elements use physical left/right positioning
+   that needs to be mirrored explicitly for RTL, since
+   they aren't logical (start/end) properties.
+   ============================================ */
+
+/* Track Repair: Active Jobs list highlight bar */
+[dir="rtl"] .job-list .list-group-item {
+    border-left: none;
+    border-right: 3px solid transparent;
+}
+
+[dir="rtl"] .job-list .list-group-item:hover {
+    border-right-color: var(--pastel-lavender);
+}
+
+[dir="rtl"] .job-list .list-group-item.active {
+    border-right-color: var(--pastel-clay);
+}
+
+/* Track Repair: Vertical stepper connector + dots */
+[dir="rtl"] .stepper-vertical {
+    padding-left: 0;
+    padding-right: 2rem;
+}
+
+[dir="rtl"] .stepper-vertical::before {
+    left: auto;
+    right: 6px;
+}
+
+[dir="rtl"] .stepper-item {
+    padding-left: 0;
+    padding-right: 2rem;
+}
+
+[dir="rtl"] .stepper-item::before {
+    left: auto;
+    right: -1.75rem;
+}
+
+@media (max-width: 768px) {
+    [dir="rtl"] .stepper-vertical {
+        padding-right: 1.5rem;
+    }
+
+    [dir="rtl"] .stepper-item {
+        padding-right: 1.5rem;
+    }
+
+    [dir="rtl"] .stepper-item::before {
+        right: -1.25rem;
+    }
+
+    [dir="rtl"] .stepper-vertical::before {
+        right: 4px;
+    }
+}
+
+/* Track Repair: Technician note accent border */
+[dir="rtl"] .tech-note {
+    border-left: none;
+    border-right: 3px solid var(--pastel-clay);
+}
+
+/* Track Repair: Search box rounded corners */
+[dir="rtl"] .track-search .form-control-custom {
+    border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+
+[dir="rtl"] .track-search .btn-primary-custom {
+    border-radius: var(--radius-full) 0 0 var(--radius-full);
+}
+
+/* Repair History: search box rounded corners (same pattern as track search) */
+[dir="rtl"] .history-table + .filter-section .input-group .form-control-custom,
+[dir="rtl"] .filter-section .input-group .form-control-custom {
+    border-radius: 0 var(--radius-full) var(--radius-full) 0 !important;
+}
+
+[dir="rtl"] .filter-section .input-group .btn-primary-custom {
+    border-radius: var(--radius-full) 0 0 var(--radius-full) !important;
+}
+
+/* Submit Repair: step number spacing (indicator circle) */
+[dir="rtl"] .step-item .step-number {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}

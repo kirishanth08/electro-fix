@@ -2,7 +2,7 @@
  * main.js - ElectroFix Website
  */
 
-(function() {
+(function () {
     'use strict';
 
     // ===============================
@@ -28,7 +28,7 @@
         }
     }
 
-    window.toggleRTL = function() {
+    window.toggleRTL = function () {
         const html = document.documentElement;
         const current = html.getAttribute('dir') || 'ltr';
         const next = current === 'rtl' ? 'ltr' : 'rtl';
@@ -49,19 +49,19 @@
     // (Prevents console errors from ad blockers)
     // ============================================
     const originalConsoleError = console.error;
-    console.error = function() {
+    console.error = function () {
         const args = Array.from(arguments);
         const message = args.join(' ');
         // Suppress Google Maps API and tracking errors
-        if (message && (message.includes('gen_204') || 
-                        message.includes('googleapis') || 
-                        message.includes('maps.googleapis'))) {
+        if (message && (message.includes('gen_204') ||
+            message.includes('googleapis') ||
+            message.includes('maps.googleapis'))) {
             return; // Silently suppress
         }
         originalConsoleError.apply(console, arguments);
     };
 
-    
+
     // ============================================
     // IMMEDIATE THEME INIT (Prevents Flash)
     // ============================================
@@ -78,7 +78,7 @@
     // ============================================
     // DOM READY
     // ============================================
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
 
         // Apply saved direction (RTL/LTR) on load
         try {
@@ -122,7 +122,7 @@
             }
 
             // Wire up the click
-            btn.addEventListener('click', function(e) {
+            btn.addEventListener('click', function (e) {
                 e.preventDefault();
                 window.toggleRTL();
             });
@@ -133,7 +133,7 @@
             const existing = document.getElementById('rtlToggle');
             if (!existing) return;
             if (existing.dataset && existing.dataset.rtlBound) return;
-            existing.addEventListener('click', function(e) {
+            existing.addEventListener('click', function (e) {
                 e.preventDefault();
                 window.toggleRTL();
             });
@@ -158,8 +158,8 @@
 
             if (icon) {
                 icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-                
-                
+
+
             }
             if (text) {
                 text.textContent = theme === 'dark' ? ' Light' : ' Dark';
@@ -173,7 +173,7 @@
             updateToggleUI(currentTheme);
 
             // Click handler
-            themeToggle.addEventListener('click', function(e) {
+            themeToggle.addEventListener('click', function (e) {
                 e.preventDefault();
                 const current = document.documentElement.getAttribute('data-theme');
                 const newTheme = current === 'dark' ? 'light' : 'dark';
@@ -182,7 +182,7 @@
                 localStorage.setItem('theme', newTheme);
                 updateToggleUI(newTheme);
 
-               
+
             });
         }
 
@@ -233,7 +233,7 @@
         // ============================================
         const navbar = document.querySelector('.navbar-custom');
         if (navbar) {
-            window.addEventListener('scroll', function() {
+            window.addEventListener('scroll', function () {
                 navbar.classList.toggle('navbar-scrolled', window.scrollY > 50);
             });
         }
@@ -242,14 +242,14 @@
         // NAVBAR ACTIVE STATE
         // ============================================
         const currentPath = window.location.pathname;
-        document.querySelectorAll('.navbar-custom .nav-link').forEach(function(link) {
+        document.querySelectorAll('.navbar-custom .nav-link').forEach(function (link) {
             const href = link.getAttribute('href');
             if (href) {
                 // Handle different path patterns
                 const cleanPath = href.replace(/^\.\.\//, '').replace(/^\.\//, '');
                 const currentFile = currentPath.split('/').pop() || 'index.html';
-                
-                if (cleanPath === currentFile || 
+
+                if (cleanPath === currentFile ||
                     (currentPath.endsWith('/') && cleanPath === 'index.html') ||
                     (currentPath.includes(cleanPath) && cleanPath !== '')) {
                     link.classList.add('active');
@@ -260,8 +260,8 @@
         // ============================================
         // FORM VALIDATION
         // ============================================
-        document.querySelectorAll('.needs-validation').forEach(function(form) {
-            form.addEventListener('submit', function(e) {
+        document.querySelectorAll('.needs-validation').forEach(function (form) {
+            form.addEventListener('submit', function (e) {
                 if (!form.checkValidity()) {
                     e.preventDefault();
                     e.stopPropagation();
@@ -277,7 +277,7 @@
         const strengthBars = document.querySelectorAll('.strength-bar');
 
         if (password) {
-            password.addEventListener('input', function() {
+            password.addEventListener('input', function () {
                 const val = this.value;
                 let strength = 0;
                 if (val.length >= 8) strength++;
@@ -285,7 +285,7 @@
                 if (/[0-9]/.test(val)) strength++;
                 if (/[^a-zA-Z0-9]/.test(val)) strength++;
 
-                strengthBars.forEach(function(bar, index) {
+                strengthBars.forEach(function (bar, index) {
                     bar.className = 'strength-bar';
                     if (index < strength) {
                         bar.classList.add('active');
@@ -302,7 +302,7 @@
         // ============================================
         const confirmPassword = document.getElementById('confirm-password');
         if (confirmPassword && password) {
-            confirmPassword.addEventListener('input', function() {
+            confirmPassword.addEventListener('input', function () {
                 this.setCustomValidity(this.value !== password.value ? 'Passwords do not match.' : '');
             });
         }
@@ -310,8 +310,8 @@
         // ============================================
         // NEWSLETTER
         // ============================================
-        document.querySelectorAll('.newsletter-form').forEach(function(form) {
-            form.addEventListener('submit', function(e) {
+        document.querySelectorAll('.newsletter-form').forEach(function (form) {
+            form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 const email = this.querySelector('input[type="email"]');
                 if (email && email.value) {
@@ -324,8 +324,8 @@
         // ============================================
         // SMOOTH SCROLL
         // ============================================
-        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-            anchor.addEventListener('click', function(e) {
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+            anchor.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
 
                 // Ignore placeholder links like href="#"
@@ -353,7 +353,7 @@
         // ============================================
         const contactForm = document.querySelector('.contact-form-wrapper form');
         if (contactForm) {
-            contactForm.addEventListener('submit', function(e) {
+            contactForm.addEventListener('submit', function (e) {
                 e.preventDefault();
                 alert('Thank you for your message! We will get back to you within 24 hours.');
                 this.reset();
@@ -369,12 +369,12 @@
             const iframe = mapContainer.querySelector('iframe');
             if (iframe) {
                 // Try to detect if map loaded successfully
-                iframe.addEventListener('error', function() {
+                iframe.addEventListener('error', function () {
                     showMapFallback(mapContainer);
                 });
-                
+
                 // If map doesn't load within 8 seconds, show fallback
-                setTimeout(function() {
+                setTimeout(function () {
                     // Check if iframe content loaded (by checking if it has any content)
                     try {
                         const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
@@ -391,7 +391,7 @@
         function showMapFallback(container) {
             // Only show fallback if not already shown
             if (container.querySelector('.map-fallback')) return;
-            
+
             container.innerHTML = `
                 <div class="map-fallback" style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;background:var(--bg-alt);padding:2rem;text-align:center;border-radius:var(--radius-lg);min-height:300px;">
                     <i class="fas fa-map-marked-alt fa-3x text-clay mb-3"></i>
@@ -404,7 +404,60 @@
             `;
         }
 
-        
+
     });
 
 })();
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (!user) return;
+
+    // Navbar Login/Register buttons only
+    const loginLi = document.querySelector("nav .nav-item a[href='login.html']")?.parentElement;
+    const registerLi = document.querySelector("nav .nav-item a[href='register.html']")?.parentElement;
+
+    if (!loginLi) return;
+
+    if (registerLi) registerLi.remove();
+
+    loginLi.innerHTML = `
+        <div class="dropdown">
+            <button class="btn btn-primary-custom dropdown-toggle"
+                    data-bs-toggle="dropdown">
+                <i class="fas fa-user me-1"></i>
+                ${user.name}
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <a class="dropdown-item"
+                       href="${user.role === "admin"
+            ? "admin-dashboard.html"
+            : "dashboard-home.html"}">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li><hr class="dropdown-divider"></li>
+
+                <li>
+                    <a class="dropdown-item text-danger"
+                       href="#"
+                       id="logoutBtn">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    `;
+
+    document.getElementById("logoutBtn").onclick = function (e) {
+        e.preventDefault();
+        localStorage.removeItem("loggedInUser");
+        location.reload();
+    };
+
+});

@@ -1,43 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tech Blog | ElectroFix</title>
-    <meta name="description" content="Expert tech tips, repair guides, and device care advice from the ElectroFix team.">
-    
+    <meta name="description"
+        content="Expert tech tips, repair guides, and device care advice from the ElectroFix team.">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- Bootstrap 5 CSS -->
-    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/rtl.css">
     <!-- Theme Initialization - Prevent Flash of White -->
-<script>
-    (function() {
-        // Get saved theme or check system preference
-        const savedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
-        
-        // Apply theme immediately before page renders
-        document.documentElement.setAttribute('data-theme', theme);
-        
-        // Store the theme if it came from system preference
-        if (!savedTheme) {
-            localStorage.setItem('theme', theme);
-        }
-    })();
-</script>
+    <script>
+        (function () {
+            // Get saved theme or check system preference
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+            // Apply theme immediately before page renders
+            document.documentElement.setAttribute('data-theme', theme);
+
+            // Store the theme if it came from system preference
+            if (!savedTheme) {
+                localStorage.setItem('theme', theme);
+            }
+        })();
+    </script>
 </head>
+
 <body>
 
     <!-- Header / Navbar -->
@@ -58,7 +64,7 @@
                     <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
                     <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                    
+
                     <!-- Theme Toggle Button -->
                     <li class="nav-item ms-lg-2">
                         <button class="theme-toggle" aria-label="Toggle theme">
@@ -66,7 +72,7 @@
                             <span class="d-none d-sm-inline ms-1">Dark</span>
                         </button>
                     </li>
-                    
+
                     <li class="nav-item ms-lg-2">
                         <a href="login.html" class="btn btn-primary-custom">
                             <i class="fas fa-user me-1"></i> Login
@@ -89,7 +95,8 @@
                         Tech Tips &amp;<br>
                         <span class="highlight-1">Expert Guides</span>
                     </h1>
-                    <p class="hero-text">Stay informed with the latest repair tips, device care advice, and tech news from our expert team.</p>
+                    <p class="hero-text">Stay informed with the latest repair tips, device care advice, and tech news
+                        from our expert team.</p>
                     <div class="d-flex flex-wrap gap-3">
                         <a href="#blog-grid" class="btn btn-primary-custom">
                             <i class="fas fa-newspaper me-2"></i> Read Articles
@@ -101,7 +108,8 @@
                 </div>
                 <div class="col-lg-5 d-none d-lg-block position-relative">
                     <div class="hero-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=600&q=80" alt="Blog" class="img-fluid">
+                        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=600&q=80"
+                            alt="Blog" class="img-fluid">
                         <div class="floating-badge floating-badge-1">
                             <i class="fas fa-pen-fancy"></i>
                             <span>Expert Tips</span>
@@ -125,10 +133,14 @@
                     <!-- Filter Tabs -->
                     <div class="filter-tabs mb-4">
                         <ul class="nav nav-pills" id="blog-filter-tabs">
-                            <li class="nav-item"><a class="nav-link active" href="#" data-filter="all"><i class="fas fa-th-list me-1"></i> All</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#" data-filter="repair"><i class="fas fa-tools me-1"></i> Repair Guides</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#" data-filter="care"><i class="fas fa-heart me-1"></i> Device Care</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#" data-filter="news"><i class="fas fa-newspaper me-1"></i> News</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="#" data-filter="all"><i
+                                        class="fas fa-th-list me-1"></i> All</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#" data-filter="repair"><i
+                                        class="fas fa-tools me-1"></i> Repair Guides</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#" data-filter="care"><i
+                                        class="fas fa-heart me-1"></i> Device Care</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#" data-filter="news"><i
+                                        class="fas fa-newspaper me-1"></i> News</a></li>
                         </ul>
                     </div>
 
@@ -138,15 +150,19 @@
 
                     <div class="row g-4" id="blog-posts-grid">
                         <!-- Blog Post 1 -->
-                        <div class="col-md-6 blog-item" data-category="repair" data-title="how to extend your smartphone's battery life">
+                        <div class="col-md-6 blog-item" data-category="repair"
+                            data-title="how to extend your smartphone's battery life">
                             <article class="blog-card">
                                 <div class="blog-image">
-                                    <img src="https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?auto=format&fit=crop&w=600&q=80" alt="Battery Life" class="img-fluid">
+                                    <img src="https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?auto=format&fit=crop&w=600&q=80"
+                                        alt="Battery Life" class="img-fluid">
                                     <span class="blog-badge bg-sky">Repair Guides</span>
                                 </div>
                                 <div class="blog-content">
-                                    <h4><a href="blog-battery-life.html">How to Extend Your Smartphone's Battery Life</a></h4>
-                                    <p class="blog-excerpt">Learn the best practices to keep your battery healthy for years with these simple tips.</p>
+                                    <h4><a href="blog-battery-life.html">How to Extend Your Smartphone's Battery
+                                            Life</a></h4>
+                                    <p class="blog-excerpt">Learn the best practices to keep your battery healthy for
+                                        years with these simple tips.</p>
                                     <div class="blog-meta">
                                         <span><i class="far fa-calendar me-1"></i> June 20, 2026</span>
                                         <span><i class="far fa-clock me-1"></i> 5 min read</span>
@@ -159,15 +175,19 @@
                         </div>
 
                         <!-- Blog Post 2 -->
-                        <div class="col-md-6 blog-item" data-category="care" data-title="5 signs your laptop needs a professional service">
+                        <div class="col-md-6 blog-item" data-category="care"
+                            data-title="5 signs your laptop needs a professional service">
                             <article class="blog-card">
                                 <div class="blog-image">
-                                    <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=600&q=80" alt="Laptop Service" class="img-fluid">
+                                    <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=600&q=80"
+                                        alt="Laptop Service" class="img-fluid">
                                     <span class="blog-badge bg-mint">Device Care</span>
                                 </div>
                                 <div class="blog-content">
-                                    <h4><a href="blog-laptop-signs.html">5 Signs Your Laptop Needs a Professional Service</a></h4>
-                                    <p class="blog-excerpt">Is your laptop overheating or making strange noises? It might be time for a professional checkup.</p>
+                                    <h4><a href="blog-laptop-signs.html">5 Signs Your Laptop Needs a Professional
+                                            Service</a></h4>
+                                    <p class="blog-excerpt">Is your laptop overheating or making strange noises? It
+                                        might be time for a professional checkup.</p>
                                     <div class="blog-meta">
                                         <span><i class="far fa-calendar me-1"></i> June 18, 2026</span>
                                         <span><i class="far fa-clock me-1"></i> 4 min read</span>
@@ -180,15 +200,19 @@
                         </div>
 
                         <!-- Blog Post 3 -->
-                        <div class="col-md-6 blog-item" data-category="repair" data-title="understanding water damage in electronics">
+                        <div class="col-md-6 blog-item" data-category="repair"
+                            data-title="understanding water damage in electronics">
                             <article class="blog-card">
                                 <div class="blog-image">
-                                    <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=600&q=80" alt="Water Damage" class="img-fluid">
+                                    <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=600&q=80"
+                                        alt="Water Damage" class="img-fluid">
                                     <span class="blog-badge bg-peach">Repair Guides</span>
                                 </div>
                                 <div class="blog-content">
-                                    <h4><a href="blog-water-damage.html">Understanding Water Damage in Electronics</a></h4>
-                                    <p class="blog-excerpt">What to do immediately after water damage and how we can help recover your device.</p>
+                                    <h4><a href="blog-water-damage.html">Understanding Water Damage in Electronics</a>
+                                    </h4>
+                                    <p class="blog-excerpt">What to do immediately after water damage and how we can
+                                        help recover your device.</p>
                                     <div class="blog-meta">
                                         <span><i class="far fa-calendar me-1"></i> June 15, 2026</span>
                                         <span><i class="far fa-clock me-1"></i> 6 min read</span>
@@ -201,15 +225,18 @@
                         </div>
 
                         <!-- Blog Post 4 -->
-                        <div class="col-md-6 blog-item" data-category="news" data-title="ssd vs hdd: why you should upgrade">
+                        <div class="col-md-6 blog-item" data-category="news"
+                            data-title="ssd vs hdd: why you should upgrade">
                             <article class="blog-card">
                                 <div class="blog-image">
-                                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80" alt="SSD Upgrade" class="img-fluid">
+                                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80"
+                                        alt="SSD Upgrade" class="img-fluid">
                                     <span class="blog-badge bg-lavender">Tech News</span>
                                 </div>
                                 <div class="blog-content">
                                     <h4><a href="blog-ssd-upgrade.html">SSD vs HDD: Why You Should Upgrade</a></h4>
-                                    <p class="blog-excerpt">Discover the speed benefits and performance gains of upgrading to an SSD drive.</p>
+                                    <p class="blog-excerpt">Discover the speed benefits and performance gains of
+                                        upgrading to an SSD drive.</p>
                                     <div class="blog-meta">
                                         <span><i class="far fa-calendar me-1"></i> June 12, 2026</span>
                                         <span><i class="far fa-clock me-1"></i> 3 min read</span>
@@ -222,15 +249,19 @@
                         </div>
 
                         <!-- Blog Post 5 -->
-                        <div class="col-md-6 blog-item" data-category="care" data-title="how to clean your smart tv screen properly">
+                        <div class="col-md-6 blog-item" data-category="care"
+                            data-title="how to clean your smart tv screen properly">
                             <article class="blog-card">
                                 <div class="blog-image">
-                                    <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=600&q=80" alt="Smart TV" class="img-fluid">
+                                    <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=600&q=80"
+                                        alt="Smart TV" class="img-fluid">
                                     <span class="blog-badge bg-rose">Device Care</span>
                                 </div>
                                 <div class="blog-content">
-                                    <h4><a href="blog-tv-cleaning.html">How to Clean Your Smart TV Screen Properly</a></h4>
-                                    <p class="blog-excerpt">Avoid damaging your TV screen with these safe cleaning methods and best practices.</p>
+                                    <h4><a href="blog-tv-cleaning.html">How to Clean Your Smart TV Screen Properly</a>
+                                    </h4>
+                                    <p class="blog-excerpt">Avoid damaging your TV screen with these safe cleaning
+                                        methods and best practices.</p>
                                     <div class="blog-meta">
                                         <span><i class="far fa-calendar me-1"></i> June 10, 2026</span>
                                         <span><i class="far fa-clock me-1"></i> 4 min read</span>
@@ -243,15 +274,19 @@
                         </div>
 
                         <!-- Blog Post 6 -->
-                        <div class="col-md-6 blog-item" data-category="repair" data-title="data recovery: what to do when your device fails">
+                        <div class="col-md-6 blog-item" data-category="repair"
+                            data-title="data recovery: what to do when your device fails">
                             <article class="blog-card">
                                 <div class="blog-image">
-                                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80" alt="Data Recovery" class="img-fluid">
+                                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80"
+                                        alt="Data Recovery" class="img-fluid">
                                     <span class="blog-badge bg-sage">Repair Guides</span>
                                 </div>
                                 <div class="blog-content">
-                                    <h4><a href="blog-data-recovery.html">Data Recovery: What to Do When Your Device Fails</a></h4>
-                                    <p class="blog-excerpt">Steps to recover your important data and when to seek professional help.</p>
+                                    <h4><a href="blog-data-recovery.html">Data Recovery: What to Do When Your Device
+                                            Fails</a></h4>
+                                    <p class="blog-excerpt">Steps to recover your important data and when to seek
+                                        professional help.</p>
                                     <div class="blog-meta">
                                         <span><i class="far fa-calendar me-1"></i> June 8, 2026</span>
                                         <span><i class="far fa-clock me-1"></i> 5 min read</span>
@@ -271,52 +306,11 @@
                     <div class="sidebar-widget">
                         <h5><i class="fas fa-search me-2 text-clay"></i>Search</h5>
                         <div class="input-group">
-                            <input type="text" id="blog-search-input" class="form-control form-control-custom" placeholder="Search articles...">
-                            <button class="btn btn-primary-custom" type="button" id="blog-search-btn"><i class="fas fa-search"></i></button>
+                            <input type="text" id="blog-search-input" class="form-control form-control-custom"
+                                placeholder="Search articles...">
+                            <button class="btn btn-primary-custom" type="button" id="blog-search-btn"><i
+                                    class="fas fa-search"></i></button>
                         </div>
-                    </div>
-
-                    <!-- Recent Posts Widget -->
-                    <div class="sidebar-widget">
-                        <h5><i class="fas fa-clock me-2 text-clay"></i>Recent Posts</h5>
-                        <ul class="recent-posts">
-                            <li>
-                                <a href="blog-details.html">
-                                    <img src="https://i.pravatar.cc/50?u=blog1" alt="Post">
-                                    <div>
-                                        <span class="post-title">Understanding Water Damage in Electronics</span>
-                                        <span class="post-date">June 15, 2026</span>
-                                    </div>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="blog-details.html">
-                                    <img src="https://i.pravatar.cc/50?u=blog2" alt="Post">
-                                    <div>
-                                        <span class="post-title">SSD vs HDD: Why You Should Upgrade</span>
-                                        <span class="post-date">June 12, 2026</span>
-                                    </div>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="blog-details.html">
-                                    <img src="https://i.pravatar.cc/50?u=blog3" alt="Post">
-                                    <div>
-                                        <span class="post-title">How to Clean Your Smart TV Screen</span>
-                                        <span class="post-date">June 10, 2026</span>
-                                    </div>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="blog-details.html">
-                                    <img src="https://i.pravatar.cc/50?u=blog4" alt="Post">
-                                    <div>
-                                        <span class="post-title">Data Recovery: What to Do When It Fails</span>
-                                        <span class="post-date">June 8, 2026</span>
-                                    </div>
-                                </a>
-                            </li>
-                        </ul>
                     </div>
 
                     <!-- Categories Widget -->
@@ -351,7 +345,8 @@
                         <h5><i class="fas fa-envelope me-2 text-clay"></i>Subscribe</h5>
                         <p class="small text-slate">Get the latest tech tips delivered to your inbox.</p>
                         <form class="subscribe-form">
-                            <input type="email" class="form-control form-control-custom" placeholder="Your email address" required>
+                            <input type="email" class="form-control form-control-custom"
+                                placeholder="Your email address" required>
                             <button type="submit" class="btn btn-primary-custom w-100">
                                 <i class="fas fa-paper-plane me-2"></i> Subscribe Now
                             </button>
@@ -412,7 +407,8 @@
                         <i class="fas fa-microchip"></i>
                         Electro<span>Fix</span>
                     </h3>
-                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert technicians, and fast turnaround.</p>
+                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert
+                        technicians, and fast turnaround.</p>
                     <div class="social-links">
                         <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
@@ -443,7 +439,8 @@
                     <p class="footer-text small">Subscribe to get tech tips and exclusive offers.</p>
                     <form class="newsletter-form">
                         <div class="input-group">
-                            <input type="email" class="form-control form-control-custom" placeholder="Email address" required>
+                            <input type="email" class="form-control form-control-custom" placeholder="Email address"
+                                required>
                             <button class="btn btn-primary-custom" type="submit">Join</button>
                         </div>
                     </form>
@@ -462,7 +459,7 @@
 
     <!-- Blog Search & Category Filter Logic -->
     <script>
-        (function() {
+        (function () {
             'use strict';
 
             const posts = Array.from(document.querySelectorAll('.blog-item'));
@@ -477,7 +474,7 @@
             function applyFilters() {
                 let visibleCount = 0;
 
-                posts.forEach(function(post) {
+                posts.forEach(function (post) {
                     const matchesCategory = activeFilter === 'all' || post.dataset.category === activeFilter;
                     const matchesSearch = !activeSearch || post.dataset.title.includes(activeSearch);
                     const visible = matchesCategory && matchesSearch;
@@ -491,10 +488,10 @@
             }
 
             // Category filter tabs
-            filterTabs.forEach(function(tab) {
-                tab.addEventListener('click', function(e) {
+            filterTabs.forEach(function (tab) {
+                tab.addEventListener('click', function (e) {
                     e.preventDefault();
-                    filterTabs.forEach(function(t) { t.classList.remove('active'); });
+                    filterTabs.forEach(function (t) { t.classList.remove('active'); });
                     this.classList.add('active');
                     activeFilter = this.dataset.filter || 'all';
                     applyFilters();
@@ -504,18 +501,18 @@
             // Helper so sidebar / popular category links can drive the same filter
             function setFilterFromExternalLink(filterValue) {
                 activeFilter = filterValue;
-                filterTabs.forEach(function(t) {
+                filterTabs.forEach(function (t) {
                     t.classList.toggle('active', t.dataset.filter === filterValue);
                 });
                 // If the clicked category isn't one of the main tabs (e.g. Reviews), clear the tab highlight
-                if (![...filterTabs].some(function(t) { return t.dataset.filter === filterValue; })) {
-                    filterTabs.forEach(function(t) { t.classList.remove('active'); });
+                if (![...filterTabs].some(function (t) { return t.dataset.filter === filterValue; })) {
+                    filterTabs.forEach(function (t) { t.classList.remove('active'); });
                 }
                 applyFilters();
             }
 
-            document.querySelectorAll('#blog-categories-list a[data-filter], #blog-popular-categories a[data-filter]').forEach(function(link) {
-                link.addEventListener('click', function(e) {
+            document.querySelectorAll('#blog-categories-list a[data-filter], #blog-popular-categories a[data-filter]').forEach(function (link) {
+                link.addEventListener('click', function (e) {
                     e.preventDefault();
                     setFilterFromExternalLink(this.dataset.filter);
                     document.getElementById('blog-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -529,20 +526,20 @@
             }
 
             if (searchBtn) {
-                searchBtn.addEventListener('click', function(e) {
+                searchBtn.addEventListener('click', function (e) {
                     e.preventDefault();
                     runSearch();
                 });
             }
 
             if (searchInput) {
-                searchInput.addEventListener('keydown', function(e) {
+                searchInput.addEventListener('keydown', function (e) {
                     if (e.key === 'Enter') {
                         e.preventDefault();
                         runSearch();
                     }
                 });
-                searchInput.addEventListener('input', function() {
+                searchInput.addEventListener('input', function () {
                     // Live search as the person types
                     runSearch();
                 });
@@ -550,4 +547,5 @@
         })();
     </script>
 </body>
+
 </html>

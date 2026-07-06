@@ -508,8 +508,8 @@
                             <h3><i class="fas fa-paper-plane me-2 text-clay"></i>Send us a Message</h3>
                             <p class="text-slate">We'll get back to you within 24 hours.</p>
                         </div>
-                        <form action="https://formspree.io/f/placeholder" method="POST" class="needs-validation"
-                            novalidate>
+                        <form id="contactForm">
+
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label fw-semibold">Full Name <span
@@ -544,6 +544,11 @@
                                     <button type="submit" class="btn btn-primary-custom w-100 py-3">
                                         <i class="fas fa-paper-plane me-2"></i> Send Message
                                     </button>
+                                </div>
+
+                                <div id="successMessage" class="alert alert-success mt-3 d-none">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    Message sent successfully! We will get back to you.
                                 </div>
                                 <div class="col-12">
                                     <p class="form-note text-center text-slate">
@@ -685,6 +690,31 @@
                 }, false);
             });
         })();
+    </script>
+
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            if (!this.checkValidity()) {
+                this.classList.add("was-validated");
+                return;
+            }
+
+            document.getElementById("successMessage").classList.remove("d-none");
+
+            this.reset();
+
+            this.classList.remove("was-validated");
+
+            setTimeout(function () {
+
+                document.getElementById("successMessage").classList.add("d-none");
+
+            }, 3000);
+
+        });
     </script>
 </body>
 

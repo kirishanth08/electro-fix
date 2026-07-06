@@ -1,44 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Track Repair | ElectroFix</title>
     <meta name="robots" content="noindex, nofollow">
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- Bootstrap 5 CSS -->
-    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/rtl.css">
     <link rel="stylesheet" href="../assets/css/dashboard.css">
     <!-- Theme Initialization - Prevent Flash of White -->
-<script>
-    (function() {
-        // Get saved theme or check system preference
-        const savedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
-        
-        // Apply theme immediately before page renders
-        document.documentElement.setAttribute('data-theme', theme);
-        
-        // Store the theme if it came from system preference
-        if (!savedTheme) {
-            localStorage.setItem('theme', theme);
-        }
-    })();
-</script>
+    <script>
+        (function () {
+            // Get saved theme or check system preference
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+            // Apply theme immediately before page renders
+            document.documentElement.setAttribute('data-theme', theme);
+
+            // Store the theme if it came from system preference
+            if (!savedTheme) {
+                localStorage.setItem('theme', theme);
+            }
+        })();
+    </script>
 </head>
+
 <body>
 
     <!-- Dashboard Wrapper -->
@@ -64,19 +69,17 @@
                 <a href="dashboard-history.html" class="sidebar-link">
                     <i class="fas fa-history"></i> Repair History
                 </a>
-                <a href="invoice.html" class="sidebar-link">
-                    <i class="fas fa-file-invoice-dollar"></i> Invoices
-                </a>
                 
+
                 <div class="sidebar-divider"></div>
-                
+
                 <a href="profile.html" class="sidebar-link">
                     <i class="fas fa-user"></i> Profile
                 </a>
                 <a href="index.html" class="sidebar-link">
                     <i class="fas fa-arrow-left"></i> Back to Website
                 </a>
-                <a href="login.html" class="sidebar-link text-danger">
+                <a href="index.html" class="sidebar-link text-danger">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </a>
             </nav>
@@ -91,32 +94,16 @@
                     <p>View real-time updates on your ongoing repairs</p>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm"
+                        aria-label="Toggle direction">
                         <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
                     </button>
                     <button class="theme-toggle" aria-label="Toggle theme">
-                    <i class="fas fa-moon"></i>
-                    <span class="d-none d-sm-inline ms-1">Dark</span>
-                </button>
+                        <i class="fas fa-moon"></i>
+                        <span class="d-none d-sm-inline ms-1">Dark</span>
+                    </button>
                 </div>
             </header>
-
-            <!-- Search Box -->
-            <div class="track-search mb-4">
-                <div class="row g-3 align-items-center">
-                    <div class="col-md-8">
-                        <div class="input-group">
-                            <input type="text" class="form-control form-control-custom" placeholder="Enter Job # or Device Name to search...">
-                            <button class="btn btn-primary-custom" type="button">
-                                <i class="fas fa-search"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="col-md-4 text-md-end">
-                        <span class="text-slate small">Showing <strong class="text-dark">2</strong> active repairs</span>
-                    </div>
-                </div>
-            </div>
 
             <!-- Main Row -->
             <div class="row g-4">
@@ -124,7 +111,7 @@
                 <div class="col-lg-4">
                     <div class="repair-card">
                         <h5 class="fw-bold mb-3 text-dark">Active Jobs</h5>
-                        
+
                         <div class="job-list" id="jobList">
                             <a href="#" class="list-group-item list-group-item-action active p-3" data-job-id="2041">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
@@ -134,7 +121,7 @@
                                 <div class="job-device">iPhone 14 Pro - Screen</div>
                                 <span class="status-badge repair mt-2 d-inline-block">Under Repair</span>
                             </a>
-                            
+
                             <a href="#" class="list-group-item list-group-item-action p-3" data-job-id="2044">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="job-number">Job #2044</span>
@@ -143,7 +130,7 @@
                                 <div class="job-device">Dell XPS 15 - Battery</div>
                                 <span class="status-badge diagnosed mt-2 d-inline-block">Diagnosed</span>
                             </a>
-                            
+
                             <a href="#" class="list-group-item list-group-item-action p-3" data-job-id="2048">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="job-number">Job #2048</span>
@@ -164,7 +151,8 @@
                             <div>
                                 <h4 class="fw-bold mb-1 text-dark" id="trackDeviceTitle">iPhone 14 Pro Repair</h4>
                                 <p class="text-slate small mb-0">
-                                    Estimated Completion: <span class="fw-bold text-dark font-mono" id="trackEta">June 27, 2026</span>
+                                    Estimated Completion: <span class="fw-bold text-dark font-mono" id="trackEta">June
+                                        27, 2026</span>
                                 </p>
                             </div>
                             <span class="badge bg-lavender text-dark px-3 py-2" id="trackJobBadge">Job #2041</span>
@@ -178,7 +166,8 @@
                         <!-- Technician Note -->
                         <div class="tech-note mt-4" id="trackTechNote">
                             <h6><i class="fas fa-user-cog me-2 text-clay"></i> Technician's Note</h6>
-                            <p id="trackTechNoteText">"The internal components are in good shape. Replacing the screen with a genuine Apple part. Should be ready by tomorrow afternoon." — Alex R.</p>
+                            <p id="trackTechNoteText">"The internal components are in good shape. Replacing the screen
+                                with a genuine Apple part. Should be ready by tomorrow afternoon." — Alex R.</p>
                         </div>
                     </div>
                 </div>
@@ -193,7 +182,7 @@
 
     <!-- Track Repair: job switching -->
     <script>
-        (function() {
+        (function () {
             'use strict';
 
             // Data for each job shown in the "Active Jobs" list. Adding a new
@@ -253,7 +242,7 @@
                 etaEl.textContent = job.eta;
                 badgeEl.textContent = 'Job #' + jobId;
 
-                stepperEl.innerHTML = job.steps.map(function(step) {
+                stepperEl.innerHTML = job.steps.map(function (step) {
                     var stateClass = step.state === 'completed' ? 'completed' : (step.state === 'active' ? 'active' : '');
                     var timeHtml = step.time ? '<span class="stepper-time">' + step.time + '</span>' : '';
                     return '<div class="stepper-item ' + stateClass + '">' +
@@ -267,13 +256,13 @@
             }
 
             if (jobList) {
-                jobList.addEventListener('click', function(e) {
+                jobList.addEventListener('click', function (e) {
                     var item = e.target.closest('[data-job-id]');
                     if (!item) return;
                     e.preventDefault();
 
                     // Update active state in the list
-                    jobList.querySelectorAll('.list-group-item').forEach(function(el) {
+                    jobList.querySelectorAll('.list-group-item').forEach(function (el) {
                         el.classList.remove('active');
                     });
                     item.classList.add('active');
@@ -288,4 +277,5 @@
         })();
     </script>
 </body>
+
 </html>

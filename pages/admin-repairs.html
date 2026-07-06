@@ -1,43 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Repairs | ElectroFix</title>
     <meta name="robots" content="noindex, nofollow">
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- Bootstrap 5 CSS -->
-    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/rtl.css">
     <link rel="stylesheet" href="../assets/css/admin.css">
     <script>
-    (function() {
-        // Get saved theme or check system preference
-        const savedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
-        
-        // Apply theme immediately before page renders
-        document.documentElement.setAttribute('data-theme', theme);
-        
-        // Store the theme if it came from system preference
-        if (!savedTheme) {
-            localStorage.setItem('theme', theme);
-        }
-    })();
-</script>
+        (function () {
+            // Get saved theme or check system preference
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+            // Apply theme immediately before page renders
+            document.documentElement.setAttribute('data-theme', theme);
+
+            // Store the theme if it came from system preference
+            if (!savedTheme) {
+                localStorage.setItem('theme', theme);
+            }
+        })();
+    </script>
 </head>
+
 <body>
 
     <!-- Admin Wrapper -->
@@ -70,13 +75,13 @@
                 <a href="admin-settings.html" class="admin-link">
                     <i class="fas fa-cog"></i> Settings
                 </a>
-                
+
                 <div class="admin-divider"></div>
-                
+
                 <a href="index.html" class="admin-link">
                     <i class="fas fa-arrow-left"></i> Back to Website
                 </a>
-                <a href="admin-login.html" class="admin-link text-danger">
+                <a href="index.html" class="admin-link text-danger" id="adminLogout">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </a>
             </nav>
@@ -91,13 +96,14 @@
                     <p>View and manage all repair requests</p>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
+                    <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm"
+                        aria-label="Toggle direction">
                         <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
                     </button>
                     <button class="theme-toggle" aria-label="Toggle theme">
-                    <i class="fas fa-moon"></i>
-                    <span class="d-none d-sm-inline ms-1">Dark</span>
-                </button>
+                        <i class="fas fa-moon"></i>
+                        <span class="d-none d-sm-inline ms-1">Dark</span>
+                    </button>
                 </div>
             </header>
 
@@ -220,4 +226,5 @@
     <script src="../assets/js/main.js"></script>
     <script src="../assets/js/admin.js"></script>
 </body>
+
 </html>

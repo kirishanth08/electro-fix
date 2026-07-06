@@ -351,14 +351,49 @@
         // ============================================
         // CONTACT FORM (Contact page)
         // ============================================
-        const contactForm = document.querySelector('.contact-form-wrapper form');
+        // ============================================
+        // CONTACT FORM
+        // ============================================
+
+        const contactForm = document.querySelector(".contact-form-wrapper form");
+
         if (contactForm) {
-            contactForm.addEventListener('submit', function (e) {
+
+            contactForm.addEventListener("submit", function (e) {
+
                 e.preventDefault();
-                alert('Thank you for your message! We will get back to you within 24 hours.');
-                this.reset();
-                this.classList.remove('was-validated');
+
+                if (!this.checkValidity()) {
+
+                    this.reportValidity();
+                    return;
+
+                }
+
+                const success = document.createElement("div");
+
+                success.className = "alert alert-success mt-3";
+
+                success.innerHTML =
+                    `<i class="fas fa-check-circle me-2"></i>
+         Message sent successfully! We'll get back to you soon.`;
+
+                const old = contactForm.querySelector(".alert-success");
+
+                if (old) old.remove();
+
+                contactForm.appendChild(success);
+
+                contactForm.reset();
+
+                setTimeout(function () {
+
+                    success.remove();
+
+                }, 3000);
+
             });
+
         }
 
         // ============================================
@@ -459,5 +494,29 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.removeItem("loggedInUser");
         location.reload();
     };
+
+});
+
+// ===============================
+// Dashboard Logout
+// ===============================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll("#customerLogout, #adminLogout").forEach(function (link) {
+
+        link.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            // Clear login session
+            localStorage.removeItem("loggedInUser");
+
+            // Redirect to home page
+            window.location.href = "index.html";
+
+        });
+
+    });
 
 });

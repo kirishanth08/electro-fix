@@ -294,17 +294,17 @@
             </div>
 
             <!-- Registration Form -->
-            <form action="dashboard-home.html" class="needs-validation" novalidate>
+            <form id="registerForm" action="dashboard-home.html" class="needs-validation" novalidate>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Full Name</label>
-                    <input type="text" class="form-control form-control-custom" placeholder="John Doe" required>
+                    <input type="text" id="register-name" class="form-control form-control-custom" placeholder="John Doe" required>
                     <div class="invalid-feedback">Please enter your full name.</div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Email Address</label>
-                        <input type="email" class="form-control form-control-custom" placeholder="john@example.com" required>
+                        <input type="email" id="register-email" class="form-control form-control-custom" placeholder="john@example.com" required>
                         <div class="invalid-feedback">Please enter a valid email address.</div>
                     </div>
                     <div class="col-md-6 mb-3">
@@ -381,11 +381,32 @@
             const forms = document.querySelectorAll('.needs-validation');
             Array.from(forms).forEach(function(form) {
                 form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+
                     if (!form.checkValidity()) {
-                        event.preventDefault();
-                        event.stopPropagation();
+                        form.classList.add('was-validated');
+                        return;
                     }
-                    form.classList.add('was-validated');
+
+                    // On successful registration, log the new user in the same way
+                    // login.html does, so the navbar/dashboard recognize the session
+                    // (previously the form just navigated to dashboard-home.html
+                    // without ever setting loggedInUser).
+                    if (form.id === 'registerForm') {
+                        const nameField = document.getElementById('register-name');
+                        const name = (nameField && nameField.value.trim()) || 'New User';
+
+                        localStorage.setItem(
+                            'loggedInUser',
+                            JSON.stringify({
+                                role: 'customer',
+                                name: name
+                            })
+                        );
+                    }
+
+                    window.location.href = form.getAttribute('action');
                 }, false);
             });
 

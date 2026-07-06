@@ -12,6 +12,24 @@
 (function () {
     'use strict';
 
+    // ============================================
+    // HTML ESCAPING
+    // Table/modal content below is built with string concatenation
+    // and innerHTML. Any value that originated from user input (row
+    // data read from the table, or values typed into the Add/Edit
+    // forms) must be escaped before being re-inserted as HTML, or a
+    // customer/device/name containing "<" or "\"" could inject markup
+    // or scripts into the admin page.
+    // ============================================
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         initSidebarToggle();
         initTableRowHighlight();
@@ -276,8 +294,8 @@
 
         let bodyHtml = '<div class="detail-card">';
         Object.keys(data).forEach(function (key) {
-            bodyHtml += '<div class="detail-row"><span class="detail-label">' + key + '</span>' +
-                '<span class="detail-value">' + data[key] + '</span></div>';
+            bodyHtml += '<div class="detail-row"><span class="detail-label">' + escapeHtml(key) + '</span>' +
+                '<span class="detail-value">' + escapeHtml(data[key]) + '</span></div>';
         });
         bodyHtml += '</div>';
 
@@ -290,16 +308,16 @@
 
     // ---- Form field builders ----
     function textField(id, label, value, type) {
-        return '<div class="mb-3"><label class="form-label fw-semibold" for="' + id + '">' + label + '</label>' +
-            '<input type="' + (type || 'text') + '" class="form-control form-control-custom" id="' + id + '" value="' + (value || '') + '"></div>';
+        return '<div class="mb-3"><label class="form-label fw-semibold" for="' + id + '">' + escapeHtml(label) + '</label>' +
+            '<input type="' + (type || 'text') + '" class="form-control form-control-custom" id="' + id + '" value="' + escapeHtml(value || '') + '"></div>';
     }
 
     function selectField(id, label, options, current) {
-        let html = '<div class="mb-3"><label class="form-label fw-semibold" for="' + id + '">' + label + '</label>' +
+        let html = '<div class="mb-3"><label class="form-label fw-semibold" for="' + id + '">' + escapeHtml(label) + '</label>' +
             '<select class="form-select form-control-custom" id="' + id + '">';
         options.forEach(function (o) {
             const selected = (o.v === current || o.l === current) ? ' selected' : '';
-            html += '<option value="' + o.v + '"' + selected + '>' + o.l + '</option>';
+            html += '<option value="' + escapeHtml(o.v) + '"' + selected + '>' + escapeHtml(o.l) + '</option>';
         });
         html += '</select></div>';
         return html;
@@ -383,7 +401,7 @@
             const statusVal = document.getElementById('editStatus').value;
             setCell('Status', '<span class="status-badge ' + statusVal + '">' + statusMap[statusVal] + '</span>');
             const amountInput = document.getElementById('editAmount');
-            if (amountInput) setCell('Amount', '<span class="fw-bold">' + amountInput.value + '</span>');
+            if (amountInput) setCell('Amount', '<span class="fw-bold">' + escapeHtml(amountInput.value) + '</span>');
         } else if (type === 'users') {
             const name = document.getElementById('editName').value;
             const email = document.getElementById('editEmail').value;
@@ -393,8 +411,8 @@
 
             const nameSpan = row.querySelector('td:first-child span.fw-bold');
             if (nameSpan) nameSpan.textContent = name;
-            setCell('Email', email);
-            setCell('Phone', phone);
+            setCell('Email', escapeHtml(email));
+            setCell('Phone', escapeHtml(phone));
 
             const roleClasses = { Admin: 'bg-clay text-white', Customer: 'bg-lavender text-dark', Technician: 'bg-mint text-dark' };
             setCell('Role', '<span class="badge ' + (roleClasses[role] || 'bg-lavender text-dark') + '">' + role + '</span>');
@@ -526,13 +544,13 @@
             const jobNum = nextNumber(table, 'Job #', '#');
 
             headers.forEach(function (h) {
-                if (h === 'Job #') rowHtml += '<td><span class="fw-bold">' + jobNum + '</span></td>';
-                else if (h === 'Customer') rowHtml += '<td>' + customer + '</td>';
-                else if (h === 'Device') rowHtml += '<td>' + device + '</td>';
-                else if (h === 'Issue') rowHtml += '<td>' + (issue || '—') + '</td>';
+                if (h === 'Job #') rowHtml += '<td><span class="fw-bold">' + escapeHtml(jobNum) + '</span></td>';
+                else if (h === 'Customer') rowHtml += '<td>' + escapeHtml(customer) + '</td>';
+                else if (h === 'Device') rowHtml += '<td>' + escapeHtml(device) + '</td>';
+                else if (h === 'Issue') rowHtml += '<td>' + (issue ? escapeHtml(issue) : '—') + '</td>';
                 else if (h === 'Status') rowHtml += '<td><span class="status-badge ' + status + '">' + statusMap[status] + '</span></td>';
                 else if (h === 'Date') rowHtml += '<td>' + todayStr() + '</td>';
-                else if (h === 'Amount') rowHtml += '<td>' + amount + '</td>';
+                else if (h === 'Amount') rowHtml += '<td>' + escapeHtml(amount) + '</td>';
                 else if (h === 'Action') rowHtml += '<td><button class="btn btn-sm btn-outline-custom">View</button> <button class="btn btn-sm btn-outline-custom">Edit</button></td>';
                 else rowHtml += '<td></td>';
             });
@@ -560,9 +578,9 @@
                 if (h === 'User') {
                     rowHtml += '<td><div class="d-flex align-items-center gap-2">' +
                         '<img src="https://i.pravatar.cc/32?u=' + encodeURIComponent(email) + '" class="rounded-circle" width="32" height="32" alt="User">' +
-                        '<span class="fw-bold">' + name + '</span></div></td>';
-                } else if (h === 'Email') rowHtml += '<td>' + email + '</td>';
-                else if (h === 'Phone') rowHtml += '<td>' + (phone || '—') + '</td>';
+                        '<span class="fw-bold">' + escapeHtml(name) + '</span></div></td>';
+                } else if (h === 'Email') rowHtml += '<td>' + escapeHtml(email) + '</td>';
+                else if (h === 'Phone') rowHtml += '<td>' + (phone ? escapeHtml(phone) : '—') + '</td>';
                 else if (h === 'Role') rowHtml += '<td><span class="badge ' + (roleClasses[role] || 'bg-lavender text-dark') + '">' + role + '</span></td>';
                 else if (h === 'Status') rowHtml += '<td><span class="status-badge completed">Active</span></td>';
                 else if (h === 'Joined') rowHtml += '<td>' + todayStr() + '</td>';
@@ -591,10 +609,10 @@
             const statusClassMap = { Paid: 'completed', Pending: 'pending', Overdue: 'in-progress' };
 
             headers.forEach(function (h) {
-                if (h === 'Invoice #') rowHtml += '<td><span class="fw-bold text-clay">' + invNum + '</span></td>';
-                else if (h === 'Customer') rowHtml += '<td>' + customer + '</td>';
-                else if (h === 'Job #') rowHtml += '<td>' + (job || '—') + '</td>';
-                else if (h === 'Amount') rowHtml += '<td><span class="fw-bold">' + amount + '</span></td>';
+                if (h === 'Invoice #') rowHtml += '<td><span class="fw-bold text-clay">' + escapeHtml(invNum) + '</span></td>';
+                else if (h === 'Customer') rowHtml += '<td>' + escapeHtml(customer) + '</td>';
+                else if (h === 'Job #') rowHtml += '<td>' + (job ? escapeHtml(job) : '—') + '</td>';
+                else if (h === 'Amount') rowHtml += '<td><span class="fw-bold">' + escapeHtml(amount) + '</span></td>';
                 else if (h === 'Status') rowHtml += '<td><span class="status-badge ' + (statusClassMap[status] || 'pending') + '">' + status + '</span></td>';
                 else if (h === 'Date') rowHtml += '<td>' + todayStr() + '</td>';
                 else if (h === 'Action') rowHtml += '<td><button class="btn btn-sm btn-outline-custom">View</button> <button class="btn btn-sm btn-outline-custom">Download</button></td>';

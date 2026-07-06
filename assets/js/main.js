@@ -163,7 +163,6 @@
             }
             if (text) {
                 text.textContent = theme === 'dark' ? ' Light' : ' Dark';
-                console.log("Success");
             }
         }
 
@@ -250,8 +249,7 @@
                 const currentFile = currentPath.split('/').pop() || 'index.html';
 
                 if (cleanPath === currentFile ||
-                    (currentPath.endsWith('/') && cleanPath === 'index.html') ||
-                    (currentPath.includes(cleanPath) && cleanPath !== '')) {
+                    (currentPath.endsWith('/') && cleanPath === 'index.html')) {
                     link.classList.add('active');
                 }
             }
@@ -302,8 +300,15 @@
         // ============================================
         const confirmPassword = document.getElementById('confirm-password');
         if (confirmPassword && password) {
-            confirmPassword.addEventListener('input', function () {
-                this.setCustomValidity(this.value !== password.value ? 'Passwords do not match.' : '');
+            function validateConfirmPassword() {
+                confirmPassword.setCustomValidity(
+                    confirmPassword.value !== password.value ? 'Passwords do not match.' : ''
+                );
+            }
+            confirmPassword.addEventListener('input', validateConfirmPassword);
+            // Re-validate if the original password changes after confirm was already typed
+            password.addEventListener('input', function () {
+                if (confirmPassword.value) validateConfirmPassword();
             });
         }
 
@@ -314,9 +319,11 @@
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 const email = this.querySelector('input[type="email"]');
-                if (email && email.value) {
+                if (email && email.value && email.checkValidity()) {
                     alert('Thank you for subscribing!');
                     this.reset();
+                } else if (email) {
+                    email.reportValidity();
                 }
             });
         });
@@ -446,7 +453,13 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    let user = null;
+    try {
+        user = JSON.parse(localStorage.getItem("loggedInUser"));
+    } catch (e) {
+        // Corrupted/invalid stored value - treat as logged out
+        localStorage.removeItem("loggedInUser");
+    }
 
     if (!user) return;
 

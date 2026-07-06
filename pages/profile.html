@@ -365,7 +365,7 @@
                 <a href="dashboard-history.html" class="sidebar-link">
                     <i class="fas fa-history"></i> Repair History
                 </a>
-                
+
                 <div class="sidebar-divider"></div>
 
                 <a href="profile.html" class="sidebar-link active">
@@ -610,7 +610,7 @@
             const toastMessage = document.getElementById('profileToastMessage');
             let toastTimer = null;
 
-            
+
 
             // ===========================
             // Load saved user details
@@ -720,9 +720,39 @@
 
             // Notification Preferences -> Save Preferences
             const preferencesForm = document.getElementById('preferencesForm');
+
             if (preferencesForm) {
+
+                // Load saved preferences when page opens
+                const savedPreferences = JSON.parse(localStorage.getItem("notificationPreferences"));
+
+                if (savedPreferences) {
+
+                    document.getElementById("notifyEmail").checked =
+                        savedPreferences.notifyEmail ?? true;
+
+                    document.getElementById("notifySMS").checked =
+                        savedPreferences.notifySMS ?? true;
+
+                    document.getElementById("notifyPromo").checked =
+                        savedPreferences.notifyPromo ?? false;
+                }
+
                 preferencesForm.addEventListener('submit', function (e) {
+
                     e.preventDefault();
+
+                    const preferences = {
+                        notifyEmail: document.getElementById("notifyEmail").checked,
+                        notifySMS: document.getElementById("notifySMS").checked,
+                        notifyPromo: document.getElementById("notifyPromo").checked
+                    };
+
+                    localStorage.setItem(
+                        "notificationPreferences",
+                        JSON.stringify(preferences)
+                    );
+
                     showToast('Notification preferences saved!');
                 });
             }

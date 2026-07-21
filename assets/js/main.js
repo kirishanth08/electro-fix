@@ -189,10 +189,13 @@
         // MOBILE NAVBAR ACTIONS
         // Move the Theme toggle + RTL toggle out of the
         // collapsible hamburger menu so they stay visible
-        // on the top bar, next to the hamburger icon,
-        // on every screen size.
+        // on the top bar, next to the hamburger icon, on
+        // small screens only. On desktop they belong back
+        // inside the nav list, right before Login/Register,
+        // so the visual order stays: links, Theme, RTL,
+        // Login, Register.
         // ============================================
-        (function relocateNavbarActions() {
+        (function setupNavbarActions() {
             const nav = document.querySelector('.navbar-custom');
             if (!nav) return;
 
@@ -210,21 +213,64 @@
                 container.insertBefore(actions, toggler);
             }
 
-            const themeToggleEl = nav.querySelector('.theme-toggle');
-            const rtlToggleEl = nav.querySelector('#rtlToggle');
+            const navList = nav.querySelector('.navbar-nav');
 
-            [themeToggleEl, rtlToggleEl].forEach(function (el) {
-                if (!el) return;
-                const parentLi = el.closest('li.nav-item');
-                actions.appendChild(el);
-                // Clean up the now-empty <li> left behind in the menu
-                if (parentLi && parentLi.children.length === 0) {
-                    parentLi.remove();
+            function relocateToMobile() {
+                const themeToggleEl = nav.querySelector('.theme-toggle');
+                const rtlToggleEl = nav.querySelector('#rtlToggle');
+
+                [themeToggleEl, rtlToggleEl].forEach(function (el) {
+                    if (!el) return;
+                    const parentLi = el.closest('li.nav-item');
+                    actions.appendChild(el);
+                    // Clean up the now-empty <li> left behind in the menu
+                    if (parentLi && parentLi.children.length === 0) {
+                        parentLi.remove();
+                    }
+                });
+
+                // Hamburger goes last, after the theme/RTL buttons
+                actions.appendChild(toggler);
+            }
+
+            function restoreToDesktop() {
+                if (!navList) return;
+                // Put the hamburger back where it was (just before the collapse)
+                container.insertBefore(toggler, actions);
+
+                const themeToggleEl = actions.querySelector('.theme-toggle');
+                const rtlToggleEl = actions.querySelector('#rtlToggle');
+                const loginItem = navList.querySelector('a.btn, button.btn');
+                const anchorLi = loginItem ? loginItem.closest('li.nav-item') : null;
+
+                [rtlToggleEl, themeToggleEl].forEach(function (el) {
+                    if (!el) return;
+                    const li = document.createElement('li');
+                    li.className = 'nav-item ms-lg-2';
+                    li.appendChild(el);
+                    if (anchorLi) {
+                        navList.insertBefore(li, anchorLi);
+                    } else {
+                        navList.appendChild(li);
+                    }
+                });
+            }
+
+            function sync() {
+                if (window.innerWidth < 992) {
+                    relocateToMobile();
+                } else {
+                    restoreToDesktop();
                 }
-            });
+            }
 
-            // Hamburger goes last, after the theme/RTL buttons
-            actions.appendChild(toggler);
+            sync();
+
+            let resizeTimer;
+            window.addEventListener('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(sync, 150);
+            });
         })();
 
         // ============================================

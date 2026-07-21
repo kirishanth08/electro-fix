@@ -61,10 +61,19 @@
             padding: 1.5rem;
         }
 
+        .login-card {
+            text-align: center;
+        }
+
+        .login-card form {
+            text-align: left;
+        }
+
         /* Brand styling */
         .login-card .brand {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             text-decoration: none;
             margin-bottom: 1.5rem;
         }
@@ -201,8 +210,12 @@
             color: #DB4437;
         }
 
-        .social-btn.facebook i {
-            color: #4267B2;
+        .social-btn.apple i {
+            color: #000;
+        }
+
+        [data-theme="dark"] .social-btn.apple i {
+            color: var(--pastel-text);
         }
 
         /* ============================================
@@ -302,17 +315,10 @@
                 <p class="text-slate">Login to manage your repairs and track orders</p>
             </div>
 
-            <!-- Demo Credentials -->
-            <div class="alert alert-info small mb-3" role="alert">
-                <i class="fas fa-info-circle me-1"></i> <strong>Demo credentials</strong><br>
-                Email: <code>customer@electrofix.com</code><br>
-                Password: <code>customer123</code>
-            </div>
-
             <!-- Login Error -->
             <div class="alert alert-danger small mb-3 d-none" id="login-error" role="alert">
-                <i class="fas fa-exclamation-circle me-1"></i> Invalid email or password. Please try the demo
-                credentials above.
+                <i class="fas fa-exclamation-circle me-1"></i> Invalid email or password. Please try
+                again.
             </div>
 
             <!-- Login Form -->
@@ -346,6 +352,16 @@
 
             <!-- Divider -->
             <div class="divider">OR</div>
+
+            <!-- Social Login -->
+            <div class="d-flex gap-3">
+                <a href="#" id="googleLoginBtn" class="social-btn google">
+                    <i class="fab fa-google"></i> Google
+                </a>
+                <a href="#" id="appleLoginBtn" class="social-btn apple">
+                    <i class="fab fa-apple"></i> Apple
+                </a>
+            </div>
 
             <!-- Register Link -->
             <p class="login-option text-center text-slate mb-0 mt-3">
@@ -399,6 +415,36 @@
                     errorBox.classList.remove('d-none');
                 }
             }, false);
+
+            // Social login buttons (demo only - no real OAuth backend in this
+            // static template, so these simulate a signed-in session the same
+            // way the email/password form above does).
+            function simulateSocialLogin(providerName) {
+                localStorage.setItem(
+                    "loggedInUser",
+                    JSON.stringify({
+                        role: "customer",
+                        name: providerName + " User"
+                    })
+                );
+                window.location.href = form.getAttribute('action');
+            }
+
+            const googleBtn = document.getElementById('googleLoginBtn');
+            if (googleBtn) {
+                googleBtn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    simulateSocialLogin('Google');
+                });
+            }
+
+            const appleBtn = document.getElementById('appleLoginBtn');
+            if (appleBtn) {
+                appleBtn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    simulateSocialLogin('Apple');
+                });
+            }
         })();
     </script>
 </body>

@@ -56,10 +56,19 @@
             padding: 1.5rem;
         }
 
+        .register-card {
+            text-align: center;
+        }
+
+        .register-card form {
+            text-align: left;
+        }
+
         /* Brand styling */
         .register-card .brand {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             text-decoration: none;
             margin-bottom: 1.5rem;
         }
@@ -147,7 +156,8 @@
         }
 
         .social-btn.google i { color: #DB4437; }
-        .social-btn.facebook i { color: #4267B2; }
+        .social-btn.apple i { color: #000; }
+        [data-theme="dark"] .social-btn.apple i { color: var(--pastel-text); }
 
         /* Divider */
         .divider {
@@ -353,11 +363,11 @@
 
             <!-- Social Registration -->
             <div class="d-flex gap-3">
-                <a href="#" class="social-btn google">
+                <a href="#" id="googleRegisterBtn" class="social-btn google">
                     <i class="fab fa-google"></i> Google
                 </a>
-                <a href="#" class="social-btn facebook">
-                    <i class="fab fa-facebook-f"></i> Facebook
+                <a href="#" id="appleRegisterBtn" class="social-btn apple">
+                    <i class="fab fa-apple"></i> Apple
                 </a>
             </div>
 
@@ -409,6 +419,37 @@
                     window.location.href = form.getAttribute('action');
                 }, false);
             });
+
+            // Social registration buttons (demo only - no real OAuth backend in
+            // this static template, so these simulate a signed-in session the
+            // same way the standard registration form above does).
+            function simulateSocialRegister(providerName) {
+                localStorage.setItem(
+                    'loggedInUser',
+                    JSON.stringify({
+                        role: 'customer',
+                        name: providerName + ' User'
+                    })
+                );
+                const registerForm = document.getElementById('registerForm');
+                window.location.href = registerForm.getAttribute('action');
+            }
+
+            const googleRegisterBtn = document.getElementById('googleRegisterBtn');
+            if (googleRegisterBtn) {
+                googleRegisterBtn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    simulateSocialRegister('Google');
+                });
+            }
+
+            const appleRegisterBtn = document.getElementById('appleRegisterBtn');
+            if (appleRegisterBtn) {
+                appleRegisterBtn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    simulateSocialRegister('Apple');
+                });
+            }
 
             // Password Strength Indicator
             const password = document.getElementById('password');

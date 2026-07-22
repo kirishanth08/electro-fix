@@ -2370,6 +2370,16 @@ a {
     color: var(--pastel-slate) !important;
 }
 
+/* Guarantee Banner (Pricing page) Dark Mode
+   The pastel bg-* fill colors are mid-tone in dark mode, which made the
+   .text-slate paragraph inside blend into the background. Switch the
+   banner to the standard dark card surface so the existing text colors
+   (already tuned for contrast on --bg-card) stay legible. */
+[data-theme="dark"] .guarantee-banner {
+    background: var(--bg-card) !important;
+    border-color: rgba(255,255,255,0.08);
+}
+
 
 [data-theme="dark"] h1,
 [data-theme="dark"] h2,

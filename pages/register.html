@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register | ElectroFix</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico" />
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
     <meta name="description" content="Create your ElectroFix account to manage repairs, track orders, and access exclusive offers.">
     
     <!-- Google Fonts -->
@@ -303,8 +308,13 @@
                 <p class="text-slate">Join our community and start managing your repairs</p>
             </div>
 
+            <!-- Register Error -->
+            <div class="alert alert-danger small mb-3 d-none" id="register-error" role="alert">
+                <i class="fas fa-exclamation-circle me-1"></i> <span id="register-error-text">An account with this email already exists.</span>
+            </div>
+
             <!-- Registration Form -->
-            <form id="registerForm" action="dashboard-home.html" class="needs-validation" novalidate>
+            <form id="registerForm" action="login.html?registered=1" class="needs-validation" novalidate>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Full Name</label>
                     <input type="text" id="register-name" class="form-control form-control-custom" placeholder="John Doe" required>
@@ -319,7 +329,7 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Phone Number</label>
-                        <input type="tel" class="form-control form-control-custom" placeholder="+1 234 567 890" required>
+                        <input type="tel" id="register-phone" class="form-control form-control-custom" placeholder="+1 234 567 890" required>
                         <div class="invalid-feedback">Please enter your phone number.</div>
                     </div>
                 </div>
@@ -388,6 +398,12 @@
             'use strict';
             
             // Form Validation
+            // Note: this is a static front-end template with no backend/API.
+            // Accounts are simulated by storing them in localStorage under
+            // "electrofixUsers". Registering here only CREATES the account -
+            // it no longer logs the user in automatically. They're sent to
+            // login.html and must sign in with the email/password they just
+            // set, so login.html can reject anyone without a matching account.
             const forms = document.querySelectorAll('.needs-validation');
             Array.from(forms).forEach(function(form) {
                 form.addEventListener('submit', function(event) {
@@ -399,21 +415,34 @@
                         return;
                     }
 
-                    // On successful registration, log the new user in the same way
-                    // login.html does, so the navbar/dashboard recognize the session
-                    // (previously the form just navigated to dashboard-home.html
-                    // without ever setting loggedInUser).
                     if (form.id === 'registerForm') {
-                        const nameField = document.getElementById('register-name');
-                        const name = (nameField && nameField.value.trim()) || 'New User';
+                        const registerError = document.getElementById('register-error');
+                        const registerErrorText = document.getElementById('register-error-text');
 
-                        localStorage.setItem(
-                            'loggedInUser',
-                            JSON.stringify({
-                                role: 'customer',
-                                name: name
-                            })
-                        );
+                        const nameField = document.getElementById('register-name');
+                        const emailField = document.getElementById('register-email');
+                        const phoneField = document.getElementById('register-phone');
+                        const passwordField = document.getElementById('password');
+
+                        const name = (nameField && nameField.value.trim()) || 'New User';
+                        const email = emailField ? emailField.value.trim().toLowerCase() : '';
+                        const phone = phoneField ? phoneField.value.trim() : '';
+                        const password = passwordField ? passwordField.value : '';
+
+                        const users = JSON.parse(localStorage.getItem('electrofixUsers') || '[]');
+
+                        if (users.some(function (u) { return u.email === email; })) {
+                            if (registerErrorText) {
+                                registerErrorText.textContent = 'An account with this email already exists. Please login instead.';
+                            }
+                            if (registerError) registerError.classList.remove('d-none');
+                            return;
+                        }
+
+                        users.push({ name: name, email: email, phone: phone, password: password });
+                        localStorage.setItem('electrofixUsers', JSON.stringify(users));
+
+                        if (registerError) registerError.classList.add('d-none');
                     }
 
                     window.location.href = form.getAttribute('action');
@@ -421,8 +450,8 @@
             });
 
             // Social registration buttons (demo only - no real OAuth backend in
-            // this static template, so these simulate a signed-in session the
-            // same way the standard registration form above does).
+            // this static template). A social sign-up both creates and signs
+            // in the account in one step, same as a real OAuth provider would.
             function simulateSocialRegister(providerName) {
                 localStorage.setItem(
                     'loggedInUser',
@@ -431,8 +460,7 @@
                         name: providerName + ' User'
                     })
                 );
-                const registerForm = document.getElementById('registerForm');
-                window.location.href = registerForm.getAttribute('action');
+                window.location.href = 'dashboard-home.html';
             }
 
             const googleRegisterBtn = document.getElementById('googleRegisterBtn');

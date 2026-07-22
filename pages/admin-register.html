@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register | ElectroFix</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico" />
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
     <meta name="description" content="Create your ElectroFix account to manage repairs, track orders, and access exclusive offers.">
     
     <!-- Google Fonts -->
@@ -401,23 +406,28 @@
                 <p>Join our community and start managing your repairs</p>
             </div>
 
+            <!-- Register Error -->
+            <div class="alert alert-danger small mb-3 d-none" id="admin-register-error" role="alert">
+                <i class="fas fa-exclamation-circle me-1"></i> <span id="admin-register-error-text">An account with this email already exists.</span>
+            </div>
+
             <!-- Registration Form -->
-            <form action="dashboard-home.html" class="needs-validation" novalidate>
+            <form id="adminRegisterForm" action="admin-login.html?registered=1" class="needs-validation" novalidate>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Full Name</label>
-                    <input type="text" class="form-control form-control-custom" placeholder="John Doe" required>
+                    <input type="text" id="admin-register-name" class="form-control form-control-custom" placeholder="John Doe" required>
                     <div class="invalid-feedback">Please enter your full name.</div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Email Address</label>
-                        <input type="email" class="form-control form-control-custom" placeholder="john@example.com" required>
+                        <input type="email" id="admin-register-email" class="form-control form-control-custom" placeholder="john@example.com" required>
                         <div class="invalid-feedback">Please enter a valid email address.</div>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Phone Number</label>
-                        <input type="tel" class="form-control form-control-custom" placeholder="+1 234 567 890" required>
+                        <input type="tel" id="admin-register-phone" class="form-control form-control-custom" placeholder="+1 234 567 890" required>
                         <div class="invalid-feedback">Please enter your phone number.</div>
                     </div>
                 </div>
@@ -519,14 +529,55 @@
             }
 
             // Form Validation
+            // Note: this is a static front-end template with no backend/API.
+            // Admin accounts are simulated by storing them in localStorage
+            // under "electrofixAdmins". Registering here only CREATES the
+            // account - it does not log the admin in. They're sent to
+            // admin-login.html and must sign in with the email/password
+            // they just set, so admin-login.html can reject anyone without
+            // a matching account.
             const forms = document.querySelectorAll('.needs-validation');
             Array.from(forms).forEach(function(form) {
                 form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+
                     if (!form.checkValidity()) {
-                        event.preventDefault();
-                        event.stopPropagation();
+                        form.classList.add('was-validated');
+                        return;
                     }
-                    form.classList.add('was-validated');
+
+                    if (form.id === 'adminRegisterForm') {
+                        const registerError = document.getElementById('admin-register-error');
+                        const registerErrorText = document.getElementById('admin-register-error-text');
+
+                        const nameField = document.getElementById('admin-register-name');
+                        const emailField = document.getElementById('admin-register-email');
+                        const phoneField = document.getElementById('admin-register-phone');
+                        const passwordField = document.getElementById('password');
+
+                        const name = (nameField && nameField.value.trim()) || 'Admin';
+                        const email = emailField ? emailField.value.trim().toLowerCase() : '';
+                        const phone = phoneField ? phoneField.value.trim() : '';
+                        const password = passwordField ? passwordField.value : '';
+
+                        const admins = JSON.parse(localStorage.getItem('electrofixAdmins') || '[]');
+
+                        if (admins.some(function (a) { return a.email === email; })) {
+                            if (registerErrorText) {
+                                registerErrorText.textContent = 'An admin account with this email already exists. Please login instead.';
+                            }
+                            if (registerError) registerError.classList.remove('d-none');
+                            return;
+                        }
+
+                        admins.push({ name: name, email: email, phone: phone, password: password });
+                        localStorage.setItem('electrofixAdmins', JSON.stringify(admins));
+
+                        if (registerError) registerError.classList.add('d-none');
+                    }
+
+                    window.location.href = form.getAttribute('action');
                 }, false);
             });
 

@@ -1,49 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Services | ElectroFix</title>
-    <meta name="description"
-        content="Professional electronic repair services including smartphones, laptops, tablets, desktops, TVs, and home appliances. Fast turnaround with certified technicians.">
 
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico" />
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
+    <meta name="description" content="Professional electronic repair services including smartphones, laptops, tablets, desktops, TVs, and home appliances. Fast turnaround with certified technicians.">
+    
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    
     <!-- Bootstrap 5 CSS -->
-    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-
+    <link id="bootstrapCSS" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
     <!-- Custom CSS -->
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/rtl.css">
     <!-- Theme Initialization - Prevent Flash of White -->
-    <script>
-        (function () {
-            // Get saved theme or check system preference
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
-
-            // Apply theme immediately before page renders
-            document.documentElement.setAttribute('data-theme', theme);
-
-            // Store the theme if it came from system preference
-            if (!savedTheme) {
-                localStorage.setItem('theme', theme);
-            }
-        })();
-    </script>
+<script>
+    (function() {
+        // Get saved theme or check system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply theme immediately before page renders
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Store the theme if it came from system preference
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
 </head>
-
 <body>
 
     <!-- Header / Navbar -->
@@ -58,56 +57,55 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center gap-1">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Home
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="homeDropdown">
-                            <li><a class="dropdown-item" href="index.html">Home</a></li>
-                            <li><a class="dropdown-item" href="home2.html">Home 2</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="about.html">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="services.html">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="pricing.html">Pricing</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="blog.html">Blog</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="contact.html">Contact</a>
-                    </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Home
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="homeDropdown">
+                <li><a class="dropdown-item" href="index.html">Home</a></li>
+                <li><a class="dropdown-item" href="home2.html">Home 2</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="services.html">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pricing.html">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="blog.html">Blog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
 
-                    <!-- Theme Toggle Button -->
-                    <li class="nav-item ms-lg-2">
-                        <div class="theme-toggle">
-                            <i class="fas fa-moon"></i>
-                            <span class="d-none d-sm-inline ms-1">Theme</span>
-                        </div>
-                    </li>
-                    <li class="nav-item ms-lg-2">
-                        <button id="rtlToggle" class="btn btn-outline-primary">
-                            RTL / LTR
-                        </button>
-                    </li>
+            <!-- Theme Toggle Button -->
+            <li class="nav-item ms-lg-2">
+              <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+                <span class="d-none d-sm-inline ms-1">Theme</span>
+              </div>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <button id="rtlToggle" class="btn btn-outline-primary">
+                RTL / LTR
+              </button>
+            </li>
 
-                    <li class="nav-item ms-lg-2">
-                        <a href="login.html" class="btn btn-outline-custom">
-                            <i class="fas fa-user me-1"></i> Login
-                        </a>
-                    </li>
-                    <li class="nav-item ms-lg-2">
-                        <a href="register.html" class="btn btn-primary-custom">
-                            <i class="fas fa-user-plus me-1"></i> Register
-                        </a>
-                    </li>
-                </ul>
+            <li class="nav-item ms-lg-2">
+              <a href="login.html" class="btn btn-outline-custom">
+                <i class="fas fa-user me-1"></i> Login
+              </a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a href="register.html" class="btn btn-primary-custom">
+                <i class="fas fa-user-plus me-1"></i> Register
+              </a>
+            </li>
+          </ul>
             </div>
         </div>
     </nav>
@@ -124,8 +122,7 @@
                         Expert Repair<br>
                         <span class="highlight-1">Solutions</span>
                     </h1>
-                    <p class="hero-text">Professional repair services for all your electronic needs. Certified
-                        technicians, genuine parts, and fast turnaround times.</p>
+                    <p class="hero-text">Professional repair services for all your electronic needs. Certified technicians, genuine parts, and fast turnaround times.</p>
                     <div class="hero-stats">
                         <div class="stat-item">
                             <span class="stat-number">15+</span>
@@ -140,7 +137,7 @@
                 </div>
                 <div class="col-lg-6 d-none d-lg-block position-relative">
                     <div class="hero-image-wrapper">
-                        <img src="/assets/images/services-hero.webp" alt="ElectroFix Services" class="img-fluid">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="ElectroFix Services" class="img-fluid">
                         <div class="floating-badge floating-badge-1">
                             <i class="fas fa-certificate"></i>
                             <span>Certified Techs</span>
@@ -169,8 +166,7 @@
                     <div class="service-card card-sky">
                         <div class="icon-wrapper icon-sky"><i class="fas fa-mobile-alt"></i></div>
                         <h4>Smartphone Repair</h4>
-                        <p>Screen replacement, battery changes, charging port fixes, and board-level repairs for all
-                            brands.</p>
+                        <p>Screen replacement, battery changes, charging port fixes, and board-level repairs for all brands.</p>
                         <div class="service-meta">
                             <span><i class="fas fa-dollar-sign"></i> From $29</span>
                             <span><i class="fas fa-clock"></i> 1-2 Hours</span>
@@ -185,8 +181,7 @@
                     <div class="service-card card-mint">
                         <div class="icon-wrapper icon-mint"><i class="fas fa-laptop"></i></div>
                         <h4>Laptop Repair</h4>
-                        <p>Keyboard replacement, SSD upgrades, motherboard troubleshooting, and liquid damage recovery.
-                        </p>
+                        <p>Keyboard replacement, SSD upgrades, motherboard troubleshooting, and liquid damage recovery.</p>
                         <div class="service-meta">
                             <span><i class="fas fa-dollar-sign"></i> From $49</span>
                             <span><i class="fas fa-clock"></i> 1-2 Days</span>
@@ -231,8 +226,7 @@
                     <div class="service-card card-rose">
                         <div class="icon-wrapper icon-rose"><i class="fas fa-tv"></i></div>
                         <h4>Smart TV Repair</h4>
-                        <p>LED/LCD panel fixes, power supply repairs, main board replacements, and connectivity issues.
-                        </p>
+                        <p>LED/LCD panel fixes, power supply repairs, main board replacements, and connectivity issues.</p>
                         <div class="service-meta">
                             <span><i class="fas fa-dollar-sign"></i> From $89</span>
                             <span><i class="fas fa-clock"></i> 2-4 Days</span>
@@ -267,8 +261,7 @@
             <div class="row align-items-center">
                 <div class="col-lg-8">
                     <h3><i class="fas fa-microchip me-2 text-clay"></i> Need a Service Not Listed?</h3>
-                    <p class="mb-0 text-slate">We handle custom repairs for gaming consoles, smartwatches, and other
-                        electronics. Contact us for a free consultation.</p>
+                    <p class="mb-0 text-slate">We handle custom repairs for gaming consoles, smartwatches, and other electronics. Contact us for a free consultation.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
                     <a href="contact.html" class="btn btn-primary-custom">
@@ -357,8 +350,7 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
                         </div>
-                        <p class="quote">"Amazing service! My iPhone screen was fixed in less than an hour. Highly
-                            recommended!"</p>
+                        <p class="quote">"Amazing service! My iPhone screen was fixed in less than an hour. Highly recommended!"</p>
                         <div class="author">
                             <div class="author-avatar avatar-1">JD</div>
                             <div class="author-info">
@@ -377,8 +369,7 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
                         </div>
-                        <p class="quote">"Saved my laptop from a coffee spill. Professional and transparent about the
-                            costs."</p>
+                        <p class="quote">"Saved my laptop from a coffee spill. Professional and transparent about the costs."</p>
                         <div class="author">
                             <div class="author-avatar avatar-2">SS</div>
                             <div class="author-info">
@@ -397,8 +388,7 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
                         </div>
-                        <p class="quote">"Very reliable. They fixed my Smart TV when others said it couldn't be done."
-                        </p>
+                        <p class="quote">"Very reliable. They fixed my Smart TV when others said it couldn't be done."</p>
                         <div class="author">
                             <div class="author-avatar avatar-3">MJ</div>
                             <div class="author-info">
@@ -432,8 +422,7 @@
                         <i class="fas fa-microchip"></i>
                         Electro<span>Fix</span>
                     </h3>
-                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert
-                        technicians, and fast turnaround.</p>
+                    <p class="footer-text">Your trusted partner for all electronic repair needs. Quality parts, expert technicians, and fast turnaround.</p>
                     <div class="social-links">
                         <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
@@ -464,8 +453,7 @@
                     <p class="footer-text small">Subscribe to get tech tips and exclusive offers.</p>
                     <form class="newsletter-form">
                         <div class="input-group">
-                            <input type="email" class="form-control form-control-custom" placeholder="Email address"
-                                required>
+                            <input type="email" class="form-control form-control-custom" placeholder="Email address" required>
                             <button class="btn btn-primary-custom" type="submit">Join</button>
                         </div>
                     </form>
@@ -482,5 +470,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/main.js"></script>
 </body>
-
 </html>

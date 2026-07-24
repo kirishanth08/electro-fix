@@ -361,12 +361,21 @@
         // ============================================
         // NEWSLETTER
         // ============================================
-        document.querySelectorAll('.newsletter-form').forEach(function (form) {
+        document.querySelectorAll('.newsletter-form, .subscribe-form').forEach(function (form) {
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 const email = this.querySelector('input[type="email"]');
                 if (email && email.value && email.checkValidity()) {
-                    alert('Thank you for subscribing!');
+
+                    // Reuse an existing success message if the user submits again
+                    let success = this.querySelector('.newsletter-success');
+                    if (!success) {
+                        success = document.createElement('div');
+                        success.className = 'newsletter-success alert alert-success mt-2 mb-0 py-2 px-3 small';
+                        this.appendChild(success);
+                    }
+                    success.innerHTML = '<i class="fas fa-check-circle me-1"></i> Thank you for subscribing!';
+
                     this.reset();
                 } else if (email) {
                     email.reportValidity();

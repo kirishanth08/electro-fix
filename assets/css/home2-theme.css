@@ -1,0 +1,208 @@
+/* ============================================================
+   HOME 2 — DISTINCT VISUAL THEME
+   Scoped entirely under body.home2-theme so it never touches
+   Home 1 (index.html) or any other page.
+
+   Direction: where Home 1 is soft, pastel, and rounded with
+   floating circular blobs, Home 2 is bold, flat, and graphic —
+   a dark diagonal hero, solid-fill badges/icons, squared-off
+   corners, and left-accent-bordered cards.
+   ============================================================ */
+
+body.home2-theme {
+    --h2-ink: #1B1E27;
+    --h2-ink-alt: #262B38;
+    --h2-accent: var(--pastel-clay);
+    --h2-accent-2: var(--pastel-mint);
+    --h2-on-dark: #F4F1EC;
+    --h2-on-dark-soft: rgba(244, 241, 236, 0.72);
+}
+
+/* ---------------- HERO ---------------- */
+body.home2-theme .hero-section {
+    background: linear-gradient(120deg, var(--h2-ink) 0%, var(--h2-ink-alt) 55%, #34394A 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+    padding-bottom: 6.5rem;
+}
+
+body.home2-theme .hero-section::before,
+body.home2-theme .hero-section::after {
+    content: none;
+}
+
+body.home2-theme .hero-badge {
+    background: var(--h2-accent);
+    color: #201512;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+body.home2-theme .hero-title {
+    color: var(--h2-on-dark);
+}
+
+body.home2-theme .hero-title .highlight-1 {
+    color: var(--h2-accent);
+}
+
+body.home2-theme .hero-title .highlight-2 {
+    color: var(--h2-accent-2);
+}
+
+body.home2-theme .hero-text {
+    color: var(--h2-on-dark-soft);
+    opacity: 1;
+}
+
+body.home2-theme .hero-stats .stat-number {
+    color: var(--h2-on-dark);
+    font-family: 'Roboto Mono', monospace;
+}
+
+body.home2-theme .hero-stats .stat-label {
+    color: var(--h2-on-dark-soft);
+}
+
+body.home2-theme .hero-stats .stat-divider {
+    background: rgba(244, 241, 236, 0.18);
+}
+
+body.home2-theme .hero-image-wrapper img {
+    border-radius: 8px;
+    border: 4px solid var(--h2-ink-alt);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    transform: rotate(1.2deg);
+}
+
+body.home2-theme .floating-badge {
+    background: var(--h2-accent);
+    color: #201512;
+    border-radius: 6px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+body.home2-theme .floating-badge i {
+    color: #201512;
+}
+
+body.home2-theme .floating-badge-2 {
+    background: var(--h2-ink-alt);
+    color: var(--h2-on-dark);
+}
+
+body.home2-theme .floating-badge-2 i {
+    color: var(--h2-accent-2);
+}
+
+/* ---------------- SECTION HEADERS ---------------- */
+body.home2-theme .section-badge {
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.7rem;
+    color: var(--h2-ink);
+    font-weight: 700;
+}
+
+body.home2-theme .section-title {
+    position: relative;
+    font-weight: 900;
+    padding-top: 1rem;
+}
+
+body.home2-theme .section-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--h2-accent);
+}
+
+body.home2-theme .section-header.text-start .section-title::before {
+    left: 0;
+    transform: none;
+}
+
+/* ---------------- CARDS: flat + left-accent instead of soft shadow-lift ---------------- */
+body.home2-theme .card-pastel,
+body.home2-theme .service-card {
+    border-radius: 8px;
+    border: 1px solid rgba(108, 126, 149, 0.12);
+    border-left: 4px solid var(--h2-accent);
+    box-shadow: none;
+    transition: var(--transition-fast);
+}
+
+body.home2-theme .card-pastel:hover {
+    transform: translateX(4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    border-color: rgba(108, 126, 149, 0.12);
+    border-left-color: var(--h2-accent-2);
+}
+
+body.home2-theme .service-card::before {
+    display: none;
+}
+
+body.home2-theme .service-card:hover {
+    transform: translateX(4px) translateY(0);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    border-left-color: var(--h2-accent-2);
+}
+
+body.home2-theme .service-card .icon-wrapper {
+    border-radius: 10px;
+}
+
+body.home2-theme .service-card:hover .icon-wrapper {
+    transform: none;
+}
+
+/* ---------------- STATS BANNER: dark full-bleed instead of pastel gradient card ---------------- */
+body.home2-theme .stats-section {
+    background: linear-gradient(120deg, var(--h2-ink) 0%, var(--h2-ink-alt) 100%);
+    border-radius: 8px;
+}
+
+body.home2-theme .stats-section::before,
+body.home2-theme .stats-section::after {
+    background: rgba(244, 241, 236, 0.06);
+}
+
+body.home2-theme .stat-item h3 {
+    color: var(--h2-accent);
+}
+
+body.home2-theme .stat-item p {
+    color: var(--h2-on-dark-soft);
+}
+
+/* ---------------- CTA: bold gradient block instead of plain outlined card ---------------- */
+body.home2-theme .cta-section {
+    background: linear-gradient(120deg, var(--h2-ink) 0%, var(--h2-ink-alt) 100%);
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+body.home2-theme .cta-section h2,
+body.home2-theme .cta-section h2 i {
+    color: var(--h2-on-dark);
+}
+
+body.home2-theme .cta-section p {
+    color: var(--h2-on-dark-soft);
+}
+
+/* ---------------- Before/After gallery tags: squared instead of pill ---------------- */
+body.home2-theme .ba-tag {
+    border-radius: 4px;
+}

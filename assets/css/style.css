@@ -1380,6 +1380,36 @@ a {
     padding: 0.6rem 1.5rem;
 }
 
+/* Flatten the touching inner corners so the input and button read as one
+   seamless pill instead of two separate rounded shapes with a gap between
+   them. (RTL already gets this treatment in rtl.css; this is the LTR/default
+   equivalent.) */
+.newsletter-form .input-group>.form-control-custom:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.newsletter-form .input-group>.btn-primary-custom:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    margin-left: -1px;
+    /* The button's own drop shadow used to render on the flattened edge
+       too, showing up as a shadow cutting across the middle of the pill.
+       Move the shadow to the whole group instead so it reads as one
+       seamless control. */
+    box-shadow: none;
+}
+
+.newsletter-form .input-group {
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 14px rgba(107, 91, 122, 0.2);
+    transition: var(--transition-fast);
+}
+
+.newsletter-form .input-group:has(.btn-primary-custom:hover) {
+    box-shadow: 0 8px 24px rgba(107, 91, 122, 0.3);
+}
+
 /* ============================================
    BLOG CARDS
    ============================================ */

@@ -37,8 +37,7 @@
         // update UI button if present
         const btn = document.getElementById('rtlToggle');
         if (btn) {
-            const iconClass = next === 'rtl' ? 'fas fa-align-right' : 'fas fa-align-left';
-            btn.innerHTML = `<i class="${iconClass}"></i><span class="d-none d-sm-inline ms-1">${next === 'rtl' ? 'RTL' : 'LTR'}</span>`;
+            btn.textContent = 'RTL';
             // keep outline style for accessibility
             btn.setAttribute('aria-pressed', next === 'rtl' ? 'true' : 'false');
         }
@@ -101,8 +100,7 @@
             btn.id = 'rtlToggle';
             btn.className = 'btn btn-outline-primary';
             const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
-            const iconClass = currentDir === 'rtl' ? 'fas fa-align-right' : 'fas fa-align-left';
-            btn.innerHTML = `<i class="${iconClass}"></i><span class="d-none d-sm-inline ms-1">${currentDir === 'rtl' ? 'RTL' : 'LTR'}</span>`;
+            btn.textContent = 'RTL';
             btn.setAttribute('aria-pressed', currentDir === 'rtl' ? 'true' : 'false');
             btn.type = 'button';
             // Mark as already bound so bindExistingRtlButton() below doesn't
@@ -139,8 +137,7 @@
             });
             // update its label to match current dir
             const cur = document.documentElement.getAttribute('dir') || 'ltr';
-            const existingIcon = cur === 'rtl' ? 'fas fa-align-right' : 'fas fa-align-left';
-            existing.innerHTML = `<i class="${existingIcon}"></i><span class="d-none d-sm-inline ms-1">${cur === 'rtl' ? 'RTL' : 'LTR'}</span>`;
+            existing.textContent = 'RTL';
             existing.setAttribute('aria-pressed', cur === 'rtl' ? 'true' : 'false');
             existing.dataset.rtlBound = '1';
         })();
@@ -154,15 +151,9 @@
         function updateToggleUI(theme) {
             if (!themeToggle) return;
             const icon = themeToggle.querySelector('i');
-            const text = themeToggle.querySelector('span');
 
             if (icon) {
                 icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-
-
-            }
-            if (text) {
-                text.textContent = theme === 'dark' ? ' Light' : ' Dark';
             }
         }
 

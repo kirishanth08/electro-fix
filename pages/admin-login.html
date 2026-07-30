@@ -380,11 +380,10 @@
     <!-- Fixed Theme + RTL Toggle -->
     <div style="position:fixed; top:1.5rem; right:1.5rem; z-index:1000; display:flex; gap:0.5rem;">
         <button id="rtlToggle" type="button" class="btn btn-outline-primary btn-sm" aria-label="Toggle direction">
-            <i class="fas fa-align-left"></i><span class="d-none d-sm-inline ms-1">RTL</span>
-        </button>
+                        RTL
+                    </button>
         <button class="theme-toggle-fixed" aria-label="Toggle theme" style="position:static;">
             <i class="fas fa-moon"></i>
-            <span class="d-none d-sm-inline">Dark</span>
         </button>
     </div>
 
@@ -478,13 +477,9 @@
             function updateToggleUI(theme) {
                 if (!themeToggle) return;
                 const icon = themeToggle.querySelector('i');
-                const text = themeToggle.querySelector('span');
 
                 if (icon) {
                     icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-                }
-                if (text) {
-                    text.textContent = theme === 'dark' ? ' Light' : ' Dark';
                 }
             }
 

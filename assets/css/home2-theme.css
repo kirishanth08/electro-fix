@@ -70,6 +70,17 @@ body.home2-theme .hero-stats .stat-divider {
     background: rgba(244, 241, 236, 0.18);
 }
 
+body.home2-theme .hero-section .btn-outline-custom {
+    color: var(--h2-on-dark);
+    border-color: rgba(244, 241, 236, 0.4);
+}
+
+body.home2-theme .hero-section .btn-outline-custom:hover {
+    background: rgba(244, 241, 236, 0.12);
+    color: var(--h2-on-dark);
+    border-color: var(--h2-on-dark);
+}
+
 body.home2-theme .hero-image-wrapper img {
     border-radius: 8px;
     border: 4px solid var(--h2-ink-alt);
